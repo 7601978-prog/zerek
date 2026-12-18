@@ -1,0 +1,37 @@
+{
+  "id": "zerek",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "i18n": {
+    "kk": {
+      "title": "Зерек — қазақша викторина",
+      "description": "Жалғыз да, достармен де ойнауға болатын көңілді викторина: 12 деңгей, күнделікті сынақ, Блиц 60, әуен жады, «Жылын тап» және бәс тігу. Компанияға кезекпен ойнау және «Батырма» режимі. Өз сұрақ жинағыңды жасауға болады.",
+      "rules": "Сұрақты оқы да, уақыт біткенше дұрыс жауапты бас: жылдам жауап көбірек ұпай әкеледі, қатарынан дұрыс жауап сериясы бонус береді. Жалғыз деңгейлерден өт, ал компанияда телефонды кезекпен бер немесе өз батырмаңды бірінші бас."
+    },
+    "ru": {
+      "title": "Зерек — казахская викторина",
+      "description": "Весёлая викторина для одного и для компании: 12 уровней, задание дня, Блиц 60, музыкальная память, «Угадай год» и ставки. Для компании: игра по очереди и режим «Кнопка». Можно создать свой набор вопросов.",
+      "rules": "Читай вопрос и жми правильный ответ, пока идёт таймер: быстрый ответ даёт больше очков, серия верных ответов даёт бонус. Одному проходи уровни, а в компании передавайте телефон по кругу или жмите свою кнопку первым."
+    },
+    "en": {
+      "title": "Zerek — Kazakh quiz",
+      "description": "A cheerful quiz for one player or a group: 12 levels, a daily challenge, Blitz 60, melody memory, Guess the year and bets. For groups: take turns or race in Button mode. You can also make your own question set.",
+      "rules": "Read the question and tap the right answer before time runs out: faster answers score more and a streak of right answers gives a bonus. Play the levels alone, or with friends pass the phone around or be first to hit your button."
+    }
+  },
+  "ageRating": 6,
+  "genre": "quiz",
+  "mood": "fun",
+  "minPlayers": 1,
+  "maxPlayers": 8,
+  "modes": ["solo", "multiplayer", "offline"],
+  "devices": ["mobile", "tablet", "desktop"],
+  "durationMin": 10,
+  "culturalCode": "Вопросы о Казахстане: казахские пословицы и поговорки, музыка, история, география, кухня и традиции; весь интерфейс и все вопросы на казахском, русском и английском. Талисман игры — барсёнок в очках.",
+  "rightsConfirmed": true,
+  "permissions": ["audio"],
+  "supportsProgress": false,
+  "supportsOffline": true,
+  "sdkVersion": 1,
+  "cover": "cover.jpg"
+}

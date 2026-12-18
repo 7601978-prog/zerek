@@ -1,0 +1,1509 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Зерек — қазақша викторина</title>
+<meta name="claude:search" content="Зерек — қазақ, орыс және ағылшын тілдерінде ойналатын көңілді викторина-ойын. Жалғыз ойнауға деңгейлер картасы мен күнделікті сынақ, компанияға кезекпен және батырма режимдері бар. Әуен турлары мен әуен жады ойыны, мақал-мәтел, эмодзи жұмбақ, шын-өтірік турлары. Жылдамдыққа ұпай беретін квиз, көк-алтын түсті қазақ ою-өрнегімен безендірілген. Басты бетте поп-арт стиліндегі көзілдірікті барыс қарсы алады.">
+<link rel="artifact-thumbnail" href="thumb.jpg">
+<style>
+@font-face {
+  font-family: 'Rubik';
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url(assets/fonts/rubik-cyrillic-ext.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: 'Rubik';
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url(assets/fonts/rubik-cyrillic.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Rubik';
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url(assets/fonts/rubik-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Rubik';
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url(assets/fonts/rubik-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+:root{color-scheme:dark;--bg:#0a3b58;--bg2:#0d4d72;--deep:#072a40;--ink:#fff;--mut:#b9d6e6;--sun:#ffc61e;--sky:#00afca;--cor:#ff6b57;--grn:#17b890;--blu:#3d8bfd;--card:rgba(255,255,255,.08);--line:rgba(255,255,255,.18)}
+*{box-sizing:border-box;min-width:0}
+html,body{min-height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+body::before{content:"";position:fixed;inset:0;z-index:-1;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23ffc61e' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M48 70V44M48 44c0-14-18-18-22-8-3 8 6 13 11 8M48 44c0-14 18-18 22-8 3 8-6 13-11 8M48 70c-8 0-14 6-14 12M48 70c8 0 14 6 14 12'/%3E%3C/g%3E%3C/svg%3E");background-size:96px}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+#app{max-width:1000px;margin:0 auto;padding:16px 16px 40px;min-height:100vh;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:14px;min-height:44px}
+.top .sp{flex:1}
+.ib{min-width:44px;height:44px;border-radius:12px;background:var(--card);border:1px solid var(--line);display:inline-flex;align-items:center;justify-content:center;padding:0 12px;font-weight:500}
+.ib:hover{background:rgba(255,255,255,.14)}
+h1,h2,h3{line-height:1.08;margin:0}
+.hero{display:grid;gap:16px;margin:8px 0 22px}
+.poster{position:relative;aspect-ratio:16/6;max-height:340px;border-radius:24px;border:3px solid #111;overflow:hidden;background:#3fa3d6 url(assets/zerek-bg.webp) center/cover;box-shadow:0 6px 0 rgba(0,0,0,.25)}
+.poster h1{position:absolute;left:3%;top:50%;width:50%;transform:translateY(-50%);line-height:0}
+.poster h1 img{display:block;width:100%;height:auto;filter:drop-shadow(5px 5px 0 rgba(17,17,17,.55))}
+.pcub{position:absolute;right:3%;bottom:0;height:98%;aspect-ratio:1060/1024}
+.pbars{position:absolute;left:0;bottom:0;width:auto;height:100%;filter:drop-shadow(5px 5px 0 rgba(17,17,17,.5));transform-origin:50% 100%;animation:bob 5s ease-in-out infinite}
+.pbulb{position:absolute;right:0;top:2%;width:41.5%;height:auto;animation:glow 1.8s ease-in-out infinite}
+@keyframes glow{50%{transform:scale(1.07);filter:brightness(1.12)}}
+.htxt{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}
+.hero p{color:var(--mut);font-size:18px;margin:0;max-width:46ch}
+.htxt .lang.big{margin-top:0}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}
+.tile{position:relative;text-align:left;border-radius:20px;padding:18px 18px 16px;min-height:118px;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;transition:transform .15s;box-shadow:0 6px 0 rgba(0,0,0,.25)}
+.tile:hover{transform:translateY(-3px)}
+.tile:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.tile b{font-size:22px;font-weight:800;line-height:1.1}
+.tile span{font-size:14px;opacity:.9}
+.tile .badge{position:absolute;top:12px;right:12px;background:rgba(0,0,0,.25);border-radius:99px;padding:2px 10px;font-size:13px;font-weight:700}
+.t7{background:#fff;color:#0a2a40}
+textarea.code{width:100%;min-height:90px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.2);color:#fff;font:14px/1.4 monospace;padding:10px;overflow-wrap:anywhere}
+.t1{background:var(--sun);color:#3a2a00}.t2{background:var(--cor)}.t3{background:var(--grn)}.t4{background:var(--blu)}.t5{background:var(--sky);color:#00303a}.t6{background:var(--deep);border:1px solid var(--line)}
+.sec{font-size:clamp(28px,5vw,40px);font-weight:800;margin:6px 0 6px}
+.sub{color:var(--mut);margin:0 0 18px}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:12px}
+.lv{border-radius:18px;padding:14px;background:var(--bg2);border:2px solid var(--line);text-align:left;min-height:130px;display:flex;flex-direction:column;gap:6px}
+.lv .no{width:40px;height:40px;border-radius:50%;background:var(--sun);color:#3a2a00;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:18px}
+.lv b{font-size:18px;line-height:1.15}
+.lv small{color:var(--mut);font-size:13px}
+.lv .st{margin-top:auto;font-size:20px;letter-spacing:2px;color:var(--sun)}
+.lv.lock{opacity:.45;cursor:not-allowed}
+.lv.lock .no{background:#6c8797}
+.lv:not(.lock):hover{border-color:var(--sun)}
+.stars .off{color:rgba(255,255,255,.22)}
+/* quiz */
+.qhead{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}
+.chip{white-space:nowrap;border-radius:99px;padding:6px 12px;font-size:14px;font-weight:700;background:var(--card);border:1px solid var(--line)}
+.chip.c{background:var(--sun);color:#3a2a00;border:0}
+.chip.fire{background:var(--cor);border:0}
+.bar{height:12px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;margin:6px 0 14px}
+.bar i{display:block;height:100%;width:100%;background:var(--sun);border-radius:99px;transform-origin:left;transition:background .3s}
+.bar.low i{background:var(--cor)}
+.qcard{background:#fff;color:#0a2a40;border-radius:22px;padding:clamp(18px,4vw,34px);text-align:center;box-shadow:0 8px 0 rgba(0,0,0,.25);margin-bottom:16px;position:relative}
+.qcard .q{font-size:clamp(21px,3.6vw,32px);font-weight:800;line-height:1.2}
+.qcard .emo{font-size:clamp(44px,9vw,72px);line-height:1.15;margin-bottom:6px;letter-spacing:4px}
+.qcard .num{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--deep);color:#fff;border-radius:99px;padding:4px 14px;font-size:14px;font-weight:700;white-space:nowrap}
+.tbig{font-size:22px;font-weight:900;min-width:52px;height:52px;border-radius:50%;background:var(--deep);border:3px solid var(--sun);display:inline-flex;align-items:center;justify-content:center}
+.ans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ans.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.a{display:flex;align-items:center;gap:12px;text-align:left;border-radius:18px;padding:16px;min-height:76px;font-size:clamp(17px,2.4vw,21px);font-weight:700;color:#fff;box-shadow:0 6px 0 rgba(0,0,0,.28);transition:transform .12s,opacity .25s,filter .25s}
+.a:hover:not([disabled]){transform:translateY(-2px)}
+.a:active:not([disabled]){transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.28)}
+.a .k{flex:none;width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.95);color:#0a2a40;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:19px}
+.a0{background:#0f9d8f}.a1{background:#e0a100;color:#2d2000}.a2{background:#f2543f}.a3{background:#2f74e0}
+.a1 .k{color:#2d2000}
+.tf .a{justify-content:center;font-size:24px;min-height:110px}
+.a[disabled]{cursor:default}
+.a.dim{opacity:.28;filter:grayscale(.6)}
+.a.ok{outline:5px solid #fff;outline-offset:-5px}
+.a.ok::after{content:"✓";margin-left:auto;font-size:26px}
+.a.bad::after{content:"✕";margin-left:auto;font-size:24px}
+.a.gone{visibility:hidden}
+.life{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:16px}
+.life button{border-radius:99px;padding:10px 16px;min-height:44px;background:var(--card);border:1px solid var(--line);font-weight:700;font-size:15px}
+.life button[disabled]{opacity:.35;cursor:default}
+/* feedback */
+.fb{position:fixed;inset:auto 0 0 0;z-index:20;padding:18px 16px calc(18px + env(safe-area-inset-bottom));background:var(--grn);box-shadow:0 -8px 30px rgba(0,0,0,.35);animation:up .25s ease-out}
+.fb.no{background:var(--cor)}
+.fb .in{max-width:1000px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.fb h3{font-size:clamp(24px,4vw,32px);font-weight:900}
+.fb .pts{font-size:20px;font-weight:800;background:rgba(0,0,0,.18);border-radius:99px;padding:4px 14px}
+.fb p{margin:0;flex-basis:100%;font-size:16px}
+.fb .go{margin-left:auto}
+@keyframes up{from{transform:translateY(100%)}}
+.btn{border-radius:16px;padding:12px 22px;min-height:52px;font-weight:800;font-size:18px;background:var(--sun);color:#3a2a00;box-shadow:0 5px 0 rgba(0,0,0,.25)}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.btn.w{background:#fff;color:#0a2a40}
+.btn.g{background:var(--card);color:#fff;border:1px solid var(--line);box-shadow:none}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.center{text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
+.big{font-size:clamp(56px,12vw,110px);font-weight:900;line-height:1;color:var(--sun)}
+.rstars{font-size:56px;letter-spacing:8px;color:var(--sun)}
+.rstars .off{color:rgba(255,255,255,.2)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%;max-width:560px}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}
+.stats b{display:block;font-size:26px;font-weight:900}
+.stats span{font-size:13px;color:var(--mut)}
+/* party */
+.panel{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:14px}
+.panel h3{font-size:19px;margin-bottom:12px}
+.pl{display:flex;gap:8px;margin-bottom:8px;align-items:center}
+.pl .dot{flex:none;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff}
+.pl input{flex:1;height:46px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.2);color:#fff;font:inherit;font-size:16px;padding:0 12px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{border-radius:12px;padding:10px 14px;min-height:44px;background:rgba(0,0,0,.2);border:1px solid var(--line);font-weight:600}
+.seg button[aria-pressed=true]{background:var(--sun);color:#3a2a00;border-color:var(--sun)}
+.seg button small{display:block;font-weight:400;font-size:13px;opacity:.85}
+.hand{min-height:60vh;justify-content:center}
+.hand .who{font-size:clamp(40px,9vw,80px);font-weight:900}
+.board{width:100%;max-width:560px;display:flex;flex-direction:column;gap:8px}
+.brow{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--card);border-radius:14px;padding:10px 14px;position:relative;overflow:hidden}
+.brow .fill{position:absolute;inset:0 auto 0 0;opacity:.35;z-index:0}
+.brow>*{position:relative;z-index:1}
+.brow b{font-size:18px}
+.podium{display:flex;align-items:flex-end;justify-content:center;gap:10px;width:100%;max-width:520px;margin-top:10px}
+.podium div{flex:1;border-radius:16px 16px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:10px 6px;font-weight:800;text-align:center}
+.podium .n{font-size:18px;overflow-wrap:anywhere}
+.podium .p{font-size:40px;font-weight:900}
+.buzz{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:10px;margin-top:16px}
+.bz{border-radius:20px;min-height:96px;font-size:20px;font-weight:900;color:#fff;box-shadow:0 6px 0 rgba(0,0,0,.3);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.bz small{font-weight:500;font-size:13px;opacity:.9}
+.bz[disabled]{opacity:.3}
+.bz.on{outline:5px solid #fff}
+.task{background:var(--sun);color:#3a2a00;border-radius:18px;padding:16px 18px;font-weight:700;font-size:18px;max-width:560px}
+/* melody */
+.pads{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;width:100%;max-width:640px}
+.pad{aspect-ratio:3/4;border-radius:20px;font-weight:900;font-size:clamp(16px,3vw,22px);color:#fff;box-shadow:0 6px 0 rgba(0,0,0,.3);transition:transform .08s,filter .08s;display:flex;align-items:flex-end;justify-content:center;padding-bottom:12px}
+.pad.lit{filter:brightness(1.6);transform:scale(1.06)}
+.pad[disabled]{cursor:default}
+.ach{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:10px}
+.ach div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.ach div.got{background:var(--sun);color:#3a2a00;border-color:var(--sun)}
+.ach b{display:block;font-size:17px}
+.ach span{font-size:14px;opacity:.85}
+.toast{pointer-events:none;position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:40;background:var(--sun);color:#3a2a00;border-radius:16px;padding:12px 18px;font-weight:800;box-shadow:0 8px 30px rgba(0,0,0,.35);animation:drop .3s ease-out;max-width:calc(100% - 32px);text-align:center}
+@keyframes drop{from{transform:translate(-50%,-120%)}}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:30}
+.pop{animation:pop .35s ease-out}
+@keyframes pop{0%{transform:scale(.85);opacity:0}100%{transform:none;opacity:1}}
+.shake{animation:sh .4s}
+@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.foot{margin-top:auto;padding-top:28px;color:var(--mut);font-size:13px;text-align:center}
+.cnt{font-size:clamp(90px,22vw,180px);font-weight:900;color:var(--sun);line-height:1}
+@media(max-width:700px){
+ .hero{gap:12px;text-align:center}.hero p{margin-inline:auto}.htxt{justify-content:center}
+ .poster{aspect-ratio:16/9;border-radius:20px}
+ .ans{gap:10px}.a{min-height:66px;padding:12px}
+}
+@media(max-width:420px){.ans{grid-template-columns:minmax(0,1fr)}.tf .ans,.ans.two{grid-template-columns:repeat(2,minmax(0,1fr))}.stats b{font-size:21px}}
+.lang.big{display:inline-flex;margin-top:18px;border:2px solid var(--sun)}.lang.big button{min-width:96px;height:48px;font-size:16px;padding:0 14px}
+.lang{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}.lang button{min-width:48px;height:44px;padding:0 8px;font-weight:700;font-size:14px}.lang button[aria-pressed=true]{background:var(--sun);color:#3a2a00}
+@media(max-width:520px){.top{flex-wrap:wrap}.top .sp{flex-basis:0}#snd{font-size:13px;padding:0 10px}}
+.yr{background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:12px;align-items:stretch;text-align:center}
+.yrow{display:flex;align-items:center;justify-content:center;gap:8px}.yv{font-size:clamp(38px,10vw,68px);font-weight:900;color:var(--sun);min-width:3.1ch;line-height:1}.yrow .ib{min-width:40px;padding:0 6px;flex:none}.yrow{gap:6px}
+.yr input[type=range]{width:100%;height:44px;accent-color:#ffc61e;cursor:pointer}.yl{display:flex;justify-content:space-between;color:var(--mut);font-size:14px;margin-top:-8px}
+.yr .btn{align-self:center;min-width:200px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:14px}
+.bigt{min-height:220px;padding:22px;gap:8px;justify-content:flex-end}.bigt b{font-size:clamp(26px,4vw,36px)}.bigt span{font-size:16px;line-height:1.35}.bigt svg{opacity:.9}
+.menu.small .tile{min-height:100px}
+.steps,.rules{margin:0 0 16px;padding-left:22px;font-size:17px;line-height:1.45}.steps li,.rules li{margin:4px 0}
+.howto{margin:14px 0 0;background:rgba(0,0,0,.22);border-radius:14px;padding:12px 14px;font-size:16px;line-height:1.45}
+@media(max-width:600px){.two{grid-template-columns:minmax(0,1fr)}.bigt{min-height:170px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.lbc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:16px auto 0;max-width:460px;text-align:left}
+.lbc h3{margin:0 0 4px;font-size:18px}.lbc p{margin:0 0 10px;opacity:.85;font-size:14px}
+.lbc .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.lnk{background:none;border:0;color:var(--sun);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;padding:6px 2px;min-height:44px}
+.lbl{display:flex;flex-direction:column;gap:6px;margin:14px 0;max-width:560px}
+.lbr{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;min-height:48px}
+.lbr .pos{width:30px;text-align:center;font-weight:800;font-size:18px}.lbr .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}.lbr .sc{font-weight:800}
+.lbr.me{border-color:var(--sun);box-shadow:0 0 0 2px var(--sun) inset}
+.t8{background:#7a4bd6}
+</style>
+</head>
+<body>
+<div id="app"><p style="margin:auto;font-size:22px">Зерек…</p></div>
+<canvas id="fx"></canvas>
+<script>
+{
+/* ============ СҰРАҚТАР / ВОПРОСЫ / QUESTIONS ============
+   әр тілде бір ретпен: санат|қиындық|сұрақ|дұрыс|қате|қате|қате|дерек
+   шын/өтірік: tf|қиындық|тұжырым|Ш немесе Ө|дерек ; [эмодзи] сұрақтың басында */
+const RAW={kk:`
+muz|1|Ән айтатын адамды қазақша қалай атайды?|Әнші|Күйші|Ақын|Жыршы|
+muz|1|«Сарыарқа» күйінің авторы кім?|Құрманғазы|Абай|Шәмші Қалдаяқов|Димаш Құдайберген|Құрманғазы «Адай», «Балбырауын» күйлерін де шығарған.
+muz|1|Қазақстанның мемлекеттік әнұраны қалай аталады?|«Менің Қазақстаным»|«Елім-ай»|«Сарыарқа»|«Атамекен»|Әнұранның әнін Шәмші Қалдаяқов жазған.
+muz|1|Қазақстандық Q-pop тобы қайсы?|Ninety One|BTS|Imagine Dragons|Queen|Ninety One — Q-pop бағытын бастаған топ.
+muz|1|Қай аспапты ысқышпен (смычокпен) тартады?|Қобыз|Шаңқобыз|Сыбызғы|Дауылпаз|Қобыз аңыз бойынша Қорқыт атамен байланысты.
+muz|1|Скрипка, фортепиано, гитара: бұлар не?|Музыкалық аспаптар|Би түрлері|Ән жанрлары|Ноталар|
+muz|2|Күйді орындайтын музыкантты қалай атайды?|Күйші|Әнші|Жыршы|Биші|
+muz|2|Үрлеп ойнайтын аспап қайсы?|Сыбызғы|Шаңқобыз|Жетіген|Қобыз|Сыбызғыны қамыстан немесе ағаштан жасайды.
+muz|2|«Жетіген» аспабының аты қай санмен байланысты?|7|5|3|10|Жетігеннің жеті ішегі бар.
+muz|2|Ауызға қойып, тілшесін шертіп ойнайтын аспап?|Шаңқобыз|Сазсырнай|Дауылпаз|Жетіген|Шаңқобыз көбіне металдан жасалады.
+muz|2|Ұрмалы аспап қайсы?|Дауылпаз|Сыбызғы|Шаңқобыз|Қобыз|Дауылпазды ертеде жорықта, аңшылықта қаққан.
+muz|2|«Менің Қазақстаным» әнінің музыкасын кім жазған?|Шәмші Қалдаяқов|Нұрғиса Тілендиев|Құрманғазы|Ахмет Жұбанов|Шәмші бұл әнді 1956 жылы жазған.
+muz|2|Димаш Құдайберген 2017 жылы қай елдің «Singer» жобасында танылды?|Қытай|Корея|Жапония|Түркия|Димаштың дауыс диапазоны алты октаваға жуық деп айтылады.
+muz|2|«Көзімнің қарасы» әнінің авторы кім?|Абай Құнанбайұлы|Біржан сал|Ақан сері|Жамбыл Жабаев|Абай ақын ғана емес, сазгер де болған.
+muz|3|Ақан серінің әнге айналған атақты тұлпары?|Құлагер|Тайбурыл|Тарлан|Байшұбар|Тайбурыл — Қобыланды батырдың тұлпары.
+muz|3|«Ана бұйрығы» күйінің авторы?|Дина Нұрпейісова|Құрманғазы|Тәттімбет|Қазанғап|Дина — Құрманғазының шәкірті.
+muz|3|«Көкейкесті» күйінің авторы?|Тәттімбет|Дина Нұрпейісова|Сүгір|Құрманғазы|Тәттімбет — шертпе күйдің шебері.
+muz|3|«Отырар сазы» оркестрінің негізін кім қалаған?|Нұрғиса Тілендиев|Шәмші Қалдаяқов|Ахмет Жұбанов|Дина Нұрпейісова|Оркестр 1981 жылы құрылған.
+muz|3|«Қазақ вальсінің королі» деп кімді атайды?|Шәмші Қалдаяқов|Нұрғиса Тілендиев|Ахмет Жұбанов|Мұқағали Мақатаев|
+muz|3|«Елім-ай» әні қай тарихи кезеңмен байланысты?|Ақтабан шұбырынды|Ұлы Отан соғысы|Желтоқсан оқиғасы|Тәуелсіздік алу|Жоңғар шапқыншылығы кезіндегі қасірет туралы ән.
+muz|3|Құрманғазы атындағы ұлт аспаптар оркестрін кім құрған?|Ахмет Жұбанов|Нұрғиса Тілендиев|Шәмші Қалдаяқов|Абай|Оркестр 1934 жылы құрылған.
+maq|1|Мақалды аяқта: «Өнер алды — …»|қызыл тіл|ақ білек|терең ой|тәтті сөз|
+maq|1|Мақалды аяқта: «Отан — оттан да …»|ыстық|жарық|қымбат|биік|
+maq|1|Мақалды аяқта: «Жеті рет өлшеп, бір рет …»|кес|айт|жүр|күл|
+maq|1|Мақалды аяқта: «Бірлік бар жерде — …»|тірлік бар|байлық бар|күлкі бар|той бар|
+maq|1|Мақалды аяқта: «Бір тал кессең, он тал …»|ек|сат|жақ|сана|
+maq|1|Мақалды аяқта: «Кітап — білім …»|бұлағы|кілті|үйі|жолы|
+maq|1|Мақалды аяқта: «Үлкенге — құрмет, кішіге — …»|ізет|сыйлық|ақыл|тәтті|
+maq|2|Мақалды аяқта: «Білекті бірді жығар, білімді …»|мыңды жығар|бәрін жеңер|алысқа кетер|көпті көрер|
+maq|2|Мақалды аяқта: «Еңбек етсең ерінбей, тояды қарның …»|тіленбей|күлмей|ұйықтамай|жүгірмей|
+maq|2|Мақалды аяқта: «Сабыр түбі — …»|сары алтын|ақ күміс|терең көл|жасыл бақ|
+maq|2|Мақалды аяқта: «Сұраудан ұялма, …»|білмегеніңнен ұял|көп сөйлеуден ұял|күлуден ұял|ұйқыдан ұял|
+maq|2|Мақалды аяқта: «Ат — ер …»|қанаты|досы|байлығы|сәні|
+maq|2|Мақалды аяқта: «Ұяда не көрсең, ұшқанда …»|соны ілерсің|соны жейсің|соны айтасың|соны ұмытасың|
+maq|2|Мақалды аяқта: «Жігітке жеті өнер де …»|аз|көп|жетеді|ауыр|
+maq|2|Мақалды аяқта: «Досы көпті … алмайды»|жау|жел|ұры|бөрі|
+maq|3|Мақалды аяқта: «Әке көрген оқ жонар, шеше көрген …»|тон пішер|ас пісірер|ән салар|кілем тоқыр|
+maq|3|Мақалды аяқта: «Қызға қырық үйден …»|тыю|сыйлық|сәлем|ақыл|
+maq|3|Мақалды аяқта: «Ағаш тамырымен мықты, адам …»|досымен мықты|білімімен мықты|малымен мықты|үйімен мықты|
+maq|3|«Ел іші — алтын …» мақалын аяқта|бесік|сандық|қазына|үй|
+maq|3|Мақалды аяқта: «Тіл — тас жарады, тас жармаса — …»|бас жарады|жол ашады|үн шығарады|сөз табады|
+emo|1|[🐎🥛]Бұл не?|Қымыз|Шұбат|Айран|Шай|Қымыз — бие сүтінен ашытылған сусын.
+emo|1|[🐫🥛]Бұл не?|Шұбат|Қымыз|Қатық|Сүт|Шұбат — түйе сүтінен ашытылады.
+emo|1|[⛺🐑🧶]Бұл не?|Киіз үй|Шатыр|Сарай|Отау|Киіз үй жүнді басып жасалған киізден тігіледі.
+emo|1|[🍖🍝🧅]Қай тағам?|Бесбармақ|Палау|Лағман|Манты|Бесбармақты қолмен жеген, аты содан.
+emo|1|[🌷☀️📅 22.03]Қай мереке?|Наурыз|Тәуелсіздік күні|Жаңа жыл|Құрбан айт|
+emo|1|[🍎🏙️⛰️]Қай қала?|Алматы|Астана|Шымкент|Атырау|Алматы — «алмалы» деген сөзден шыққан.
+emo|1|[🐎🐐🏃]Қай ұлттық ойын?|Көкпар|Қыз қуу|Аударыспақ|Бәйге|
+emo|1|[🚀🌌🏜️]Не туралы?|Байқоңыр|Бурабай|Медеу|Түркістан|
+emo|1|[🟦☀️🦅]Бұл не?|Қазақстан туы|Елтаңба|Әнұран|Бәйтерек|
+emo|1|[🥟💨]Қай тағам?|Манты|Бауырсақ|Самса|Құймақ|Манты буға пісіріледі.
+emo|1|[🎤⭐📺]Бұл не?|Ән байқауы|Футбол|Жаңалықтар|Ауа райы|
+emo|2|[🦅👤🏔️]Кім?|Бүркітші|Малшы|Аңшы ит|Ақын|Бүркітпен аң аулау — ЮНЕСКО тізіміндегі мұра.
+emo|2|[🌳🥚🏙️]Қай ғимарат?|Бәйтерек|Хан Шатыр|Ақорда|Көктөбе|Бәйтеректің басында алтын «жұмыртқа» бар.
+emo|2|[👶👣✂️]Қай салт?|Тұсаукесер|Беташар|Шілдехана|Тоқым қағар|
+emo|2|[👰🙈🎵]Қай салт?|Беташар|Тұсаукесер|Ерулік|Сүйінші|Беташарда келіннің бетін жыр айтып ашады.
+emo|2|[🐎💨👧👦]Қай ұлттық ойын?|Қыз қуу|Көкпар|Теңге алу|Бәйге|
+emo|2|[🐆❄️⛰️]Қай аң?|Барыс|Қасқыр|Аю|Түлкі|Барысты ілбіс деп те атайды.
+emo|2|[🌊⬇️🐟💔]Не туралы?|Арал теңізі|Каспий|Балқаш|Алакөл|
+emo|2|[🐑🦴🎯]Қай ойын?|Асық ату|Тоғызқұмалақ|Көкпар|Бес тас|
+emo|2|[🍞🟤🛢️🔥]Қай тағам?|Бауырсақ|Шелпек|Таба нан|Құймақ|
+emo|3|[👶🎉🌙]Қай той?|Шілдехана|Тұсаукесер|Сүндет той|Тілашар|Шілдеханада сәбидің алғашқы түндерін күзеткен.
+emo|3|[🏠📦🍲🚚]Қай дәстүр?|Ерулік|Сүйінші|Көрімдік|Байғазы|Жаңа көшіп келгенді көршілері қонаққа шақырады.
+emo|3|[🐎🪵🎒🛤️]Қай той?|Тоқым қағар|Тұсаукесер|Беташар|Тілашар|Жас жігіт алғаш сапарға шыққанда жасалады.
+emo|3|[🕳️🕳️9️⃣🪨]Қай ұлттық ойын?|Тоғызқұмалақ|Асық ату|Дойбы|Бес тас|
+kz|1|Қазақстанның астанасы қай қала?|Астана|Алматы|Шымкент|Қарағанды|
+kz|1|Халқы ең көп қала қайсы?|Алматы|Астана|Шымкент|Ақтөбе|
+kz|1|Қазақстанның ұлттық валютасы?|Теңге|Сом|Рубль|Манат|Теңге 1993 жылы 15 қарашада енгізілді.
+kz|1|Тәуелсіздік күні қай күні?|16 желтоқсан|22 наурыз|1 мамыр|30 тамыз|
+kz|1|Алматыдағы әйгілі биік таулы мұз айдыны?|Медеу|Шымбұлақ|Көктөбе|Бурабай|
+kz|1|Қазақстан туындағы құс?|Қыран (бүркіт)|Аққу|Қарлығаш|Үкі|
+kz|1|Ғарышқа Гагарин қай айлақтан ұшты?|Байқоңыр|Канаверал|Плесецк|Восточный|
+kz|1|Геннадий Головкин қай спорт түрінде әйгілі?|Бокс|Футбол|Теннис|Шахмат|
+kz|2|Қазақстандағы ең биік шың?|Хан Тәңірі|Эверест|Белуха|Талғар|Хан Тәңірінің биіктігі шамамен 7000 метр.
+kz|2|Балқаш көлінің ерекшелігі?|Бір жағы тұщы, бір жағы тұзды|Ол ешқашан қатпайды|Ол таудың басында|Ол дөп-дөңгелек|
+kz|2|Әлемдегі ең үлкен тұйық су айдыны?|Каспий|Балқаш|Арал|Алакөл|
+kz|2|Ғарышқа ұшқан тұңғыш қазақ кім?|Тоқтар Әубәкіров|Талғат Мұсабаев|Айдын Айымбетов|Юрий Гагарин|Тоқтар Әубәкіров 1991 жылы ұшқан.
+kz|2|Қазақ хандығы қай жылы құрылған?|1465|1991|1219|1700|
+kz|2|Қазақ хандығының негізін қалаған хандар?|Керей мен Жәнібек|Абылай мен Кенесары|Тәуке мен Қасым|Есім мен Әз Жәнібек|
+kz|2|«Абай жолы» романының авторы?|Мұхтар Әуезов|Сәбит Мұқанов|Ілияс Есенберлин|Абай|
+kz|2|«Қазақстанның Швейцариясы» деп қай жерді атайды?|Бурабай|Шарын|Маңғыстау|Медеу|
+kz|2|Елтаңбаның ортасындағы басты бейне?|Шаңырақ|Бүркіт|Барыс|Бәйтерек|Шаңырақ — ортақ үйдің, бірліктің белгісі.
+kz|2|2022 жылы Уимблдонды жеңген қазақстандық теннисші?|Елена Рыбакина|Юлия Путинцева|Александр Бублик|Ярослава Шведова|
+kz|2|Қожа Ахмет Ясауи кесенесі қай қалада?|Түркістан|Тараз|Отырар|Қызылорда|
+kz|3|Абайдың «Қара сөздері» нешеу?|45|30|100|12|
+kz|3|Тоғызқұмалақта әр ойыншыда неше отау бар?|9|7|12|5|
+kz|3|Шарын шатқалын көбіне қай әйгілі каньонның «інісі» дейді?|Ұлы каньон (АҚШ)|Колка|Фиш-Ривер|Тара|
+kz|3|Қазақстан аумағынан ағатын ең ұзын өзен?|Ертіс|Іле|Сырдария|Есіл|
+kz|3|2012 жылғы Лондон Олимпиадасында үштік секіруден чемпион болған кім?|Ольга Рыпакова|Зульфия Чиншанло|Илья Ильин|Серік Сәпиев|
+kz|3|Астана 1997 жылға дейін қалай аталған? (бір атауы)|Ақмола|Ақтау|Ақсу|Ақтөбе|Қала Целиноград, Ақмола, Астана, Нұр-Сұлтан деп те аталған.
+sal|1|Киіз үйдің төбесіндегі дөңгелек бөлігі?|Шаңырақ|Уық|Кереге|Есік|
+sal|1|Наурыз көже неше дәмнен тұрады?|7|3|5|12|
+sal|1|Тойда басқа шашылатын тәттілер мен тиындар?|Шашу|Сүйінші|Байғазы|Көрімдік|
+sal|1|Бала алғаш қадам басқанда жасалатын той?|Тұсаукесер|Беташар|Тоқым қағар|Ерулік|
+sal|1|Қазақтар ата-тегін неше атаға дейін білуі керек деп есептейді?|7|3|5|12|
+sal|1|Кептірілген ашыған сүзбеден жасалатын дәмді тағам?|Құрт|Ірімшік|Қазы|Шелпек|
+sal|2|Киіз үйдің торлы қабырғасы қалай аталады?|Кереге|Уық|Шаңырақ|Туырлық|
+sal|2|Шаңырақ пен керегені жалғайтын ұзын ағаштар?|Уық|Бақан|Кереге|Сықырлауық|
+sal|2|Дастарқанда құрметті қонаққа ұсынылатын мүше?|Қой басы|Тұяқ|Құйрық|Өкпе|
+sal|2|Қуанышты хабар әкелгенге берілетін сыйлық?|Сүйінші|Байғазы|Көрімдік|Шашу|
+sal|2|Жаңа киім алғанда достарына беретін кішкене сыйлық?|Байғазы|Сүйінші|Ерулік|Шашу|
+sal|2|Етті бауыр-өкпемен бірге турап қуыратын тағам?|Қуырдақ|Бесбармақ|Сорпа|Палау|
+sal|2|Жылқы етінен жасалатын шұжық?|Қазы|Қарта|Жал|Сүр|
+sal|2|Бала оқуға бара жатқанда жасалатын той?|Тілашар|Тұсаукесер|Шілдехана|Ерулік|
+sal|3|Тары, сары май мен қанттан жасалатын тәтті?|Жент|Шұбат|Қазы|Құрт|
+sal|3|Жаңа туған сәбиді алғаш көргенде берілетін сыйлық?|Көрімдік|Байғазы|Сүйінші|Ерулік|
+sal|3|Жаңа көшіп келген көршіні шақырып жасалатын дәстүр?|Ерулік|Сүйінші|Көрімдік|Байғазы|
+sal|3|Киіз үйдің сыртын жабатын киіз?|Туырлық|Кереге|Шаңырақ|Түндік|Түндік — шаңырақтың үстін жабатын киіз.
+jum|1|Сан қатарын жалғастыр: 2, 4, 8, 16, …|32|24|20|18|
+jum|1|Жұмбақ: «Аузы жоқ, тілі жоқ, бәрін айтып береді.»|Кітап|Қасық|Құс|Бала|
+jum|2|Жұмбақ: «Қанаты жоқ ұшады, көзі жоқ жылайды.»|Бұлт|Құс|Ұшақ|Көбелек|
+jum|2|Жұмбақ: «Бір бәйтеректе 12 бұтақ, әр бұтақта 4 ұя, әр ұяда 7 жұмыртқа.»|Жыл|Алма ағашы|Құс ұясы|Сағат|12 ай, 4 апта, 7 күн.
+jum|2|Жұмбақ: «Қыста тоңбайды, жазда күймейді, түсін өзгертпейді.»|Шырша|Тас|Қар|Қайың|
+jum|2|Жұмбақ: «Таңда төрт аяқты, түсте екі аяқты, кешке үш аяқты.»|Адам|Ит|Құс|Үстел|Кешке — қартайғанда, таяқпен жүреді.
+jum|2|Себетте 3 алма бар еді, сен 2-ін алдың. Сенде неше алма бар?|2|1|3|0|
+jum|2|Қай айларда 28 күн бар?|Барлық айларда|Тек ақпанда|Екі айда|Ешқайсында|
+jum|2|Жарыста екінші орындағыны басып озсаң, нешінші орындасың?|Екінші|Бірінші|Үшінші|Соңғы|
+jum|2|Ағашта 5 құс отыр еді, біреуін аңшы атып түсірді. Ағашта неше құс қалды?|Бірде-бір|4|5|1|Мылтық дауысынан қалғаны ұшып кетеді!
+jum|2|Анаңның баласы, бірақ ағаң да, інің де, әпкең де, сіңлің де емес. Бұл кім?|Сен өзің|Немере ағаң|Әкең|Нағашың|
+jum|3|Әке мен баланың жасының қосындысы 36. Әке баладан 30 жас үлкен. Бала нешеде?|3|6|4|5|
+jum|3|Бір кірпіш 1 кг және жарты кірпіш тұрады. Бір кірпіш неше кг?|2|1,5|1|3|
+jum|3|Үйде 4 бұрыш, әр бұрышта бір мысық, әр мысықтың алдында 3 мысық. Барлығы неше мысық?|4|12|16|7|
+jum|3|Қай сан келесі: 1, 1, 2, 3, 5, 8, …|13|11|12|16|
+bil|1|Күн жүйесіндегі ең үлкен ғаламшар?|Юпитер|Марс|Жер|Венера|
+bil|1|«Қызыл ғаламшар» деп қайсысын атайды?|Марс|Юпитер|Сатурн|Меркурий|
+bil|1|Өрмекшінің неше аяғы бар?|8|6|10|4|
+bil|1|Кемпірқосақта неше түс бар?|7|5|6|9|
+bil|1|Әлемдегі ең биік тау?|Эверест|Хан Тәңірі|Эльбрус|Монблан|
+bil|1|Ең үлкен мұхит?|Тынық мұхиты|Атлант мұхиты|Үнді мұхиты|Солтүстік Мұзды мұхит|
+bil|1|Футбол командасында алаңда неше ойыншы болады?|11|10|9|12|
+bil|1|Ең жылдам құрлық жануары?|Гепард|Арыстан|Жылқы|Қоян|
+bil|1|Жапонияның астанасы?|Токио|Пекин|Сеул|Осака|
+bil|1|Бір ғасырда неше жыл бар?|100|10|50|1000|
+bil|2|Ересек адамның неше тісі бар?|32|28|30|36|
+bil|2|Шахмат басында әр ойыншыда неше пешка бар?|8|6|10|16|
+bil|2|«Мона Лизаны» кім салған?|Леонардо да Винчи|Пикассо|Ван Гог|Микеланджело|
+bil|2|Пингвиндер негізінен қай жерде тұрады?|Оңтүстік жарты шарда|Солтүстік полюсте|Сахарада|Алтайда|
+bil|2|Бал арасының неше аяғы бар?|6|8|4|10|
+bil|2|Дельфин қай топқа жатады?|Сүтқоректі|Балық|Қосмекенді|Бауырымен жорғалаушы|
+bil|2|Жарық жылдам ба, әлде дыбыс па?|Жарық|Дыбыс|Бірдей|Ауа райына байланысты|Сондықтан найзағайды күннің күркірегенінен бұрын көреміз.
+bil|3|Адам денесіндегі ең үлкен мүше?|Тері|Бауыр|Өкпе|Ми|
+bil|3|Пианинода неше клавиш бар?|88|72|100|64|
+bil|3|Судың қайнау температурасы (теңіз деңгейінде)?|100 °C|90 °C|120 °C|80 °C|
+tf|1|Қобыз ысқышпен тартылады.|Ш|
+tf|1|Қобыз — үрлеп ойнайтын аспап.|Ө|Қобызды ысқышпен тартады.
+tf|1|Арал теңізі соңғы 60 жылда қатты тартылды.|Ш|
+tf|1|Барыс — Қазақстанның символдарының бірі.|Ш|
+tf|1|Гагарин ғарышқа Байқоңырдан ұшқан.|Ш|
+tf|1|Наурыз — көктемгі күн мен түннің теңелу мерекесі.|Ш|
+tf|1|Пингвиндер ұша алады.|Ө|Олар жүзуге шебер.
+tf|2|Түйе өркешінде су сақтайды.|Ө|Өркеште май жиналады.
+tf|2|Алматы 1997 жылға дейін астана болған.|Ш|
+tf|2|Бал ұзақ уақыт бұзылмайды.|Ш|Мысыр пирамидаларынан табылған бал әлі жеуге жарамды болған.
+tf|2|Ай өзінен жарық шығарады.|Ө|Ай Күннің жарығын шағылыстырады.
+tf|2|Балқаш көлінің бір бөлігі тұщы, бір бөлігі тұзды.|Ш|
+tf|2|Қымыз түйе сүтінен ашытылады.|Ө|Қымыз — бие сүтінен, түйе сүтінен — шұбат.
+tf|2|Хан Тәңірі — Қазақстандағы ең биік шың.|Ш|
+tf|3|Сегізаяқтың үш жүрегі бар.|Ш|
+tf|3|Қазақ кирилл әліпбиінде 42 әріп бар.|Ш|
+tf|3|Каспий — ғылыми тұрғыдан әлемдегі ең үлкен көл.|Ш|
+tf|3|Абай «Қара сөздерін» 100 етіп жазған.|Ө|Қара сөздер саны — 45.
+tf|3|Жетігеннің жеті ішегі бар.|Ш|
+yr|1|Қазақстан тәуелсіздігін қай жылы жариялады?|1991|1900|2025|30|16 желтоқсан — Тәуелсіздік күні.
+yr|1|Юрий Гагарин ғарышқа қай жылы ұшты?|1961|1900|2025|30|Ол Байқоңырдан ұшқан.
+yr|1|Астана елорда болып қай жылы жарияланды?|1997|1900|2025|30|
+yr|1|Елена Рыбакина Уимблдонды қай жылы жеңді?|2022|1990|2025|12|
+yr|1|Астанада EXPO көрмесі қай жылы өтті?|2017|1990|2025|12|
+yr|2|Теңге қай жылы енгізілді?|1993|1950|2025|25|
+yr|2|Қазақ хандығы қай жылы құрылды?|1465|1200|1900|90|
+yr|2|Тоқтар Әубәкіров ғарышқа қай жылы ұшты?|1991|1950|2025|25|
+yr|2|Димаш Құдайберген «Singer» жобасында қай жылы өнер көрсетті?|2017|1990|2025|12|
+yr|2|Желтоқсан оқиғасы қай жылы болды?|1986|1900|2025|30|
+yr|2|Қазақстан БҰҰ-ға қай жылы мүше болды?|1992|1945|2025|25|
+yr|2|Адам Айға алғаш қай жылы қонды?|1969|1900|2025|30|
+yr|2|Байқоңыр ғарыш айлағы қай жылы құрылды?|1955|1900|2025|30|
+yr|3|Абай Құнанбайұлы қай жылы туған?|1845|1700|1950|60|
+yr|3|«Менің Қазақстаным» әні қай жылы жазылды?|1956|1900|2025|30|Әнұран ретінде 2006 жылы бекітілді.
+yr|3|«Қыз Жібек» фильмі қай жылы шықты?|1970|1930|2025|25|
+yr|3|Медеу мұз айдыны қай жылы ашылды?|1972|1930|2025|25|
+yr|3|Шәмші Қалдаяқов қай жылы туған?|1930|1880|2000|35|
+yr|3|Алматы мен Астанада Қысқы Азия ойындары қай жылы өтті?|2011|1990|2025|12|
+`,ru:`
+muz|1|Как по-казахски называют человека, который поёт песни?|Әнші|Күйші|Ақын|Жыршы|
+muz|1|Кто автор кюя «Сарыарқа»?|Курмангазы|Абай|Шамши Калдаяков|Димаш Кудайберген|Курмангазы написал также кюи «Адай» и «Балбырауын».
+muz|1|Как называется государственный гимн Казахстана?|«Менің Қазақстаным»|«Елім-ай»|«Сарыарқа»|«Атамекен»|Музыку гимна написал Шамши Калдаяков.
+muz|1|Какая группа из Казахстана поёт Q-pop?|Ninety One|BTS|Imagine Dragons|Queen|Ninety One — группа, с которой начался Q-pop.
+muz|1|На каком инструменте играют смычком?|Кобыз|Шанкобыз|Сыбызгы|Дауылпаз|По легенде, кобыз связан с именем Коркыт-ата.
+muz|1|Скрипка, фортепиано, гитара: что это?|Музыкальные инструменты|Виды танца|Жанры песен|Ноты|
+muz|2|Как по-казахски называют музыканта, исполняющего кюи?|Күйші|Әнші|Жыршы|Биші|
+muz|2|Какой инструмент духовой?|Сыбызгы|Шанкобыз|Жетиген|Кобыз|Сыбызгы делают из тростника или дерева.
+muz|2|С каким числом связано название инструмента «жетиген»?|7|5|3|10|У жетигена семь струн («жеті» — семь).
+muz|2|Какой инструмент держат у рта и щиплют его язычок?|Шанкобыз|Сазсырнай|Дауылпаз|Жетиген|Шанкобыз чаще всего делают из металла.
+muz|2|Какой инструмент ударный?|Дауылпаз|Сыбызгы|Шанкобыз|Кобыз|В дауылпаз раньше били в походах и на охоте.
+muz|2|Кто написал музыку песни «Менің Қазақстаным»?|Шамши Калдаяков|Нургиса Тлендиев|Курмангазы|Ахмет Жубанов|Шамши написал эту песню в 1956 году.
+muz|2|В шоу «Singer» какой страны прославился Димаш Кудайберген в 2017 году?|Китай|Корея|Япония|Турция|Говорят, диапазон голоса Димаша почти шесть октав.
+muz|2|Кто автор песни «Көзімнің қарасы»?|Абай Кунанбайулы|Биржан сал|Акан сери|Жамбыл Жабаев|Абай был не только поэтом, но и композитором.
+muz|3|Как звали знаменитого скакуна Акана сери, ставшего песней?|Кулагер|Тайбурыл|Тарлан|Байшубар|Тайбурыл — конь батыра Кобыланды.
+muz|3|Кто автор кюя «Ана бұйрығы»?|Дина Нурпеисова|Курмангазы|Таттимбет|Казангап|Дина — ученица Курмангазы.
+muz|3|Кто автор кюя «Көкейкесті»?|Таттимбет|Дина Нурпеисова|Сугир|Курмангазы|Таттимбет — мастер кюев шертпе.
+muz|3|Кто основал оркестр «Отырар сазы»?|Нургиса Тлендиев|Шамши Калдаяков|Ахмет Жубанов|Дина Нурпеисова|Оркестр создан в 1981 году.
+muz|3|Кого называют «королём казахского вальса»?|Шамши Калдаяков|Нургиса Тлендиев|Ахмет Жубанов|Мукагали Макатаев|
+muz|3|С каким историческим периодом связана песня «Елім-ай»?|Актабан шубырынды|Великая Отечественная война|Декабрьские события|Обретение независимости|Песня о бедствии времён джунгарского нашествия.
+muz|3|Кто создал оркестр народных инструментов имени Курмангазы?|Ахмет Жубанов|Нургиса Тлендиев|Шамши Калдаяков|Абай|Оркестр создан в 1934 году.
+maq|1|Закончи казахскую пословицу: «Өнер алды — …» (Начало всех искусств — …)|красноречие|сильная рука|глубокая мысль|сладкое слово|
+maq|1|Закончи пословицу: «Отан — оттан да …» (Родина дороже огня, она …)|горячее|светлее|дороже|выше|
+maq|1|Закончи пословицу: «Семь раз отмерь, один раз …»|отрежь|скажи|иди|смейся|
+maq|1|Закончи пословицу: «Где есть единство — там …»|жизнь|богатство|смех|праздник|
+maq|1|Закончи пословицу: «Срубил одно дерево — посади …»|десять|два|сто|одно|
+maq|1|Закончи пословицу: «Книга — родник …»|знаний|ключей|домов|дорог|
+maq|1|Закончи пословицу: «Старшим — почёт, младшим — …»|уважение|подарок|совет|сладости|
+maq|2|Закончи пословицу: «Сильный одолеет одного, знающий одолеет …»|тысячу|всех|далёкого|многих|
+maq|2|Закончи пословицу: «Трудись без лени — будешь сыт, не …»|прося|смеясь|не спя|бегая|
+maq|2|Закончи пословицу: «Терпение на дне — это …»|чистое золото|белое серебро|глубокое озеро|зелёный сад|
+maq|2|Закончи пословицу: «Не стыдись спрашивать, …»|стыдись не знать|стыдись много говорить|стыдись смеяться|стыдись спать|
+maq|2|Закончи пословицу: «Конь — это … джигита»|крылья|друг|богатство|красота|
+maq|2|Закончи пословицу: «Что увидишь в гнезде, то и …, когда вылетишь»|подхватишь|съешь|скажешь|забудешь|
+maq|2|Закончи пословицу: «Джигиту и семи ремёсел …»|мало|много|хватит|тяжело|
+maq|2|Закончи пословицу: «У кого много друзей, того … не одолеет»|враг|ветер|вор|волк|
+maq|3|Закончи пословицу: «Видевший отца стрелы строгает, видевшая мать — …»|шубы кроит|еду варит|песни поёт|ковры ткёт|
+maq|3|Закончи пословицу: «Девушку воспитывают запретом из сорока …»|домов|подарков|приветов|советов|
+maq|3|Закончи пословицу: «Дерево сильно корнями, человек …»|друзьями|знаниями|скотом|домом|
+maq|3|Закончи пословицу: «Родная земля — золотая …»|колыбель|шкатулка|казна|юрта|
+maq|3|Закончи пословицу: «Слово камень расколет, а не расколет камень — …»|голову расколет|путь откроет|звук издаст|слово найдёт|
+emo|1|[🐎🥛]Что это?|Кумыс|Шубат|Айран|Чай|Кумыс — напиток из кобыльего молока.
+emo|1|[🐫🥛]Что это?|Шубат|Кумыс|Катык|Молоко|Шубат делают из верблюжьего молока.
+emo|1|[⛺🐑🧶]Что это?|Юрта|Палатка|Дворец|Отау|Юрту покрывают войлоком из шерсти.
+emo|1|[🍖🍝🧅]Какое блюдо?|Бешбармак|Плов|Лагман|Манты|Бешбармак ели руками, отсюда и название: «пять пальцев».
+emo|1|[🌷☀️📅 22.03]Какой праздник?|Наурыз|День независимости|Новый год|Курбан айт|
+emo|1|[🍎🏙️⛰️]Какой город?|Алматы|Астана|Шымкент|Атырау|Название связано со словом «алма» — яблоко.
+emo|1|[🐎🐐🏃]Какая национальная игра?|Кокпар|Кыз куу|Аударыспак|Байге|
+emo|1|[🚀🌌🏜️]О чём это?|Байконур|Бурабай|Медеу|Туркестан|
+emo|1|[🟦☀️🦅]Что это?|Флаг Казахстана|Герб|Гимн|Байтерек|
+emo|1|[🥟💨]Какое блюдо?|Манты|Баурсаки|Самса|Блины|Манты готовят на пару.
+emo|1|[🎤⭐📺]Что это?|Песенный конкурс|Футбол|Новости|Прогноз погоды|
+emo|2|[🦅👤🏔️]Кто это?|Беркутчи|Пастух|Охотничья собака|Акын|Охота с беркутом входит в список наследия ЮНЕСКО.
+emo|2|[🌳🥚🏙️]Какое здание?|Байтерек|Хан Шатыр|Акорда|Коктобе|На вершине Байтерека — золотое «яйцо».
+emo|2|[👶👣✂️]Какой обряд?|Тусаукесер|Беташар|Шилдехана|Токым кагар|
+emo|2|[👰🙈🎵]Какой обряд?|Беташар|Тусаукесер|Ерулик|Суюнши|На беташаре лицо невесты открывают под песню.
+emo|2|[🐎💨👧👦]Какая национальная игра?|Кыз куу|Кокпар|Тенге алу|Байге|
+emo|2|[🐆❄️⛰️]Какой зверь?|Снежный барс|Волк|Медведь|Лиса|Снежного барса по-казахски называют «барыс» или «ілбіс».
+emo|2|[🌊⬇️🐟💔]О чём это?|Аральское море|Каспий|Балхаш|Алаколь|
+emo|2|[🐑🦴🎯]Какая игра?|Асык ату|Тогызкумалак|Кокпар|Бес тас|
+emo|2|[🍞🟤🛢️🔥]Какое блюдо?|Баурсаки|Шелпек|Таба нан|Блины|
+emo|3|[👶🎉🌙]Какой праздник?|Шилдехана|Тусаукесер|Сундет той|Тилашар|На шилдехане охраняли первые ночи младенца.
+emo|3|[🏠📦🍲🚚]Какой обычай?|Ерулик|Суюнши|Коримдик|Байгазы|Соседи приглашают в гости тех, кто только что переехал.
+emo|3|[🐎🪵🎒🛤️]Какой праздник?|Токым кагар|Тусаукесер|Беташар|Тилашар|Его устраивают, когда юноша впервые отправляется в путь.
+emo|3|[🕳️🕳️9️⃣🪨]Какая национальная игра?|Тогызкумалак|Асык ату|Шашки|Бес тас|
+kz|1|Какой город — столица Казахстана?|Астана|Алматы|Шымкент|Караганда|
+kz|1|Какой город самый населённый?|Алматы|Астана|Шымкент|Актобе|
+kz|1|Национальная валюта Казахстана?|Тенге|Сом|Рубль|Манат|Тенге ввели 15 ноября 1993 года.
+kz|1|Когда отмечают День независимости?|16 декабря|22 марта|1 мая|30 августа|
+kz|1|Знаменитый высокогорный каток в Алматы?|Медеу|Шымбулак|Коктобе|Бурабай|
+kz|1|Какая птица на флаге Казахстана?|Беркут (степной орёл)|Лебедь|Ласточка|Сова|
+kz|1|С какого космодрома полетел Гагарин?|Байконур|Канаверал|Плесецк|Восточный|
+kz|1|Каким видом спорта прославился Геннадий Головкин?|Бокс|Футбол|Теннис|Шахматы|
+kz|2|Самая высокая вершина Казахстана?|Хан-Тенгри|Эверест|Белуха|Талгар|Высота Хан-Тенгри около 7000 метров.
+kz|2|Чем особенно озеро Балхаш?|Одна часть пресная, другая солёная|Оно никогда не замерзает|Оно на вершине горы|Оно идеально круглое|
+kz|2|Самый большой замкнутый водоём в мире?|Каспий|Балхаш|Арал|Алаколь|
+kz|2|Кто первый казах, полетевший в космос?|Токтар Аубакиров|Талгат Мусабаев|Айдын Аимбетов|Юрий Гагарин|Токтар Аубакиров полетел в 1991 году.
+kz|2|В каком году основано Казахское ханство?|1465|1991|1219|1700|
+kz|2|Какие ханы основали Казахское ханство?|Керей и Жанибек|Абылай и Кенесары|Тауке и Касым|Есим и Аз-Жанибек|
+kz|2|Кто автор романа «Путь Абая»?|Мухтар Ауэзов|Сабит Муканов|Ильяс Есенберлин|Абай|
+kz|2|Какое место называют «казахстанской Швейцарией»?|Бурабай|Чарын|Мангистау|Медеу|
+kz|2|Главный образ в центре герба?|Шанырак|Беркут|Барс|Байтерек|Шанырак — символ общего дома и единства.
+kz|2|Какая теннисистка из Казахстана выиграла Уимблдон в 2022 году?|Елена Рыбакина|Юлия Путинцева|Александр Бублик|Ярослава Шведова|
+kz|2|В каком городе мавзолей Ходжи Ахмеда Ясави?|Туркестан|Тараз|Отрар|Кызылорда|
+kz|3|Сколько «Слов назидания» (Қара сөздер) у Абая?|45|30|100|12|
+kz|3|Сколько лунок у каждого игрока в тогызкумалаке?|9|7|12|5|
+kz|3|«Младшим братом» какого каньона называют Чарын?|Большой каньон (США)|Колка|Фиш-Ривер|Тара|
+kz|3|Самая длинная река, текущая по Казахстану?|Иртыш|Или|Сырдарья|Ишим|
+kz|3|Кто стал олимпийской чемпионкой по тройному прыжку в Лондоне-2012?|Ольга Рыпакова|Зульфия Чиншанло|Илья Ильин|Серик Сапиев|
+kz|3|Как называлась Астана до 1997 года? (одно из названий)|Акмола|Актау|Аксу|Актобе|Город назывался также Целиноград, Акмола, Астана, Нур-Султан.
+sal|1|Как называется круглая верхушка юрты?|Шанырак|Уык|Кереге|Дверь|
+sal|1|Из скольких ингредиентов состоит наурыз-коже?|7|3|5|12|
+sal|1|Как называются сладости и монеты, которые осыпают на празднике?|Шашу|Суюнши|Байгазы|Коримдик|
+sal|1|Какой праздник устраивают, когда ребёнок делает первые шаги?|Тусаукесер|Беташар|Токым кагар|Ерулик|
+sal|1|До скольких поколений предков казахи должны знать свой род?|7|3|5|12|
+sal|1|Вкусное лакомство из сушёного кислого творога?|Курт|Иримшик|Казы|Шелпек|
+sal|2|Как называется решётчатая стена юрты?|Кереге|Уык|Шанырак|Туырлык|
+sal|2|Длинные жерди, соединяющие шанырак и кереге?|Уык|Бакан|Кереге|Сыкырлауык|
+sal|2|Что подают самому почётному гостю за дастарханом?|Баранью голову|Копыто|Курдюк|Лёгкое|
+sal|2|Подарок тому, кто принёс радостную весть?|Суюнши|Байгазы|Коримдик|Шашу|
+sal|2|Маленький подарок друзьям, когда купил обновку?|Байгазы|Суюнши|Ерулик|Шашу|
+sal|2|Блюдо из мяса с печенью и лёгким, нарезанных и обжаренных?|Куырдак|Бешбармак|Сорпа|Плов|
+sal|2|Колбаса из конины?|Казы|Карта|Жал|Сур|
+sal|2|Праздник, когда ребёнок начинает учиться?|Тилашар|Тусаукесер|Шилдехана|Ерулик|
+sal|3|Сладость из проса, масла и сахара?|Жент|Шубат|Казы|Курт|
+sal|3|Подарок, когда впервые видишь новорождённого?|Коримдик|Байгазы|Суюнши|Ерулик|
+sal|3|Обычай приглашать в гости новых соседей?|Ерулик|Суюнши|Коримдик|Байгазы|
+sal|3|Войлок, которым покрывают стены юрты снаружи?|Туырлык|Кереге|Шанырак|Тундик|Тундик — войлок, закрывающий шанырак сверху.
+jum|1|Продолжи ряд: 2, 4, 8, 16, …|32|24|20|18|
+jum|1|Загадка: «Нет рта, нет языка, а всё расскажет.»|Книга|Ложка|Птица|Ребёнок|
+jum|2|Загадка: «Без крыльев летит, без глаз плачет.»|Туча|Птица|Самолёт|Бабочка|
+jum|2|Загадка: «На одном дереве 12 веток, на каждой 4 гнезда, в каждом 7 яиц.»|Год|Яблоня|Птичье гнездо|Часы|12 месяцев, 4 недели, 7 дней.
+jum|2|Загадка: «Зимой не мёрзнет, летом не горит, цвет не меняет.»|Ель|Камень|Снег|Берёза|
+jum|2|Загадка: «Утром на четырёх ногах, днём на двух, вечером на трёх.»|Человек|Собака|Птица|Стол|Вечером, в старости, ходит с палочкой.
+jum|2|В корзине было 3 яблока, ты взял 2. Сколько яблок у тебя?|2|1|3|0|
+jum|2|В каких месяцах есть 28 дней?|Во всех|Только в феврале|В двух|Ни в одном|
+jum|2|Ты обогнал второго в забеге. Какое у тебя место?|Второе|Первое|Третье|Последнее|
+jum|2|На дереве сидели 5 птиц, охотник подстрелил одну. Сколько птиц осталось на дереве?|Ни одной|4|5|1|От выстрела остальные улетели!
+jum|2|Сын твоей мамы, но не брат и не сестра тебе. Кто это?|Ты сам|Двоюродный брат|Папа|Дядя|
+jum|3|Отцу и сыну вместе 36 лет. Отец старше сына на 30 лет. Сколько лет сыну?|3|6|4|5|
+jum|3|Кирпич весит 1 кг и ещё полкирпича. Сколько весит кирпич?|2 кг|1,5 кг|1 кг|3 кг|
+jum|3|В комнате 4 угла, в каждом углу кошка, напротив каждой кошки 3 кошки. Сколько всего кошек?|4|12|16|7|
+jum|3|Какое число следующее: 1, 1, 2, 3, 5, 8, …|13|11|12|16|
+bil|1|Самая большая планета Солнечной системы?|Юпитер|Марс|Земля|Венера|
+bil|1|Какую планету называют «красной»?|Марс|Юпитер|Сатурн|Меркурий|
+bil|1|Сколько ног у паука?|8|6|10|4|
+bil|1|Сколько цветов у радуги?|7|5|6|9|
+bil|1|Самая высокая гора в мире?|Эверест|Хан-Тенгри|Эльбрус|Монблан|
+bil|1|Самый большой океан?|Тихий|Атлантический|Индийский|Северный Ледовитый|
+bil|1|Сколько игроков футбольной команды на поле?|11|10|9|12|
+bil|1|Самое быстрое сухопутное животное?|Гепард|Лев|Лошадь|Заяц|
+bil|1|Столица Японии?|Токио|Пекин|Сеул|Осака|
+bil|1|Сколько лет в одном веке?|100|10|50|1000|
+bil|2|Сколько зубов у взрослого человека?|32|28|30|36|
+bil|2|Сколько пешек у каждого игрока в начале шахматной партии?|8|6|10|16|
+bil|2|Кто написал «Мону Лизу»?|Леонардо да Винчи|Пикассо|Ван Гог|Микеланджело|
+bil|2|Где в основном живут пингвины?|В Южном полушарии|На Северном полюсе|В Сахаре|На Алтае|
+bil|2|Сколько ног у пчелы?|6|8|4|10|
+bil|2|К какой группе относится дельфин?|Млекопитающие|Рыбы|Земноводные|Пресмыкающиеся|
+bil|2|Что быстрее: свет или звук?|Свет|Звук|Одинаково|Зависит от погоды|Поэтому молнию мы видим раньше, чем слышим гром.
+bil|3|Самый большой орган человеческого тела?|Кожа|Печень|Лёгкие|Мозг|
+bil|3|Сколько клавиш у пианино?|88|72|100|64|
+bil|3|Температура кипения воды (на уровне моря)?|100 °C|90 °C|120 °C|80 °C|
+tf|1|На кобызе играют смычком.|Ш|
+tf|1|Кобыз — духовой инструмент.|Ө|На кобызе играют смычком.
+tf|1|За последние 60 лет Аральское море сильно обмелело.|Ш|
+tf|1|Снежный барс — один из символов Казахстана.|Ш|
+tf|1|Гагарин полетел в космос с Байконура.|Ш|
+tf|1|Наурыз — праздник весеннего равноденствия.|Ш|
+tf|1|Пингвины умеют летать.|Ө|Зато они отлично плавают.
+tf|2|Верблюд хранит в горбу воду.|Ө|В горбу накапливается жир.
+tf|2|Алматы была столицей до 1997 года.|Ш|
+tf|2|Мёд может храниться очень долго и не портиться.|Ш|Мёд из египетских пирамид оказался всё ещё съедобным.
+tf|2|Луна сама излучает свет.|Ө|Луна отражает свет Солнца.
+tf|2|Одна часть озера Балхаш пресная, другая солёная.|Ш|
+tf|2|Кумыс делают из верблюжьего молока.|Ө|Кумыс — из кобыльего, из верблюжьего — шубат.
+tf|2|Хан-Тенгри — самая высокая вершина Казахстана.|Ш|
+tf|3|У осьминога три сердца.|Ш|
+tf|3|В казахском алфавите на кириллице 42 буквы.|Ш|
+tf|3|С научной точки зрения Каспий — самое большое озеро в мире.|Ш|
+tf|3|Абай написал 100 «Слов назидания».|Ө|«Слов назидания» — 45.
+tf|3|У жетигена семь струн.|Ш|
+yr|1|В каком году Казахстан провозгласил независимость?|1991|1900|2025|30|16 декабря — День независимости.
+yr|1|В каком году Юрий Гагарин полетел в космос?|1961|1900|2025|30|Он стартовал с Байконура.
+yr|1|В каком году Астана стала столицей?|1997|1900|2025|30|
+yr|1|В каком году Елена Рыбакина выиграла Уимблдон?|2022|1990|2025|12|
+yr|1|В каком году в Астане прошла выставка EXPO?|2017|1990|2025|12|
+yr|2|В каком году ввели тенге?|1993|1950|2025|25|
+yr|2|В каком году основано Казахское ханство?|1465|1200|1900|90|
+yr|2|В каком году Токтар Аубакиров полетел в космос?|1991|1950|2025|25|
+yr|2|В каком году Димаш Кудайберген выступил в шоу «Singer»?|2017|1990|2025|12|
+yr|2|В каком году произошли Декабрьские события (Желтоқсан)?|1986|1900|2025|30|
+yr|2|В каком году Казахстан вступил в ООН?|1992|1945|2025|25|
+yr|2|В каком году человек впервые высадился на Луну?|1969|1900|2025|30|
+yr|2|В каком году основан космодром Байконур?|1955|1900|2025|30|
+yr|3|В каком году родился Абай Кунанбайулы?|1845|1700|1950|60|
+yr|3|В каком году написана песня «Менің Қазақстаным»?|1956|1900|2025|30|Гимном её утвердили в 2006 году.
+yr|3|В каком году вышел фильм «Кыз Жибек»?|1970|1930|2025|25|
+yr|3|В каком году открылся каток Медеу?|1972|1930|2025|25|
+yr|3|В каком году родился Шамши Калдаяков?|1930|1880|2000|35|
+yr|3|В каком году в Алматы и Астане прошли зимние Азиатские игры?|2011|1990|2025|12|
+`,en:`
+muz|1|What is the Kazakh word for a person who sings songs?|Әнші|Күйші|Ақын|Жыршы|
+muz|1|Who composed the kuy «Saryarka»?|Kurmangazy|Abai|Shamshi Kaldayakov|Dimash Qudaibergen|Kurmangazy also composed the kuys «Adai» and «Balbyrauyn».
+muz|1|What is the name of Kazakhstan's national anthem?|«Menің Qazaqstanym»|«Elim-ai»|«Saryarka»|«Atameken»|The anthem's music was written by Shamshi Kaldayakov.
+muz|1|Which Kazakh band sings Q-pop?|Ninety One|BTS|Imagine Dragons|Queen|Ninety One is the band that started Q-pop.
+muz|1|Which instrument is played with a bow?|Kobyz|Shankobyz|Sybyzgy|Dauylpaz|Legend links the kobyz to Korkyt Ata.
+muz|1|Violin, piano, guitar: what are they?|Musical instruments|Dances|Song genres|Notes|
+muz|2|What is the Kazakh word for a musician who performs kuys?|Күйші|Әнші|Жыршы|Биші|
+muz|2|Which instrument is a wind instrument?|Sybyzgy|Shankobyz|Zhetygen|Kobyz|The sybyzgy is made of reed or wood.
+muz|2|Which number is in the name of the «zhetygen»?|7|5|3|10|The zhetygen has seven strings («zheti» means seven).
+muz|2|Which instrument is held to the mouth and its tongue is plucked?|Shankobyz|Sazsyrnai|Dauylpaz|Zhetygen|The shankobyz is usually made of metal.
+muz|2|Which instrument is a drum?|Dauylpaz|Sybyzgy|Shankobyz|Kobyz|The dauylpaz was beaten on campaigns and hunts.
+muz|2|Who wrote the music for «Menің Qazaqstanym»?|Shamshi Kaldayakov|Nurgisa Tlendiyev|Kurmangazy|Akhmet Zhubanov|Shamshi wrote the song in 1956.
+muz|2|In which country's «Singer» show did Dimash Qudaibergen become famous in 2017?|China|Korea|Japan|Turkey|Dimash's vocal range is said to be almost six octaves.
+muz|2|Who wrote the song «Kozimnin karasy»?|Abai Kunanbaiuly|Birzhan Sal|Akan Seri|Zhambyl Zhabayev|Abai was a composer as well as a poet.
+muz|3|What was the name of Akan Seri's famous horse that became a song?|Kulager|Taiburyl|Tarlan|Baishubar|Taiburyl was the horse of the hero Kobylandy.
+muz|3|Who composed the kuy «Ana buiyrygy»?|Dina Nurpeisova|Kurmangazy|Tattimbet|Kazangap|Dina was a student of Kurmangazy.
+muz|3|Who composed the kuy «Kokeikesti»?|Tattimbet|Dina Nurpeisova|Sugir|Kurmangazy|Tattimbet was a master of shertpe kuys.
+muz|3|Who founded the «Otyrar Sazy» orchestra?|Nurgisa Tlendiyev|Shamshi Kaldayakov|Akhmet Zhubanov|Dina Nurpeisova|The orchestra was founded in 1981.
+muz|3|Who is called «the king of the Kazakh waltz»?|Shamshi Kaldayakov|Nurgisa Tlendiyev|Akhmet Zhubanov|Mukagali Makatayev|
+muz|3|Which period of history is the song «Elim-ai» about?|Aktaban Shubyryndy|World War II|December 1986 events|Independence|A song about the tragedy of the Dzungar invasion.
+muz|3|Who created the Kurmangazy folk instruments orchestra?|Akhmet Zhubanov|Nurgisa Tlendiyev|Shamshi Kaldayakov|Abai|The orchestra was founded in 1934.
+maq|1|Finish the Kazakh proverb: «Өнер алды — …» (The first of all arts is …)|eloquence|a strong arm|deep thought|a sweet word|
+maq|1|Finish the proverb: «Your homeland is … than fire»|hotter|brighter|dearer|higher|
+maq|1|Finish the proverb: «Measure seven times, … once»|cut|speak|walk|laugh|
+maq|1|Finish the proverb: «Where there is unity, there is …»|life|wealth|laughter|a feast|
+maq|1|Finish the proverb: «Cut down one tree, plant …»|ten|two|a hundred|one|
+maq|1|Finish the proverb: «A book is a spring of …»|knowledge|keys|homes|roads|
+maq|1|Finish the proverb: «Honour to the elders, … to the young»|kindness|gifts|advice|sweets|
+maq|2|Finish the proverb: «The strong beat one, the knowledgeable beat …»|a thousand|everyone|the far one|many|
+maq|2|Finish the proverb: «Work without laziness and you'll be fed without …»|begging|laughing|sleeping|running|
+maq|2|Finish the proverb: «At the bottom of patience lies …»|pure gold|white silver|a deep lake|a green garden|
+maq|2|Finish the proverb: «Don't be ashamed to ask, …»|be ashamed not to know|be ashamed to talk much|be ashamed to laugh|be ashamed to sleep|
+maq|2|Finish the proverb: «A horse is a rider's …»|wings|friend|wealth|beauty|
+maq|2|Finish the proverb: «What you see in the nest, you … when you fly»|pick up|eat|say|forget|
+maq|2|Finish the proverb: «Even seven crafts are … for a young man»|too few|too many|enough|too hard|
+maq|2|Finish the proverb: «A person with many friends can't be beaten by …»|an enemy|the wind|a thief|a wolf|
+maq|3|Finish the proverb: «He who saw his father carves arrows, she who saw her mother …»|cuts coats|cooks food|sings songs|weaves rugs|
+maq|3|Finish the proverb: «A girl is raised with rules from forty …»|homes|gifts|greetings|advisers|
+maq|3|Finish the proverb: «A tree is strong with its roots, a person …»|with friends|with knowledge|with cattle|with a house|
+maq|3|Finish the proverb: «The homeland is a golden …»|cradle|chest|treasure|yurt|
+maq|3|Finish the proverb: «A word splits a stone, and if not a stone, it splits …»|a head|a road|a sound|a word|
+emo|1|[🐎🥛]What is it?|Kumys|Shubat|Airan|Tea|Kumys is a drink made from mare's milk.
+emo|1|[🐫🥛]What is it?|Shubat|Kumys|Katyk|Milk|Shubat is made from camel's milk.
+emo|1|[⛺🐑🧶]What is it?|Yurt|Tent|Palace|Otau|A yurt is covered with felt made from wool.
+emo|1|[🍖🍝🧅]Which dish?|Beshbarmak|Plov|Lagman|Manty|Beshbarmak means «five fingers»: it was eaten by hand.
+emo|1|[🌷☀️📅 22.03]Which holiday?|Nauryz|Independence Day|New Year|Kurban Ait|
+emo|1|[🍎🏙️⛰️]Which city?|Almaty|Astana|Shymkent|Atyrau|The name comes from «alma», apple.
+emo|1|[🐎🐐🏃]Which national game?|Kokpar|Kyz kuu|Audaryspak|Baige|
+emo|1|[🚀🌌🏜️]What is it about?|Baikonur|Burabai|Medeu|Turkestan|
+emo|1|[🟦☀️🦅]What is it?|Flag of Kazakhstan|Coat of arms|Anthem|Baiterek|
+emo|1|[🥟💨]Which dish?|Manty|Baursak|Samsa|Pancakes|Manty are steamed.
+emo|1|[🎤⭐📺]What is it?|Song contest|Football|News|Weather forecast|
+emo|2|[🦅👤🏔️]Who is it?|Eagle hunter|Shepherd|Hunting dog|Akyn|Falconry with eagles is on the UNESCO heritage list.
+emo|2|[🌳🥚🏙️]Which building?|Baiterek|Khan Shatyr|Akorda|Koktobe|Baiterek has a golden «egg» at the top.
+emo|2|[👶👣✂️]Which tradition?|Tusaukeser|Betashar|Shildekhana|Tokym kagar|
+emo|2|[👰🙈🎵]Which tradition?|Betashar|Tusaukeser|Erulik|Suiinshi|At betashar the bride's face is unveiled with a song.
+emo|2|[🐎💨👧👦]Which national game?|Kyz kuu|Kokpar|Tenge alu|Baige|
+emo|2|[🐆❄️⛰️]Which animal?|Snow leopard|Wolf|Bear|Fox|In Kazakh the snow leopard is «barys» or «ilbis».
+emo|2|[🌊⬇️🐟💔]What is it about?|Aral Sea|Caspian Sea|Balkhash|Alakol|
+emo|2|[🐑🦴🎯]Which game?|Asyk atu|Togyzkumalak|Kokpar|Bes tas|
+emo|2|[🍞🟤🛢️🔥]Which dish?|Baursak|Shelpek|Taba nan|Pancakes|
+emo|3|[👶🎉🌙]Which celebration?|Shildekhana|Tusaukeser|Sundet toi|Tilashar|At shildekhana people guarded a newborn's first nights.
+emo|3|[🏠📦🍲🚚]Which custom?|Erulik|Suiinshi|Korimdik|Baigazy|Neighbours invite people who have just moved in.
+emo|3|[🐎🪵🎒🛤️]Which celebration?|Tokym kagar|Tusaukeser|Betashar|Tilashar|It is held when a young man sets off on his first journey.
+emo|3|[🕳️🕳️9️⃣🪨]Which national game?|Togyzkumalak|Asyk atu|Checkers|Bes tas|
+kz|1|Which city is the capital of Kazakhstan?|Astana|Almaty|Shymkent|Karaganda|
+kz|1|Which city has the largest population?|Almaty|Astana|Shymkent|Aktobe|
+kz|1|What is Kazakhstan's currency?|Tenge|Som|Ruble|Manat|The tenge was introduced on 15 November 1993.
+kz|1|When is Independence Day?|16 December|22 March|1 May|30 August|
+kz|1|Almaty's famous high-mountain ice rink?|Medeu|Shymbulak|Koktobe|Burabai|
+kz|1|Which bird is on the flag of Kazakhstan?|Golden eagle|Swan|Swallow|Owl|
+kz|1|From which cosmodrome did Gagarin fly?|Baikonur|Canaveral|Plesetsk|Vostochny|
+kz|1|Gennady Golovkin is famous in which sport?|Boxing|Football|Tennis|Chess|
+kz|2|The highest peak in Kazakhstan?|Khan Tengri|Everest|Belukha|Talgar|Khan Tengri is about 7,000 metres high.
+kz|2|What is special about Lake Balkhash?|One part is fresh, the other salty|It never freezes|It is on a mountain top|It is perfectly round|
+kz|2|The world's largest enclosed body of water?|Caspian Sea|Balkhash|Aral Sea|Alakol|
+kz|2|Who was the first Kazakh in space?|Toktar Aubakirov|Talgat Musabayev|Aidyn Aimbetov|Yuri Gagarin|Toktar Aubakirov flew in 1991.
+kz|2|In which year was the Kazakh Khanate founded?|1465|1991|1219|1700|
+kz|2|Which khans founded the Kazakh Khanate?|Kerei and Zhanibek|Abylai and Kenesary|Tauke and Kasym|Esim and Az-Zhanibek|
+kz|2|Who wrote the novel «The Path of Abai»?|Mukhtar Auezov|Sabit Mukanov|Ilyas Esenberlin|Abai|
+kz|2|Which place is called «the Switzerland of Kazakhstan»?|Burabai|Charyn|Mangystau|Medeu|
+kz|2|The main image in the centre of the coat of arms?|Shanyrak|Eagle|Snow leopard|Baiterek|The shanyrak stands for a shared home and unity.
+kz|2|Which Kazakhstani tennis player won Wimbledon in 2022?|Elena Rybakina|Yulia Putintseva|Alexander Bublik|Yaroslava Shvedova|
+kz|2|In which city is the Mausoleum of Khoja Ahmed Yasawi?|Turkestan|Taraz|Otrar|Kyzylorda|
+kz|3|How many «Words of Edification» (Qara sözder) did Abai write?|45|30|100|12|
+kz|3|How many pits does each player have in togyzkumalak?|9|7|12|5|
+kz|3|Charyn Canyon is called the «little brother» of which canyon?|Grand Canyon (USA)|Colca|Fish River|Tara|
+kz|3|The longest river flowing through Kazakhstan?|Irtysh|Ili|Syr Darya|Ishim|
+kz|3|Who won Olympic gold in the triple jump in London 2012?|Olga Rypakova|Zulfiya Chinshanlo|Ilya Ilyin|Serik Sapiyev|
+kz|3|What was Astana called before 1997? (one of its names)|Akmola|Aktau|Aksu|Aktobe|The city was also called Tselinograd, Akmola, Astana and Nur-Sultan.
+sal|1|What is the round top of a yurt called?|Shanyrak|Uyk|Kerege|Door|
+sal|1|How many ingredients go into Nauryz kozhe?|7|3|5|12|
+sal|1|Sweets and coins showered on people at a celebration?|Shashu|Suiinshi|Baigazy|Korimdik|
+sal|1|The celebration of a child's first steps?|Tusaukeser|Betashar|Tokym kagar|Erulik|
+sal|1|How many generations of ancestors should a Kazakh know?|7|3|5|12|
+sal|1|A tasty snack made of dried sour curd?|Kurt|Irimshik|Kazy|Shelpek|
+sal|2|What is the lattice wall of a yurt called?|Kerege|Uyk|Shanyrak|Tuyrlyk|
+sal|2|The long poles that join the shanyrak and the kerege?|Uyk|Bakan|Kerege|Sykyrlauyk|
+sal|2|What is served to the most honoured guest at the dastarkhan?|Sheep's head|Hoof|Tail fat|Lung|
+sal|2|A gift for someone who brings good news?|Suiinshi|Baigazy|Korimdik|Shashu|
+sal|2|A small treat for friends when you buy something new?|Baigazy|Suiinshi|Erulik|Shashu|
+sal|2|A dish of meat with liver and lung, chopped and fried?|Kuyrdak|Beshbarmak|Sorpa|Plov|
+sal|2|A sausage made of horse meat?|Kazy|Karta|Zhal|Sur|
+sal|2|The celebration when a child starts learning?|Tilashar|Tusaukeser|Shildekhana|Erulik|
+sal|3|A sweet made of millet, butter and sugar?|Zhent|Shubat|Kazy|Kurt|
+sal|3|A gift given when you first see a newborn?|Korimdik|Baigazy|Suiinshi|Erulik|
+sal|3|The custom of inviting new neighbours over?|Erulik|Suiinshi|Korimdik|Baigazy|
+sal|3|The felt that covers the walls of a yurt from outside?|Tuyrlyk|Kerege|Shanyrak|Tundik|The tundik is the felt that covers the shanyrak.
+jum|1|Continue the sequence: 2, 4, 8, 16, …|32|24|20|18|
+jum|1|Riddle: «No mouth, no tongue, yet it tells you everything.»|A book|A spoon|A bird|A child|
+jum|2|Riddle: «It flies without wings and cries without eyes.»|A cloud|A bird|A plane|A butterfly|
+jum|2|Riddle: «One tree has 12 branches, each branch 4 nests, each nest 7 eggs.»|A year|An apple tree|A bird's nest|A clock|12 months, 4 weeks, 7 days.
+jum|2|Riddle: «It doesn't freeze in winter, doesn't burn in summer, never changes colour.»|A fir tree|A stone|Snow|A birch|
+jum|2|Riddle: «Four legs in the morning, two at noon, three in the evening.»|A person|A dog|A bird|A table|In the evening of life, old age, we walk with a stick.
+jum|2|There were 3 apples in a basket and you took 2. How many apples do you have?|2|1|3|0|
+jum|2|Which months have 28 days?|All of them|Only February|Two of them|None|
+jum|2|You overtake the runner in second place. What place are you in?|Second|First|Third|Last|
+jum|2|5 birds sat in a tree and a hunter shot one. How many birds are left in the tree?|None|4|5|1|The rest flew away at the sound of the shot!
+jum|2|Your mother's child, but not your brother or sister. Who is it?|You|Your cousin|Your dad|Your uncle|
+jum|3|A father and son are 36 together. The father is 30 years older. How old is the son?|3|6|4|5|
+jum|3|A brick weighs 1 kg plus half a brick. How much does the brick weigh?|2 kg|1.5 kg|1 kg|3 kg|
+jum|3|A room has 4 corners, a cat in each, and each cat sees 3 cats. How many cats are there?|4|12|16|7|
+jum|3|What comes next: 1, 1, 2, 3, 5, 8, …|13|11|12|16|
+bil|1|The largest planet in the Solar System?|Jupiter|Mars|Earth|Venus|
+bil|1|Which planet is called «the red planet»?|Mars|Jupiter|Saturn|Mercury|
+bil|1|How many legs does a spider have?|8|6|10|4|
+bil|1|How many colours are in a rainbow?|7|5|6|9|
+bil|1|The highest mountain in the world?|Everest|Khan Tengri|Elbrus|Mont Blanc|
+bil|1|The largest ocean?|Pacific|Atlantic|Indian|Arctic|
+bil|1|How many players does a football team have on the pitch?|11|10|9|12|
+bil|1|The fastest land animal?|Cheetah|Lion|Horse|Hare|
+bil|1|The capital of Japan?|Tokyo|Beijing|Seoul|Osaka|
+bil|1|How many years are in a century?|100|10|50|1000|
+bil|2|How many teeth does an adult have?|32|28|30|36|
+bil|2|How many pawns does each player have at the start of a chess game?|8|6|10|16|
+bil|2|Who painted the «Mona Lisa»?|Leonardo da Vinci|Picasso|Van Gogh|Michelangelo|
+bil|2|Where do penguins mostly live?|In the Southern Hemisphere|At the North Pole|In the Sahara|In the Altai|
+bil|2|How many legs does a bee have?|6|8|4|10|
+bil|2|Which group does the dolphin belong to?|Mammals|Fish|Amphibians|Reptiles|
+bil|2|Which is faster: light or sound?|Light|Sound|The same|Depends on the weather|That's why we see lightning before we hear thunder.
+bil|3|The largest organ of the human body?|Skin|Liver|Lungs|Brain|
+bil|3|How many keys does a piano have?|88|72|100|64|
+bil|3|The boiling point of water (at sea level)?|100 °C|90 °C|120 °C|80 °C|
+tf|1|The kobyz is played with a bow.|Ш|
+tf|1|The kobyz is a wind instrument.|Ө|The kobyz is played with a bow.
+tf|1|The Aral Sea has shrunk dramatically over the last 60 years.|Ш|
+tf|1|The snow leopard is one of the symbols of Kazakhstan.|Ш|
+tf|1|Gagarin flew into space from Baikonur.|Ш|
+tf|1|Nauryz celebrates the spring equinox.|Ш|
+tf|1|Penguins can fly.|Ө|But they are excellent swimmers.
+tf|2|A camel stores water in its hump.|Ө|The hump stores fat.
+tf|2|Almaty was the capital until 1997.|Ш|
+tf|2|Honey can keep for a very long time without spoiling.|Ш|Honey found in Egyptian pyramids was still edible.
+tf|2|The Moon gives off its own light.|Ө|The Moon reflects the Sun's light.
+tf|2|One part of Lake Balkhash is fresh, the other is salty.|Ш|
+tf|2|Kumys is made from camel's milk.|Ө|Kumys is from mare's milk; shubat is from camel's milk.
+tf|2|Khan Tengri is the highest peak in Kazakhstan.|Ш|
+tf|3|An octopus has three hearts.|Ш|
+tf|3|The Cyrillic Kazakh alphabet has 42 letters.|Ш|
+tf|3|Scientifically, the Caspian Sea is the largest lake in the world.|Ш|
+tf|3|Abai wrote 100 «Words of Edification».|Ө|There are 45 «Words of Edification».
+tf|3|The zhetygen has seven strings.|Ш|
+yr|1|In which year did Kazakhstan declare independence?|1991|1900|2025|30|16 December is Independence Day.
+yr|1|In which year did Yuri Gagarin fly into space?|1961|1900|2025|30|He launched from Baikonur.
+yr|1|In which year did Astana become the capital?|1997|1900|2025|30|
+yr|1|In which year did Elena Rybakina win Wimbledon?|2022|1990|2025|12|
+yr|1|In which year did Astana host EXPO?|2017|1990|2025|12|
+yr|2|In which year was the tenge introduced?|1993|1950|2025|25|
+yr|2|In which year was the Kazakh Khanate founded?|1465|1200|1900|90|
+yr|2|In which year did Toktar Aubakirov fly into space?|1991|1950|2025|25|
+yr|2|In which year did Dimash Qudaibergen perform on «Singer»?|2017|1990|2025|12|
+yr|2|In which year did the December events (Zheltoqsan) take place?|1986|1900|2025|30|
+yr|2|In which year did Kazakhstan join the UN?|1992|1945|2025|25|
+yr|2|In which year did people first land on the Moon?|1969|1900|2025|30|
+yr|2|In which year was the Baikonur Cosmodrome founded?|1955|1900|2025|30|
+yr|3|In which year was Abai Kunanbaiuly born?|1845|1700|1950|60|
+yr|3|In which year was the song «Menің Qazaqstanym» written?|1956|1900|2025|30|It became the national anthem in 2006.
+yr|3|In which year was the film «Kyz Zhibek» released?|1970|1930|2025|25|
+yr|3|In which year did the Medeu ice rink open?|1972|1930|2025|25|
+yr|3|In which year was Shamshi Kaldayakov born?|1930|1880|2000|35|
+yr|3|In which year did Almaty and Astana host the Asian Winter Games?|2011|1990|2025|12|
+`};
+const LANGS=['kk','ru','en'];
+const parsed={};LANGS.forEach(l=>parsed[l]=RAW[l].trim().split('\n').map(x=>x.split('|')));
+const QS=parsed.kk.map((p,id)=>{const q={id,c:p[0],d:+p[1],t:{}};if(q.c==='tf')q.ok=p[3]==='Ш';if(q.c==='yr'){q.y=+p[3];q.min=+p[4];q.max=+p[5];q.tol=+p[6]}
+ LANGS.forEach(l=>{const r=parsed[l][id];let s=r[2];const m=s.match(/^\[(.+?)\]/);if(m){q.emo=m[1];s=s.slice(m[0].length)}
+  q.t[l]=q.c==='tf'?{q:s,f:r[4]||''}:q.c==='yr'?{q:s,f:r[7]||''}:{q:s,a:r.slice(3,7),f:r[7]||''}});return q});
+
+/* ============ ИНТЕРФЕЙС МӘТІНДЕРІ ============ */
+const UI={
+kk:{soloBig:'Жалғыз ойнау',soloBigS:'Өз телефоныңда сұрақтарға жалғыз жауап бересің: деңгейлерден өт, рекорд жаса.',togBig:'Бірге ойнау',togBigS:'Бәріне бір құрылғы: телефонды кезекпен бересіңдер немесе өз батырмаңды жарыса басасыңдар.',soloSub:'Ойын түрін таңда:',howT:'Қалай ойнаймыз?',got:'Түсінікті, бастайық!',
+ hLv:'12 деңгей, жеңілден қиынға. Тез жауап берсең, ұпай көп. Жұлдыздар келесі деңгейді ашады.',hDaily:'Күн сайын 7 жаңа сұрақ. Серияны үзбеу үшін күнде ойна.',hBlitz:'60 секунд: мүмкіндігінше көп сұраққа жауап бер.',hMel:'Әуенді тыңда да, батырмаларды сол ретпен бас.',hFree:'Тақырыпты, қиындықты және сұрақ санын өзің таңда.',hSets:'Өз сұрақтарыңды жазып, отбасыңмен не достарыңмен ойна.',
+ steps:['Ойыншылардың есімін жаз.','Режимді таңда: әрқайсысының түсіндірмесі бар.','«Ойынды бастау» бас та, экрандағы нұсқауға ер.'],
+ mTurn:'Телефон қолдан қолға өтеді. Экранда кімнің кезегі екені жазылады: сол адам телефонды алып, «Дайынмын!» басып, жауап береді. Қалғандары айтып жібермей, жанкүйер болады.',
+ mBuzz:'Телефонды не ноутбукты ортаға қойыңдар. Сұрақты бәрі көреді. Жауабын білген адам өз есімі жазылған батырманы бірінші басып, жауапты таңдайды. Қате жауап — минус 300 ұпай.',
+ mBlitz:'Әркім кезекпен 45 секунд ішінде мүмкіндігінше көп сұраққа жауап береді. Кімнің ұпайы көп, сол жеңеді.',
+ rSolo:['Таймер біткенше жауаптың бірін таңда.','Неғұрлым тез жауап берсең, соғұрлым көп ұпай аласың. Қатарынан дұрыс жауаптар серия бонусын береді.','Көмекшілер: 50/50, +10 секунд және өткізу. Әрқайсысы ойынға бір рет.','Соңғы сұрақ алдында ставка жасауға болады.'],
+ my:'Өз жинағым',myS:'Өз сұрақтарыңды құрастыр',myT:'Менің жинақтарым',myEmpty:'Әзірге жинақ жоқ. Жаңасын жаса: отбасы, сынып, туған күн не жұмыс туралы викторина!',newSet:'+ Жаңа жинақ',importB:'Код арқылы қосу',qCount:n=>n+' сұрақ',playSolo:'Жалғыз ойнау',playParty:'Компаниямен',editB:'Өзгерту',shareB:'Кодты көшіру',delB:'Жою',delSure:'Иә, жою',copied:'Код көшірілді! Досыңа жібер.',copyFail:'Көшіру мүмкін болмады, кодты белгілеп алып көшір:',setTitle:'Жинақ атауы',setTitlePh:'Мысалы: Біздің отбасы',qList:'Сұрақтар',addQ:'Жаңа сұрақ',editQ:n=>n+'-сұрақты өзгерту',type4:'Жауап нұсқалары',typeTF:'Шын / өтірік',qText:'Сұрақ',qPh:'Сұрағыңды жаз',corr:'Дұрыс жауап',wrong:'Қате жауап',wrongOpt:'Қате жауап (міндетті емес)',factL:'Қызық дерек (міндетті емес)',saveQ:'Сұрақты сақтау',cancel:'Болдырмау',done:'Сақтап шығу',errQ:'Сұрақ пен дұрыс жауапты жаз, кемінде бір қате жауап қос.',errSet:'Жинаққа атау беріп, кемінде бір сұрақ қос.',importT:'Досыңнан алған кодты осында қой',importGo:'Қосу',importErr:'Код танылмады. Толық көшірілгенін тексер.',imported:'Жинақ қосылды!',setLbl:'Жинақ:',localNote:'Жинақтар осы құрылғыда сақталады. Басқаларға кодпен бөлісе аласың.',noTitle:'Атаусыз жинақ',ansIs:'Жауабы:',
+ close:'Жақын болды!',blitz:'Блиц 60',blitzS:'60 секундта қанша сұраққа үлгересің?',blitzEnd:'Уақыт бітті!',blitzR:n=>n+' дұрыс жауап',blitzRec:'рекорд',sec:n=>n+' секунд',
+ yrBtn:'Жауап беру',yourAns:'Сенің жауабың:',yrOff:n=>n===0?'дәп-дәл!':n+' жыл айырма',
+ betT:'Соңғы сұрақ: ставка жаса!',betS:'Дұрыс жауап берсең, ставка қосылады, қате болса — шегеріледі.',noBet:'Ставкасыз',betWin:n=>'Ставка: +'+n,betLose:n=>'Ставка: −'+n,
+ blitzM:'Блиц',blitzMS:'2–8 адам, әрқайсысына 45 секунд',bready:'Бастадық!',
+ load:'Жүктелуде…',tag:'Қазақша көңілді викторина. Жалғыз ойна, деңгейден деңгейге өт, не компанияңды жинап, кім зерек екенін анықта!',
+ solo:'Жалғыз ойна',soloS:'12 деңгей, жұлдыз жина',party:'Компаниямен',partyS:'Кезекпен немесе батырма, 2–8 адам',daily:'Күн сынағы',dailyS:'Күніне 7 сұрақ, бәріне бірдей',dailyDone:'Бүгінгі сынақ орындалды, ертең кел!',streakDays:n=>n+' күн қатар',fresh:'жаңа',
+ mel:'Әуен жады',melS:'Әуенді тыңда да, қайтала',rec:'рекорд',free:'Еркін ойын',freeS:'Тур мен қиындықты өзің таңда',
+ foot:n=>n+' сұрақ · 9 тур · прогресс осы құрылғыда сақталады',back:'← Мәзір',sndOn:'Дыбыс қосулы',sndOff:'Дыбыс өшік',achT:'Жетістіктер',
+ mapT:'Деңгейлер картасы',mapS:'Келесі деңгейді ашу үшін кемінде бір жұлдыз жина. Үш жұлдыз — қатесіз ойын!',
+ freeSub:'Турларды және қиындықты таңда.',cats:'Турлар',diff:'Қиындық',dn:['Жеңіл','Орташа','Қиын'],qn:'Сұрақ саны',start:'Бастау',ready:'Дайындал!',
+ pts:'ұпай',streak:'Серия',x2:'Ұпай ×2',half:'50 / 50',plus:'+10 секунд',skip:'Өткізіп жіберу',
+ good:['Керемет!','Жарайсың!','Тамаша!','Зерек екенсің!','Мықты!','Дәл таптың!','Нағыз шебер!'],bad:['Ештеңе етпейді!','Келесіде табасың!','Әттең!','Қап, жақын едің!','Бұл қиын сұрақ еді!'],
+ timeUp:'Уақыт бітті!',next:'Келесі →',right:'Дұрыс жауап:',task:n=>'Көңілді жаза, '+n+':',
+ r3:'Нағыз зерек!',r2:'Өте жақсы!',r1:'Жаман емес, тағы бір рет?',r0:'Қайталап көр, келесіде шығады!',newRec:'Жаңа рекорд!',
+ stR:'дұрыс жауап',stS:'ең ұзын серия',stB:'әуен бонусы',dailyNote:n=>'Күн сынағы: '+n+' күн қатарынан. Ертең жаңа сұрақтар!',
+ nextLv:'Келесі деңгей →',again:'Қайта ойнау',mapB:'Карта',more:'Тағы ойнау',menu:'Мәзір',lv:(i,n)=>i+'-деңгей: '+n,
+ dDoneT:'Бүгінгі сынақ өтті!',dDoneS:n=>n+' күн қатарынан. Жаңа сұрақтар ертең ашылады.',
+ melB:'Бонус: Әуен жады',melI:'Әуенді тыңда да, сол ретпен қайтала. Әр айналымда бір нота қосылады.',listen:'Тыңда…',yourTurn:'Енді сен қайтала!',
+ wrongNote:n=>'Қате нота! Нәтиже: '+n+' нота.',bonusBtn:n=>'Бонус: +'+n+' ұпай →',
+ notes:['До','Ре','Ми','Соль','Ля'],
+ pT:'Компаниямен ойын',pS:'Бір телефон не ноутбук, бәрі айнала отырады. Есімдерді жаз да, режимді таңда.',mode:'Режим',
+ turn:'Кезекпен',turnS:'2–8 адам, телефонды бір-біріңе бересіңдер',buzz:'Батырма',buzzS:'2–4 адам, кім бірінші басады',
+ players:'Ойыншылар',addP:'+ Ойыншы қосу',keys:'Пернетақтада: Q, P, Z, M — ойыншылардың батырмалары.',pName:i=>i+'-ойыншы',pLabel:i=>i+'-ойыншы есімі',del:'Өшіру',
+ rounds:'Айналым саны (әр адамға)',bq:'Сұрақ саны',x2note:'Соңғы айналымда ставка жасайсыңдар: артта қалғандар қуып жете алады!',
+ forfeit:'Көңілді жаза',forfeitT:'Қате жауапқа күлкілі тапсырма',pGo:'Ойынды бастау',
+ pass:'Телефонды бер:',qOf:(i,n)=>i+'-сұрақ / '+n,iam:'Дайынмын!',finalR:'Соңғы айналым: ставкалар!',
+ after:n=>n+'-айналымнан кейін',cont:'Жалғастыру',winner:n=>'Жеңімпаз: '+n+'!',again2:'Тағы бір ойын',
+ bIntro:'Батырма ойыны:',bPress:'Білесің бе? Батырмаңды бас!',bAns:'жауап береді! 8 секунд',bMinus:n=>n+': −300. Басқалар, мүмкіндік сендерде!',noOne:'Ешкім таппады!',mid:'Аралық нәтиже',
+ achS:(a,b,s,m)=>a+' / '+b+' ашылды · '+s+' жұлдыз · әуен рекорды '+m,achGot:'Жетістік:',
+ T:'Шын',F:'Өтірік',TK:'Ш',FK:'Ө',let:['А','Ә','Б','В'],cub:'Көзілдірікті барыс',
+ C:{muz:'Әуен',maq:'Мақал-мәтел',emo:'Эмодзи жұмбақ',kz:'Қазақстан',sal:'Салт-дәстүр',jum:'Жұмбақ пен логика',bil:'Жалпы білім',tf:'Шын ба, өтірік пе?',yr:'Қай жылы?'},
+ L:[['Ауыл басы','Жеңіл бастама, бәрінен аздап'],['Дастарқан','Ас, той, эмодзи'],['Әуен кеші','Әуен туры + әуен жады бонусы'],['Ақыл-ой','Жұмбақ, логика, шын-өтірік'],['Мақал-мәтел','Атам қазақ не деген?'],['Ұлы дала','Қазақстан туралы'],['Эмодзи думан','Суретпен жұмбақ'],['Күй атасы','Қиын әуен туры + бонус'],['Білгірлер','Ғылым мен логика'],['Шын ба?','Тез шеш: шын ба, өтірік пе'],['Ел тарихы','Тарих пен дәстүр'],['Хан Тәңірі','Ең биік шың — ең қиын сұрақтар']],
+ A:{first:['Алғашқы қадам','Бірінші ойынды аяқта'],fire5:['Отты серия','5 сұраққа қатарынан дұрыс жауап бер'],fire10:['Тоқтатылмас','10 сұраққа қатарынан дұрыс жауап бер'],perfect:['Мінсіз','Деңгейді бір қатесіз өт'],fast:['Жылдам ойлы','2 секундқа жетпей дұрыс жауап бер'],mel6:['Әуенші','Әуен жадында 6 нотаға жет'],mel10:['Сазгер','Әуен жадында 10 нотаға жет'],day3:['Күн сайын','Күн сынағын 3 күн қатарынан ойна'],party:['Той иесі','Компаниямен бір ойын ойна'],half:['Жол ортасы','6-деңгейге жет'],peak:['Шыңда','Хан Тәңірі деңгейін өт'],stars:['Жұлдызды','Барлығы 24 жұлдыз жина'],blitz15:['Найзағай','Блицте 15 дұрыс жауап бер']},
+ tasks:['Сүйікті әніңнің бір жолын ыңылдап айт, басқалар тапсын!','Бір қазақ мақалын айт.','Оң жағыңдағы адамға жылы сөз айт.','Қара жорға биінің бір қимылын көрсет.','Бір әннің бір жолын айтып бер.','10 секунд күлмей отыр, қалғандары сені күлдіреді!','Қолыңа бүркіт қондырған бүркітші болып көрсет.','1-ден 10-ға дейін қазақша жылдам сана.','Сүйікті тағамыңды тек қимылмен түсіндір, басқалар тапсын.','«Сәлеметсіз бе» деген сөзді үш түрлі дауыспен айт.','Келесі сұраққа дейін тек әндетіп сөйле.','Компанияға бір жұмбақ жасыр.','Бір тост айт: қысқа, бірақ жүректен!','Ойыншылардың біріне әзіл-мадақ айт.']},
+ru:{soloBig:'Играть одному',soloBigS:'Ты один отвечаешь на вопросы на своём телефоне: проходи уровни и бей рекорды.',togBig:'Играть вместе',togBigS:'Одно устройство на всех: передавайте телефон по кругу или жмите свои кнопки наперегонки.',soloSub:'Выбери, во что играть:',howT:'Как играть?',got:'Понятно, начинаем!',
+ hLv:'12 уровней от лёгкого к трудному. Чем быстрее ответ, тем больше очков. Звёзды открывают следующий уровень.',hDaily:'Каждый день 7 новых вопросов. Играй ежедневно, чтобы не прервать серию.',hBlitz:'60 секунд: ответь на как можно больше вопросов.',hMel:'Послушай мелодию и нажми кнопки в том же порядке.',hFree:'Сам выбери темы, сложность и число вопросов.',hSets:'Напиши свои вопросы и сыграй с семьёй или друзьями.',
+ steps:['Впишите имена игроков.','Выберите режим: под каждым написано, как он работает.','Нажмите «Начать игру» и следуйте подсказкам на экране.'],
+ mTurn:'Телефон передают по кругу. На экране написано, чья очередь: этот игрок берёт телефон, жмёт «Я готов!» и отвечает. Остальные не подсказывают, а болеют.',
+ mBuzz:'Положите телефон или ноутбук в центр. Вопрос видят все. Кто знает ответ, первым жмёт кнопку со своим именем и выбирает ответ. Ошибка — минус 300 очков.',
+ mBlitz:'Каждый по очереди 45 секунд отвечает на как можно больше вопросов. У кого больше очков, тот и победил.',
+ rSolo:['Выбери один из ответов, пока не кончился таймер.','Чем быстрее ответ, тем больше очков. Верные ответы подряд дают бонус за серию.','Подсказки: 50/50, +10 секунд и «пропустить». Каждая — один раз за игру.','Перед последним вопросом можно сделать ставку.'],
+ my:'Свои наборы',myS:'Составь свою викторину',myT:'Мои наборы',myEmpty:'Пока наборов нет. Создай свой: викторину про семью, класс, день рождения или работу!',newSet:'+ Новый набор',importB:'Добавить по коду',qCount:n=>'Вопросов: '+n,playSolo:'Играть одному',playParty:'С компанией',editB:'Изменить',shareB:'Скопировать код',delB:'Удалить',delSure:'Да, удалить',copied:'Код скопирован! Отправь его другу.',copyFail:'Не удалось скопировать, выдели код и скопируй вручную:',setTitle:'Название набора',setTitlePh:'Например: Наша семья',qList:'Вопросы',addQ:'Новый вопрос',editQ:n=>'Изменить вопрос '+n,type4:'Варианты ответа',typeTF:'Правда / ложь',qText:'Вопрос',qPh:'Напиши вопрос',corr:'Правильный ответ',wrong:'Неправильный ответ',wrongOpt:'Неправильный ответ (необязательно)',factL:'Интересный факт (необязательно)',saveQ:'Сохранить вопрос',cancel:'Отмена',done:'Сохранить и выйти',errQ:'Напиши вопрос и правильный ответ и добавь хотя бы один неправильный.',errSet:'Дай набору название и добавь хотя бы один вопрос.',importT:'Вставь сюда код, который прислал друг',importGo:'Добавить',importErr:'Код не распознан. Проверь, что он скопирован полностью.',imported:'Набор добавлен!',setLbl:'Набор:',localNote:'Наборы хранятся на этом устройстве. Поделиться ими можно с помощью кода.',noTitle:'Набор без названия',ansIs:'Ответ:',
+ close:'Почти!',blitz:'Блиц 60',blitzS:'Сколько вопросов успеешь за 60 секунд?',blitzEnd:'Время вышло!',blitzR:n=>'Верных ответов: '+n,blitzRec:'рекорд',sec:n=>n+' секунд',
+ yrBtn:'Ответить',yourAns:'Твой ответ:',yrOff:n=>n===0?'точно в цель!':'разница '+n+' лет',
+ betT:'Последний вопрос: делай ставку!',betS:'Ответишь верно — ставка прибавится, ошибёшься — вычтется.',noBet:'Без ставки',betWin:n=>'Ставка: +'+n,betLose:n=>'Ставка: −'+n,
+ blitzM:'Блиц',blitzMS:'2–8 человек, каждому 45 секунд',bready:'Поехали!',
+ load:'Загрузка…',tag:'Весёлая казахская викторина. Играй один и проходи уровни или собери компанию и узнай, кто самый смекалистый!',
+ solo:'Играть одному',soloS:'12 уровней, собирай звёзды',party:'С компанией',partyS:'По очереди или кнопка, 2–8 человек',daily:'Задание дня',dailyS:'7 вопросов в день, одни для всех',dailyDone:'Сегодняшнее задание пройдено, приходи завтра!',streakDays:n=>n+' дн. подряд',fresh:'новое',
+ mel:'Память на мелодии',melS:'Послушай мелодию и повтори',rec:'рекорд',free:'Свободная игра',freeS:'Сам выбери туры и сложность',
+ foot:n=>n+' вопросов · 9 туров · прогресс хранится на этом устройстве',back:'← Меню',sndOn:'Звук включён',sndOff:'Звук выключен',achT:'Достижения',
+ mapT:'Карта уровней',mapS:'Чтобы открыть следующий уровень, набери хотя бы одну звезду. Три звезды — игра без ошибок!',
+ freeSub:'Выбери туры и сложность.',cats:'Туры',diff:'Сложность',dn:['Лёгкий','Средний','Сложный'],qn:'Число вопросов',start:'Начать',ready:'Приготовься!',
+ pts:'очков',streak:'Серия',x2:'Очки ×2',half:'50 / 50',plus:'+10 секунд',skip:'Пропустить',
+ good:['Отлично!','Молодец!','Здорово!','Вот это смекалка!','Сильно!','В точку!','Настоящий мастер!'],bad:['Ничего страшного!','В следующий раз получится!','Эх!','Почти угадал!','Это был трудный вопрос!'],
+ timeUp:'Время вышло!',next:'Дальше →',right:'Правильный ответ:',task:n=>'Весёлое задание для '+n+':',
+ r3:'Настоящий зерек!',r2:'Очень хорошо!',r1:'Неплохо, ещё разок?',r0:'Попробуй ещё, в следующий раз получится!',newRec:'Новый рекорд!',
+ stR:'верных ответов',stS:'самая длинная серия',stB:'бонус за мелодию',dailyNote:n=>'Задание дня: '+n+' дн. подряд. Завтра новые вопросы!',
+ nextLv:'Следующий уровень →',again:'Сыграть ещё',mapB:'Карта',more:'Ещё раз',menu:'Меню',lv:(i,n)=>'Уровень '+i+': '+n,
+ dDoneT:'Задание дня пройдено!',dDoneS:n=>n+' дн. подряд. Новые вопросы откроются завтра.',
+ melB:'Бонус: память на мелодии',melI:'Послушай мелодию и повтори её в том же порядке. Каждый круг добавляется одна нота.',listen:'Слушай…',yourTurn:'Теперь повтори!',
+ wrongNote:n=>'Не та нота! Результат: '+n+' нот.',bonusBtn:n=>'Бонус: +'+n+' очков →',
+ notes:['До','Ре','Ми','Соль','Ля'],
+ pT:'Игра с компанией',pS:'Один телефон или ноутбук, все садятся рядом. Впишите имена и выберите режим.',mode:'Режим',
+ turn:'По очереди',turnS:'2–8 человек, передаёте телефон друг другу',buzz:'Кнопка',buzzS:'2–4 человека, кто первым нажал',
+ players:'Игроки',addP:'+ Добавить игрока',keys:'На клавиатуре: Q, P, Z, M — кнопки игроков.',pName:i=>'Игрок '+i,pLabel:i=>'Имя игрока '+i,del:'Удалить',
+ rounds:'Кругов (на каждого)',bq:'Число вопросов',x2note:'В последнем круге — ставки: отстающие могут догнать лидера!',
+ forfeit:'Весёлые задания',forfeitT:'Смешное задание за неверный ответ',pGo:'Начать игру',
+ pass:'Передай телефон:',qOf:(i,n)=>'Вопрос '+i+' из '+n,iam:'Я готов!',finalR:'Последний круг: ставки!',
+ after:n=>'После '+n+'-го круга',cont:'Продолжить',winner:n=>'Победитель: '+n+'!',again2:'Ещё одна игра',
+ bIntro:'Кнопка:',bPress:'Знаешь ответ? Жми свою кнопку!',bAns:'отвечает! 8 секунд',bMinus:n=>n+': −300. Остальные, ваш шанс!',noOne:'Никто не угадал!',mid:'Промежуточный счёт',
+ achS:(a,b,s,m)=>'Открыто '+a+' из '+b+' · звёзд: '+s+' · рекорд мелодии: '+m,achGot:'Достижение:',
+ T:'Правда',F:'Ложь',TK:'П',FK:'Л',let:['А','Б','В','Г'],cub:'Барсёнок в очках',
+ C:{muz:'Музыка',maq:'Пословицы',emo:'Эмодзи-загадки',kz:'Казахстан',sal:'Обычаи и традиции',jum:'Загадки и логика',bil:'Общие знания',tf:'Правда или ложь?',yr:'Угадай год'},
+ L:[['Аул','Лёгкое начало, всего понемногу'],['Дастархан','Еда, праздники, эмодзи'],['Музыкальный вечер','Тур о музыке + бонус-мелодия'],['Смекалка','Загадки, логика, правда-ложь'],['Пословицы','Что говорили предки?'],['Великая степь','О Казахстане'],['Эмодзи-пати','Загадки в картинках'],['Мастер кюя','Сложный музыкальный тур + бонус'],['Знатоки','Наука и логика'],['Правда?','Быстро: правда или ложь'],['История страны','История и традиции'],['Хан-Тенгри','Высшая вершина — самые трудные вопросы']],
+ A:{first:['Первый шаг','Закончи первую игру'],fire5:['Огненная серия','Ответь верно на 5 вопросов подряд'],fire10:['Не остановить','Ответь верно на 10 вопросов подряд'],perfect:['Без ошибок','Пройди уровень без единой ошибки'],fast:['Быстрый ум','Ответь верно меньше чем за 2 секунды'],mel6:['Меломан','Дойди до 6 нот в памяти на мелодии'],mel10:['Композитор','Дойди до 10 нот в памяти на мелодии'],day3:['Каждый день','Играй в задание дня 3 дня подряд'],party:['Душа компании','Сыграй одну игру с компанией'],half:['Полпути','Дойди до 6-го уровня'],peak:['На вершине','Пройди уровень Хан-Тенгри'],stars:['Звёздный','Собери 24 звезды'],blitz15:['Молния','Дай 15 верных ответов в блице']},
+ tasks:['Напой строчку любимой песни, пусть остальные угадают!','Скажи одну казахскую пословицу.','Скажи доброе слово соседу справа.','Покажи одно движение из танца «Қара жорға».','Спой строчку любой песни.','Не смейся 10 секунд, а остальные будут тебя смешить!','Изобрази беркутчи с беркутом на руке.','Быстро посчитай от 1 до 10 по-казахски.','Объясни любимое блюдо только жестами, пусть угадают.','Скажи «Сәлеметсіз бе» тремя разными голосами.','До следующего вопроса говори только нараспев.','Загадай компании загадку.','Скажи тост: коротко, но от души!','Сделай шуточный комплимент одному из игроков.']},
+en:{soloBig:'Play solo',soloBigS:'Answer questions on your own phone: climb the levels and beat your records.',togBig:'Play together',togBigS:'One device for everyone: pass the phone around or race to hit your button.',soloSub:'Choose what to play:',howT:'How to play',got:'Got it, let\'s go!',
+ hLv:'12 levels from easy to hard. Faster answers score more. Stars unlock the next level.',hDaily:'7 new questions every day. Play daily to keep your streak.',hBlitz:'60 seconds: answer as many questions as you can.',hMel:'Listen to the tune and tap the buttons in the same order.',hFree:'Pick your own topics, difficulty and number of questions.',hSets:'Write your own questions and play with family or friends.',
+ steps:['Type the players\' names.','Pick a mode: each one explains how it works.','Press «Start the game» and follow the prompts on screen.'],
+ mTurn:'The phone goes around the group. The screen shows whose turn it is: that player takes the phone, taps «I\'m ready!» and answers. Everyone else cheers, no hints!',
+ mBuzz:'Put the phone or laptop in the middle. Everyone sees the question. Whoever knows the answer taps the button with their name first, then picks the answer. A wrong answer costs 300 points.',
+ mBlitz:'Players take turns: 45 seconds each to answer as many questions as possible. Highest score wins.',
+ rSolo:['Pick one of the answers before the timer runs out.','Faster answers score more points. Correct answers in a row give a streak bonus.','Helpers: 50/50, +10 seconds and skip. Each can be used once per game.','Before the last question you can place a bet.'],
+ my:'My quizzes',myS:'Make your own quiz',myT:'My quizzes',myEmpty:'No quizzes yet. Make one about your family, class, a birthday or work!',newSet:'+ New quiz',importB:'Add from a code',qCount:n=>n+' questions',playSolo:'Play solo',playParty:'With friends',editB:'Edit',shareB:'Copy code',delB:'Delete',delSure:'Yes, delete',copied:'Code copied! Send it to a friend.',copyFail:'Couldn\'t copy. Select the code and copy it yourself:',setTitle:'Quiz name',setTitlePh:'For example: Our family',qList:'Questions',addQ:'New question',editQ:n=>'Edit question '+n,type4:'Answer options',typeTF:'True / false',qText:'Question',qPh:'Write your question',corr:'Correct answer',wrong:'Wrong answer',wrongOpt:'Wrong answer (optional)',factL:'Fun fact (optional)',saveQ:'Save question',cancel:'Cancel',done:'Save and close',errQ:'Write the question and the correct answer, and add at least one wrong answer.',errSet:'Give the quiz a name and add at least one question.',importT:'Paste the code a friend sent you',importGo:'Add',importErr:'That code wasn\'t recognised. Check that you copied all of it.',imported:'Quiz added!',setLbl:'Quiz:',localNote:'Quizzes are saved on this device. Share them with a code.',noTitle:'Untitled quiz',ansIs:'Answer:',
+ close:'So close!',blitz:'Blitz 60',blitzS:'How many can you answer in 60 seconds?',blitzEnd:'Time\'s up!',blitzR:n=>n+' correct answers',blitzRec:'best',sec:n=>n+' seconds',
+ yrBtn:'Answer',yourAns:'Your answer:',yrOff:n=>n===0?'spot on!':n+' years off',
+ betT:'Last question: place your bet!',betS:'Answer right and you win the bet, answer wrong and you lose it.',noBet:'No bet',betWin:n=>'Bet: +'+n,betLose:n=>'Bet: −'+n,
+ blitzM:'Blitz',blitzMS:'2–8 players, 45 seconds each',bready:'Go!',
+ load:'Loading…',tag:'A fun Kazakh quiz game. Play solo and climb the levels, or gather your friends and find out who is the sharpest!',
+ solo:'Play solo',soloS:'12 levels, collect stars',party:'With friends',partyS:'Take turns or buttons, 2–8 players',daily:'Daily challenge',dailyS:'7 questions a day, the same for everyone',dailyDone:'Today\'s challenge is done, come back tomorrow!',streakDays:n=>n+'-day streak',fresh:'new',
+ mel:'Melody memory',melS:'Listen to the tune and repeat it',rec:'best',free:'Free play',freeS:'Pick your own topics and difficulty',
+ foot:n=>n+' questions · 9 topics · progress is saved on this device',back:'← Menu',sndOn:'Sound on',sndOff:'Sound off',achT:'Achievements',
+ mapT:'Level map',mapS:'Earn at least one star to unlock the next level. Three stars means no mistakes!',
+ freeSub:'Choose topics and difficulty.',cats:'Topics',diff:'Difficulty',dn:['Easy','Medium','Hard'],qn:'Questions',start:'Start',ready:'Get ready!',
+ pts:'pts',streak:'Streak',x2:'Points ×2',half:'50 / 50',plus:'+10 seconds',skip:'Skip',
+ good:['Great!','Well done!','Brilliant!','So sharp!','Nice one!','Spot on!','A true master!'],bad:['No worries!','You\'ll get the next one!','So close!','Almost!','That was a tough one!'],
+ timeUp:'Time\'s up!',next:'Next →',right:'Correct answer:',task:n=>'Fun forfeit for '+n+':',
+ r3:'A true zerek!',r2:'Very good!',r1:'Not bad, one more try?',r0:'Try again, you\'ll get it next time!',newRec:'New record!',
+ stR:'correct answers',stS:'longest streak',stB:'melody bonus',dailyNote:n=>'Daily challenge: '+n+'-day streak. New questions tomorrow!',
+ nextLv:'Next level →',again:'Play again',mapB:'Map',more:'Play again',menu:'Menu',lv:(i,n)=>'Level '+i+': '+n,
+ dDoneT:'Today\'s challenge is done!',dDoneS:n=>n+'-day streak. New questions unlock tomorrow.',
+ melB:'Bonus: melody memory',melI:'Listen to the tune and repeat it in the same order. Each round adds one note.',listen:'Listen…',yourTurn:'Your turn!',
+ wrongNote:n=>'Wrong note! Score: '+n+' notes.',bonusBtn:n=>'Bonus: +'+n+' pts →',
+ notes:['Do','Re','Mi','Sol','La'],
+ pT:'Play with friends',pS:'One phone or laptop, everyone sits together. Enter names and pick a mode.',mode:'Mode',
+ turn:'Take turns',turnS:'2–8 players, pass the phone around',buzz:'Button',buzzS:'2–4 players, fastest finger first',
+ players:'Players',addP:'+ Add player',keys:'On a keyboard: Q, P, Z, M are the players\' buttons.',pName:i=>'Player '+i,pLabel:i=>'Player '+i+' name',del:'Remove',
+ rounds:'Rounds (per player)',bq:'Questions',x2note:'The last round has bets, so anyone can catch up!',
+ forfeit:'Fun forfeits',forfeitT:'A silly task for a wrong answer',pGo:'Start the game',
+ pass:'Pass the phone to:',qOf:(i,n)=>'Question '+i+' of '+n,iam:'I\'m ready!',finalR:'Final round: place your bets!',
+ after:n=>'After round '+n,cont:'Continue',winner:n=>'Winner: '+n+'!',again2:'Another game',
+ bIntro:'Button game:',bPress:'Know it? Hit your button!',bAns:'is answering! 8 seconds',bMinus:n=>n+': −300. Everyone else, your chance!',noOne:'Nobody got it!',mid:'Scores so far',
+ achS:(a,b,s,m)=>a+' of '+b+' unlocked · '+s+' stars · melody best '+m,achGot:'Achievement:',
+ T:'True',F:'False',TK:'T',FK:'F',let:['A','B','C','D'],cub:'Snow leopard cub in glasses',
+ C:{muz:'Music',maq:'Proverbs',emo:'Emoji riddles',kz:'Kazakhstan',sal:'Customs and traditions',jum:'Riddles and logic',bil:'General knowledge',tf:'True or false?',yr:'Guess the year'},
+ L:[['Village gate','An easy start, a bit of everything'],['Dastarkhan','Food, feasts and emoji'],['Music night','Music round + melody bonus'],['Brain power','Riddles, logic, true or false'],['Proverbs','What did our ancestors say?'],['Great Steppe','All about Kazakhstan'],['Emoji party','Riddles in pictures'],['Kuy master','Hard music round + bonus'],['Know-it-alls','Science and logic'],['True?','Quick: true or false'],['History','History and traditions'],['Khan Tengri','The highest peak, the hardest questions']],
+ A:{first:['First step','Finish your first game'],fire5:['On fire','Answer 5 questions in a row correctly'],fire10:['Unstoppable','Answer 10 questions in a row correctly'],perfect:['Flawless','Finish a level with no mistakes'],fast:['Quick thinker','Answer correctly in under 2 seconds'],mel6:['Music lover','Reach 6 notes in melody memory'],mel10:['Composer','Reach 10 notes in melody memory'],day3:['Every day','Play the daily challenge 3 days in a row'],party:['Life of the party','Play one game with friends'],half:['Halfway','Reach level 6'],peak:['At the top','Beat the Khan Tengri level'],stars:['Starry','Collect 24 stars'],blitz15:['Lightning','Get 15 right in one blitz']},
+ tasks:['Hum a line of your favourite song and let the others guess it!','Say a Kazakh proverb.','Say something kind to the person on your right.','Show one move from the «Qara Zhorga» dance.','Sing one line of any song.','Don\'t laugh for 10 seconds while everyone tries to make you!','Act like an eagle hunter with an eagle on your arm.','Count from 1 to 10 in Kazakh, fast.','Explain your favourite dish with gestures only.','Say «Salemetsiz be» in three different voices.','Sing everything you say until the next question.','Give the group a riddle.','Make a toast: short but from the heart!','Pay one of the players a funny compliment.']}};
+const ALL=['muz','maq','emo','kz','sal','jum','bil','tf','yr'];
+const LEVELS=[
+ {c:ALL,d:[1],k:8},{c:['sal','emo'],d:[1,2],k:8},{c:['muz'],d:[1,2],k:7,mel:1},{c:['jum','tf'],d:[1,2],k:8},
+ {c:['maq'],d:[1,2,3],k:8},{c:['kz','yr'],d:[1,2],k:8},{c:['emo'],d:[1,2,3],k:8},{c:['muz'],d:[2,3],k:7,mel:1},
+ {c:['bil','jum'],d:[2,3],k:8},{c:['tf'],d:[1,2,3],k:10},{c:['kz','sal','yr'],d:[2,3],k:8},{c:ALL,d:[3],k:10}];
+const ACHK=['first','fire5','fire10','perfect','fast','mel6','mel10','day3','party','half','peak','stars','blitz15'];
+const PCOL=['#f2543f','#2f74e0','#0f9d8f','#e0a100','#9b5de5','#ff8fab','#3bc14a','#00afca'];
+const BKEYS=['Q','P','Z','M'];
+const LBT={
+kk:{lbT:'Көшбасшылар кестесі',hLb:'Басқа ойыншылармен жарыс',lbAsk:'Нәтижеңді кестеге жазасың ба?',lbAskS:'Атың ойынды ашқандардың бәріне көрінеді. Қаламасаң, жазылмай-ақ ойна.',lbName:'Атың',lbSave:'Жазу',lbNo:'Керек емес',lbIn:n=>'Кестедесің: '+n,lbOpen:'Кестені ашу',lbB:'Блиц 60',lbD:'Бүгінгі сынақ',lbS:'Жұлдыздар',lbEmpty:'Әзірге ешкім жоқ. Бірінші бол!',lbLoad:'Жүктелуде...',lbSlow:'Кесте әзір қолжетімсіз, кейінірек қара.',lbOff:'Мұнда ортақ кесте қолжетімсіз. Осы құрылғыдағы өз рекордтарың ғана көрінеді.',lbRO:'Кестеге жазылу үшін ойын иесі саған ойынға қатысу рұқсатын (Contributor) беруі керек.',lbJoin:'Кестеге қосылу',lbJoinS:'Атыңды жаз, сонда рекордтарың басқалармен бірге көрінеді.',lbRen:'Атын өзгерту',lbLeave:'Мені кестеден өшір',lbMe:'сен',lbErr:'Сақталмады, кейінірек көр.',lbOk:'Кестеге жазылдың!',lbBye:'Кестеден өшірілдің',lbMine:'Менің рекордтарым',lbPts:'ұпай',lbOpt:'Қаласаң ғана: жазылмасаң да ойнай бересің.'},
+ru:{lbT:'Таблица лидеров',hLb:'Соревнуйся с другими игроками',lbAsk:'Записать результат в таблицу лидеров?',lbAskS:'Твоё имя увидят все, кто открывает игру. Можно и не записываться.',lbName:'Твоё имя',lbSave:'Записать',lbNo:'Не надо',lbIn:n=>'Ты в таблице как '+n,lbOpen:'Открыть таблицу',lbB:'Блиц 60',lbD:'Задание дня',lbS:'Звёзды',lbEmpty:'Пока никого. Стань первым!',lbLoad:'Загружаю...',lbSlow:'Таблица пока недоступна, загляни позже.',lbOff:'Здесь общая таблица недоступна. Видны только твои рекорды на этом устройстве.',lbRO:'Чтобы попасть в таблицу, владелец игры должен дать тебе доступ с правом участвовать (Contributor).',lbJoin:'Попасть в таблицу',lbJoinS:'Напиши имя, и твои рекорды появятся рядом с другими.',lbRen:'Сменить имя',lbLeave:'Убрать меня из таблицы',lbMe:'ты',lbErr:'Не получилось сохранить, попробуй позже.',lbOk:'Ты в таблице!',lbBye:'Ты убран из таблицы',lbMine:'Мои рекорды',lbPts:'очков',lbOpt:'Только по желанию: играть можно и без таблицы.'},
+en:{lbT:'Leaderboard',hLb:'Compete with other players',lbAsk:'Add your score to the leaderboard?',lbAskS:'Everyone who opens the game will see your name. You can skip it.',lbName:'Your name',lbSave:'Save',lbNo:'No thanks',lbIn:n=>'You are on the board as '+n,lbOpen:'Open leaderboard',lbB:'Blitz 60',lbD:'Daily challenge',lbS:'Stars',lbEmpty:'Nobody yet. Be the first!',lbLoad:'Loading...',lbSlow:'The leaderboard can\'t be reached yet, try later.',lbOff:'The shared board isn\'t available here. You see only your own records on this device.',lbRO:'To join the board, the game\'s owner has to give you Contributor access.',lbJoin:'Join the board',lbJoinS:'Type a name and your records show up next to everyone else\'s.',lbRen:'Change name',lbLeave:'Remove me from the board',lbMe:'you',lbErr:'Couldn\'t save, try later.',lbOk:'You are on the board!',lbBye:'You were removed from the board',lbMine:'My records',lbPts:'points',lbOpt:'Only if you want: you can play without it.'}};
+for(const l in LBT)Object.assign(UI[l],LBT[l]);
+/* ============ САҚТАУ ============ */
+const SK='bilgir:v1';
+let S={stars:{},best:{},mel:0,daily:{last:'',streak:0},ach:[],mute:false,lang:'kk',seen:[],names:['Асел','Айдос','Дана']};
+try{const o=JSON.parse(localStorage.getItem(SK)||'{}');S={...S,...o,daily:{...S.daily,...(o.daily||{})}}}catch(e){}
+S.lb={on:false,name:'',no:false,...(S.lb||{})};
+const save=()=>{try{localStorage.setItem(SK,JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=s=>document.querySelector(s);
+const app=$('#app');
+const today=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const rng=seed=>{let h=1779033703^seed.length;for(let i=0;i<seed.length;i++){h=Math.imul(h^seed.charCodeAt(i),3432918353);h=h<<13|h>>>19}return()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return((h^=h>>>16)>>>0)/4294967296}};
+const shuffle=(a,r=Math.random)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const totalStars=()=>Object.values(S.stars).reduce((a,b)=>a+b,0);
+
+function pick(k,cats,diffs,r){
+ const seen=new Set(S.seen);
+ let pool=QS.filter(q=>cats.includes(q.c)&&diffs.includes(q.d));
+ if(pool.length<k){const more=QS.filter(q=>cats.includes(q.c)&&!pool.includes(q));pool=pool.concat(shuffle(more,r).slice(0,k-pool.length))}
+ if(pool.length<k)pool=pool.concat(shuffle(QS.filter(q=>!pool.includes(q)),r).slice(0,k-pool.length));
+ const fresh=shuffle(pool.filter(q=>!seen.has(q.id)),r),old=shuffle(pool.filter(q=>seen.has(q.id)),r);
+ const out=fresh.concat(old).slice(0,k);
+ // қиындығы бойынша жеңілден қиынға
+ return out.sort((a,b)=>a.d-b.d);
+}
+const markSeen=q=>{S.seen=S.seen.filter(x=>x!==q.id).concat(q.id).slice(-90)};
+
+/* ============ ДЫБЫС ============ */
+let ac=null;
+const AC=()=>{if(!ac){try{ac=new(window.AudioContext||window.webkitAudioContext)()}catch(e){return null}}if(ac.state==='suspended')ac.resume().catch(()=>{});return ac};
+function pluck(f,vol=.5,dur=1.2,when=0){const c=AC();if(!c||S.mute)return;const t=c.currentTime+when,g=c.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol*.6,t+.006);g.gain.exponentialRampToValueAtTime(.001,t+Math.min(dur,.9));g.connect(c.destination);
+ [[1,1],[4,.12]].forEach(([m,a])=>{const o=c.createOscillator(),og=c.createGain();o.type='sine';o.frequency.value=f*m;og.gain.value=a;o.connect(og).connect(g);o.start(t);o.stop(t+dur)})}
+function tone(f,when=0,dur=.15,type='triangle',vol=.2){const c=AC();if(!c||S.mute)return;const o=c.createOscillator(),g=c.createGain(),t=c.currentTime+when;o.type=type;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g).connect(c.destination);o.start(t);o.stop(t+dur+.05)}
+const sfx={
+ ok(){[523,659,784,1047].forEach((f,i)=>tone(f,i*.07,.25,'triangle',.18))},
+ bad(){tone(196,0,.35,'sawtooth',.12);tone(147,.12,.4,'sawtooth',.12)},
+ tick(){tone(1200,0,.05,'square',.05)},
+ tap(){tone(660,0,.06,'triangle',.12)},
+ win(){[392,523,659,784,659,784,1047].forEach((f,i)=>pluck(f,.45,1.2,i*.12))},
+ buzz(){tone(880,0,.12,'square',.12);tone(1320,.06,.15,'square',.1)},
+ ach(){[784,988,1175].forEach((f,i)=>tone(f,i*.08,.3,'sine',.18))}};
+// жеңіл фон-әуен (маримба тәрізді)
+const NOTES=[293.66,349.23,392,440,523.25,587.33,698.46];
+const PAT=[0,2,3,2,4,3,2,1,0,2,3,5,4,3,2,3];
+let loopT=null,step=0;
+function loopStart(){loopStop();if(S.mute||!AC())return;step=0;const go=()=>{const fast=tm&&!tm.paused&&tm.left<5;const n=PAT[step%16];pluck(NOTES[n]*(fast?1:1),.13,.7);if(step%4===0)pluck(146.83,.16,1.2);if(fast&&step%2)pluck(NOTES[(n+2)%7],.06,.4);step++;loopT=setTimeout(go,fast?140:205)};go()}
+function loopStop(){clearTimeout(loopT);loopT=null}
+
+/* ============ ТАЙМЕР ============ */
+let tm=null;
+function timerStart(T,onTick,onEnd){timerStop();const o={T,left:T,t0:performance.now(),pms:0,paused:false,last:Math.ceil(T)};tm=o;
+ const loop=now=>{if(tm!==o)return;if(o.paused){o.raf=requestAnimationFrame(loop);return}o.left=Math.max(0,o.T-(now-o.t0-o.pms)/1000);onTick(o.left);const c=Math.ceil(o.left);if(c!==o.last){o.last=c;if(c<=5&&c>0)sfx.tick()}if(o.left<=0){timerStop();onEnd();return}o.raf=requestAnimationFrame(loop)};o.raf=requestAnimationFrame(loop)}
+function timerStop(){if(tm){cancelAnimationFrame(tm.raf);tm=null}}
+const timerPause=()=>{if(tm&&!tm.paused){tm.paused=true;tm.pAt=performance.now()}};
+const timerResume=()=>{if(tm&&tm.paused){tm.pms+=performance.now()-tm.pAt;tm.paused=false}};
+
+/* ============ КОНФЕТТИ ============ */
+const cv=$('#fx'),cx=cv.getContext('2d');let parts=[],fxOn=false;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function confetti(n=140){if(reduced)return;cv.width=innerWidth;cv.height=innerHeight;const cols=['#ffc61e','#ff6b57','#17b890','#3d8bfd','#fff','#00afca'];for(let i=0;i<n;i++)parts.push({x:innerWidth/2+(Math.random()-.5)*200,y:innerHeight*.35,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,r:Math.random()*6+4,c:cols[i%cols.length],a:Math.random()*6,life:120+Math.random()*60});if(!fxOn){fxOn=true;requestAnimationFrame(fx)}}
+function fx(){cx.clearRect(0,0,cv.width,cv.height);parts=parts.filter(p=>p.life-->0&&p.y<cv.height+20);for(const p of parts){p.vy+=.35;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=.2;cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle=p.c;cx.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);cx.restore()}if(parts.length)requestAnimationFrame(fx);else{fxOn=false;cx.clearRect(0,0,cv.width,cv.height)}}
+
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
+const U=()=>UI[S.lang]||UI.kk;
+const QT=q=>q.t[S.lang]||q.t.kk;
+function award(k){if(S.ach.includes(k))return;S.ach.push(k);save();sfx.ach();toast(U().achGot+' '+U().A[k][0])}
+
+/* ============ ЭКРАНДАР ============ */
+let G=null,P=null,cur='home';
+const soundBtn=()=>`<button class="ib" id="snd">${S.mute?U().sndOff:U().sndOn}</button>`;
+const langSw=()=>`<div class="lang" role="group" aria-label="Тіл / Язык / Language">${[['kk','ҚАЗ'],['ru','РУС'],['en','ENG']].map(([l,n])=>`<button data-lang="${l}" aria-pressed="${S.lang===l}">${n}</button>`).join('')}</div>`;
+function topbar(back=true,extra=''){return `<div class="top">${back?`<button class="ib" data-go="home">${U().back}</button>`:''}${langSw()}<div class="sp"></div>${extra}${soundBtn()}</div>`}
+const num=n=>n.toLocaleString('ru');
+
+function home(){
+ cur='home';timerStop();loopStop();G=null;const u=U();
+ const ds=S.daily.last===today();
+ app.innerHTML=`${topbar(false,`<button class="ib" data-go="ach">${u.achT}</button>`)}
+ <section class="hero"><div class="poster"><h1><img src="assets/zerek-logo.webp" alt="Зерек" width="800" height="466"></h1><div class="pcub"><img class="pbulb" src="assets/zerek-bulb.webp" alt="" width="320" height="295"><img class="pbars" src="assets/zerek-cub.webp" alt="${u.cub}" width="552" height="640"></div></div><div class="htxt"><p>${u.tag}</p><div class="lang big">${[['kk','Қазақша'],['ru','Русский'],['en','English']].map(([l,n])=>`<button data-lang="${l}" aria-pressed="${S.lang===l}">${n}</button>`).join('')}</div></div></section>
+ <div class="two">
+  <button class="tile t1 bigt" data-go="solo"><span class="badge">${totalStars()} / 36 ★</span><svg viewBox="0 0 48 48" width="52" height="52" aria-hidden="true"><circle cx="24" cy="16" r="9" fill="currentColor"/><path d="M8 44c0-10 7-16 16-16s16 6 16 16z" fill="currentColor"/></svg><b>${u.soloBig}</b><span>${u.soloBigS}</span></button>
+  <button class="tile t2 bigt" data-go="party"><svg viewBox="0 0 64 48" width="70" height="52" aria-hidden="true"><circle cx="18" cy="16" r="8" fill="currentColor"/><circle cx="46" cy="16" r="8" fill="currentColor"/><circle cx="32" cy="12" r="9" fill="currentColor"/><path d="M2 44c0-9 6-14 16-14 4 0 7 1 9 3-3 3-5 7-5 11zM62 44c0-9-6-14-16-14-4 0-7 1-9 3 3 3 5 7 5 11zM16 46c0-10 7-16 16-16s16 6 16 16z" fill="currentColor"/></svg><b>${u.togBig}</b><span>${u.togBigS}</span></button>
+ </div>
+ <div class="menu small">
+  <button class="tile t3" data-go="daily"><span class="badge">${S.daily.streak?u.streakDays(S.daily.streak):u.fresh}</span><b>${u.daily}</b><span>${ds?u.dailyDone:u.hDaily}</span></button>
+  <button class="tile t7" data-go="sets"><span class="badge">${(S.sets||[]).length}</span><b>${u.my}</b><span>${u.hSets}</span></button>
+  <button class="tile t8" data-go="lb"><span class="badge">🏆</span><b>${u.lbT}</b><span>${u.hLb}</span></button>
+ </div>
+ <p class="foot">${u.foot(QS.length)}</p>`;
+}
+function solo(){
+ cur='solo';const u=U();
+ app.innerHTML=`${topbar()}<h2 class="sec">${u.soloBig}</h2><p class="sub">${u.soloSub}</p>
+ <div class="menu">
+  <button class="tile t1" data-go="map"><span class="badge">${totalStars()} / 36 ★</span><b>${u.mapT}</b><span>${u.hLv}</span></button>
+  <button class="tile t3" data-go="daily"><span class="badge">${S.daily.streak?u.streakDays(S.daily.streak):u.fresh}</span><b>${u.daily}</b><span>${u.hDaily}</span></button>
+  <button class="tile t6" data-go="blitz"><span class="badge">${u.blitzRec} ${S.blitz||0}</span><b>${u.blitz}</b><span>${u.hBlitz}</span></button>
+  <button class="tile t4" data-go="melody"><span class="badge">${u.rec} ${S.mel}</span><b>${u.mel}</b><span>${u.hMel}</span></button>
+  <button class="tile t5" data-go="free"><b>${u.free}</b><span>${u.hFree}</span></button>
+  <button class="tile t7" data-go="sets"><b>${u.my}</b><span>${u.hSets}</span></button>
+ </div>
+ <div class="panel" style="margin-top:16px"><h3>${u.howT}</h3><ol class="rules">${u.rSolo.map(x=>`<li>${x}</li>`).join('')}</ol></div>`;
+}
+function helpFirst(key,title,items,cb){S.help=S.help||{};if(S.help[key])return cb();window._H=()=>{S.help[key]=1;save();cb()};const u=U();cur='play';
+ app.innerHTML=`<div class="top"><button class="ib" data-go="quit">✕</button><div class="sp"></div></div><div class="center hand"><h2 class="sec">${u.howT}</h2><p class="chip c">${esc(title)}</p>
+ <ol class="rules" style="text-align:left;max-width:560px">${items.map(x=>`<li>${x}</li>`).join('')}</ol><button class="btn" id="helpok">${u.got}</button></div>`}
+function map(){
+ cur='map';let open=true;const u=U();
+ app.innerHTML=`${topbar().replace('data-go="home"','data-go="solo"')}<h2 class="sec">${u.mapT}</h2><p class="sub">${u.mapS}</p>
+ <div class="map">${LEVELS.map((L,i)=>{const st=S.stars[i]||0;const lock=!open;if(!st)open=false;
+  return `<button class="lv ${lock?'lock':''}" ${lock?'disabled aria-disabled="true"':`data-lv="${i}"`}><div class="no">${lock?'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>':i+1}</div><b>${u.L[i][0]}</b><small>${u.L[i][1]}</small><div class="st stars">${[1,2,3].map(n=>`<span class="${n<=st?'':'off'}">★</span>`).join('')}</div></button>`}).join('')}</div>`;
+}
+
+function free(){
+ cur='free';const u=U();const f=P&&P.free||{c:ALL.slice(),d:[1,2],k:10};P={free:f};
+ app.innerHTML=`${topbar()}<h2 class="sec">${u.free}</h2><p class="sub">${u.freeSub}</p>
+ <div class="panel"><h3>${u.cats}</h3><div class="seg" id="fc">${ALL.map(c=>`<button data-c="${c}" aria-pressed="${f.c.includes(c)}">${u.C[c]}</button>`).join('')}</div></div>
+ <div class="panel"><h3>${u.diff}</h3><div class="seg" id="fd">${u.dn.map((n,i)=>`<button data-d="${i+1}" aria-pressed="${f.d.includes(i+1)}">${n}</button>`).join('')}</div></div>
+ <div class="panel"><h3>${u.qn}</h3><div class="seg" id="fk">${[5,10,15,20].map(n=>`<button data-k="${n}" aria-pressed="${f.k===n}">${n}</button>`).join('')}</div></div>
+ <button class="btn" id="fgo">${u.start}</button>`;
+}
+
+/* ---- жалғыз ойын ---- */
+function startSolo(cfg){G={...cfg,i:0,score:0,streak:0,maxS:0,right:0,life:{h:1,t:1,s:1},bonus:0};const g=G;helpFirst('solo',U().soloBig,U().rSolo,()=>{if(G===g)countdown(showQ)})}
+function countdown(next){
+ cur='play';let n=3;const g=G;const draw=()=>{app.innerHTML=`<div class="center hand"><p class="sub">${esc(G.title?G.title():'')}</p><div class="cnt pop">${n}</div><p class="sub">${U().ready}</p></div>`;pluck(293.66,.4,1)};
+ draw();const iv=setInterval(()=>{n--;if(G!==g){clearInterval(iv);return}if(n<=0){clearInterval(iv);next()}else draw()},800);
+}
+function curPlayer(){return G.party?G.pl[G.turn%G.pl.length]:null}
+const mkOpts=q=>q.c==='tf'?[{i:0,ok:q.ok,tf:'T'},{i:1,ok:!q.ok,tf:'F'}]:shuffle(QT(q).a.map((_,i)=>({i,ok:i===0})));
+const optText=(q,o)=>o.tf?U()[o.tf]:QT(q).a[o.i];
+const optKey=(o,j)=>o.tf?U()[o.tf+'K']:U().let[j];
+const optCls=(o,j)=>o.tf?(o.tf==='T'?0:2):j;
+function qCard(q,i,n){return `<div class="qcard pop"><span class="num">${n===''?i:i+' / '+n}</span>${q.emo?`<div class="emo">${q.emo}</div>`:''}<div class="q">${esc(QT(q).q)}</div></div>`}
+function ansGrid(q,opts,attr,dis){const tf=q.c==='tf';return `<div class="${tf?'tf':''}"><div class="ans${tf?' two':''}">${opts.map((o,j)=>`<button class="a a${optCls(o,j)}" ${attr}="${j}" ${dis?'disabled':''}><span class="k">${optKey(o,j)}</span><span>${esc(optText(q,o))}</span></button>`).join('')}</div></div>`}
+function yrBox(q){const mid=Math.round((q.min+q.max)/2);return `<div class="yr"><div class="yrow"><button class="ib" data-yd="-10">−10</button><button class="ib" data-yd="-1">−1</button><div class="yv" id="yv">${mid}</div><button class="ib" data-yd="1">+1</button><button class="ib" data-yd="10">+10</button></div>
+ <input type="range" id="yrng" min="${q.min}" max="${q.max}" step="1" value="${mid}" aria-label="${U().C.yr}"><div class="yl"><span>${q.min}</span><span>${q.max}</span></div><button class="btn" id="yok">${U().yrBtn}</button></div>`}
+function showQ(){
+ cur='play';const u=U();const q=G.qs[G.i];markSeen(q);save();
+ const T=q.c==='tf'?12:(q.c==='yr'||q.d===3?25:20);G.T=T;G.done=false;
+ const pl=curPlayer();const yr=q.c==='yr';const opts=yr?[]:mkOpts(q);G.opts=opts;
+ app.innerHTML=`<div class="top"><button class="ib" data-go="quit" aria-label="${u.menu}">✕</button><div class="sp"></div><span class="chip">${num(pl?pl.score:G.score)} ${u.pts}</span><span class="tbig" id="tn">${T}</span></div>
+ <div class="qhead">${pl?`<span class="chip" style="background:${pl.col};border:0">${esc(pl.name)}</span>`:''}
+  <span class="chip c">${q.lab?esc(q.lab):u.C[q.c]}</span>${q.lab?'':`<span class="chip">${'★'.repeat(q.d)}</span>`}
+  ${G.bet?`<span class="chip fire">${u.betWin(G.bet).replace('+','±')}</span>`:''}
+  ${!G.party&&G.streak>1?`<span class="chip fire">${u.streak} ×${G.streak}</span>`:''}</div>
+ <div class="bar" id="bar"><i></i></div>
+ ${qCard(q,G.i+1,G.qs.length)}${yr?yrBox(q):ansGrid(q,opts,'data-a')}
+ ${G.party?'':`<div class="life"><button id="lh" ${G.life.h&&q.c!=='tf'&&!yr?'':'disabled'}>${u.half}</button><button id="lt" ${G.life.t?'':'disabled'}>${u.plus}</button><button id="ls" ${G.life.s?'':'disabled'}>${u.skip}</button></div>`}`;
+ const bi=$('#bar i'),tn=$('#tn'),bar=$('#bar');
+ timerStart(T,l=>{bi.style.transform=`scaleX(${l/G.T})`;tn.textContent=Math.ceil(l);bar.classList.toggle('low',l<5)},()=>yr?answerYr(null):answer(-1));
+ loopStart();
+}
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+function answer(i){
+ if(!G||G.done)return;const q=G.qs[G.i];const left=tm?tm.left:0;
+ const ok=i>=0&&G.opts[i].ok;
+ document.querySelectorAll('.a').forEach((b,j)=>{b.disabled=true;if(G.opts[j].ok)b.classList.add('ok');else if(j===i)b.classList.add('bad');else b.classList.add('dim')});
+ const pts=ok?Math.round((500+500*left/G.T)/10)*10:0;
+ settle(ok,pts,i===-1,optText(q,G.opts.find(o=>o.ok)),'',left);
+}
+function answerYr(v){
+ if(!G||G.done)return;const q=G.qs[G.i];const left=tm?tm.left:0;const u=U();
+ document.querySelectorAll('.yr button,.yr input').forEach(b=>b.disabled=true);
+ let ok=false,pts=0,line='';
+ if(v!==null){const df=Math.abs(v-q.y),base=Math.max(0,1-df/q.tol);pts=Math.round(1000*base/10)*10+(df===0?200:0);ok=base>=.5;line=`${u.yourAns} ${v} · ${u.yrOff(df)}`}
+ const yv=$('#yv');if(yv){yv.textContent=q.y;yv.classList.add('pop')}
+ settle(ok,pts,v===null,String(q.y),line,left,true);
+}
+function settle(ok,pts,timeout,corr,line,left,yr){
+ G.done=true;const u=U();timerStop();loopStop();
+ const q=G.qs[G.i];const pl=curPlayer(),who=pl||G;
+ if(ok){who.streak=(who.streak||0)+1;who.maxS=Math.max(who.maxS||0,who.streak);pts+=Math.min(who.streak-1,5)*100;sfx.ok();
+  if(!G.party){G.right++;if(who.streak>=5)award('fire5');if(who.streak>=10)award('fire10');if(G.T-left<2&&!yr)award('fast')}
+  if(who.streak>=3)confetti(60)}
+ else{who.streak=0;if(pts===0)sfx.bad();$('.qcard').classList.add('shake')}
+ who.score+=pts;
+ let betLine='';if(G.bet){if(ok){who.score+=G.bet;betLine=u.betWin(G.bet)}else{who.score=Math.max(0,who.score-G.bet);betLine=u.betLose(G.bet)}G.bet=0}
+ const head=timeout?u.timeUp:ok?rnd(u.good):pts>0?u.close:rnd(u.bad);
+ const task=G.party&&!ok&&G.tasks?rnd(u.tasks):'';
+ const fb=document.createElement('div');fb.className='fb'+(ok?'':' no');
+ fb.innerHTML=`<div class="in"><h3>${head}</h3>${pts?`<span class="pts">+${pts}</span>`:''}${betLine?`<span class="pts">${betLine}</span>`:''}${ok&&who.streak>1?`<span class="pts">${u.streak} ×${who.streak}</span>`:''}
+ <button class="btn w go" id="next">${u.next}</button>
+ <p>${line?esc(line)+'. ':''}${ok&&!yr?'':`${u.right} <b>${esc(corr)}</b>. `}${esc(QT(q).f||'')}</p>${task?`<p class="task">${esc(u.task(pl.name))} ${esc(task)}</p>`:''}</div>`;
+ document.body.appendChild(fb);setTimeout(()=>{const n=$('#next');n&&n.focus()},50);
+}
+function betScreen(){
+ cur='play';const u=U();const pl=curPlayer();const who=pl||G;const base=pl?Math.max(who.score,400):who.score;
+ const opts=[.1,.25,.5].map(p=>({p,a:Math.max(10,Math.round(base*p/10)*10)}));
+ app.innerHTML=`<div class="top"><button class="ib" data-go="quit">✕</button><div class="sp"></div><span class="chip">${num(who.score)} ${u.pts}</span></div><div class="center hand">
+ <p class="chip fire">${u.betT}</p>${pl?`<div class="who pop" style="color:${pl.col}">${esc(pl.name)}</div>`:''}<p class="sub">${u.betS}</p>
+ <div class="row" style="justify-content:center">${opts.map(o=>`<button class="btn" data-bet="${o.a}">${o.p*100}% · ${num(o.a)}</button>`).join('')}${pl?'':`<button class="btn g" data-bet="0">${u.noBet}</button>`}</div></div>`;
+ pluck(392,.4,1);
+}
+function useLife(k){
+ if(!G||G.done)return;const q=G.qs[G.i];sfx.tap();
+ if(k==='h'){G.life.h=0;let n=0;shuffle(G.opts.map((o,j)=>j)).forEach(j=>{if(!G.opts[j].ok&&n<2){const b=document.querySelector(`[data-a="${j}"]`);b.classList.add('gone');b.disabled=true;n++}})}
+ if(k==='t'&&tm){G.life.t=0;tm.T+=10;G.T+=10}
+ if(k==='s'){const alt=shuffle(QS.filter(x=>(G.cats||ALL).includes(x.c)&&!G.qs.includes(x)));if(!alt.length)return;G.life.s=0;G.done=true;timerStop();loopStop();G.qs[G.i]=alt.find(x=>x.d===q.d)||alt[0];showQ();return}
+ const b=document.getElementById('l'+k);if(b)b.disabled=true;
+}
+function next(){
+ document.querySelector('.fb')?.remove();
+ if(G.party)return partyNext();
+ G.i++;if(G.i===G.qs.length-1&&G.score>=100)return betScreen();if(G.i<G.qs.length)return showQ();
+ if(G.mel)return melody({bonus:true,done:len=>{G.bonus=Math.max(0,len-1)*150;G.score+=G.bonus;result()}});
+ result();
+}
+function result(){
+ timerStop();loopStop();
+ const n=G.qs.length,r=G.right,pc=r/n;const st=pc>=.95?3:pc>=.75?2:pc>=.5?1:0;
+ if(!G.saved){G.saved=1;G.st=st;G.extra=false;award('first');
+  if(G.mode==='level'){const L=G.lv;if(st>(S.stars[L]||0))S.stars[L]=st;if(G.score>(S.best['l'+L]||0)){S.best['l'+L]=G.score;G.extra=true}
+   if(r===n)award('perfect');if(L>=5&&st)award('half');if(L===11&&st)award('peak');if(totalStars()>=24)award('stars')}
+  if(G.mode==='daily'){const y=new Date();y.setDate(y.getDate()-1);if(S.daily.last!==today()){S.daily.streak=S.daily.last===today(y)?S.daily.streak+1:1;S.daily.last=today();S.daily.score=G.score}if(S.daily.streak>=3)award('day3')}
+  save();if(st>=2||r===n){sfx.win();confetti(200)}lbPush();ftResult({mode:G.mode,level:G.mode==='level'?G.lv+1:undefined,score:G.score,right:r,total:n,stars:st})}
+ cur='result';const u=U();
+ const msg=[u.r0,u.r1,u.r2,u.r3][st];
+ const nextLv=G.mode==='level'&&G.lv<11&&(S.stars[G.lv]||0)>0;
+ app.innerHTML=`${topbar()}<div class="center"><h2 class="sec">${msg}</h2>
+ ${G.mode!=='free'?`<div class="rstars">${[1,2,3].map(x=>`<span class="${x<=st?'':'off'}">★</span>`).join('')}</div>`:''}
+ <div class="big pop">${num(G.score)}</div>${G.extra?`<p class="chip c">${u.newRec}</p>`:''}
+ <div class="stats"><div><b>${r} / ${n}</b><span>${u.stR}</span></div><div><b>${G.maxS}</b><span>${u.stS}</span></div><div><b>${G.bonus?'+'+G.bonus:'—'}</b><span>${u.stB}</span></div></div>
+ ${G.mode==='daily'?`<p class="sub">${u.dailyNote(S.daily.streak)}</p>`:''}
+ <div class="row" style="justify-content:center">${nextLv?`<button class="btn" data-lv="${G.lv+1}">${u.nextLv}</button>`:''}
+ ${G.mode==='level'?`<button class="btn ${nextLv?'g':''}" data-lv="${G.lv}">${u.again}</button><button class="btn g" data-go="map">${u.mapB}</button>`:''}
+ ${G.mode==='free'?`<button class="btn" data-go="freego">${u.more}</button>`:''}${G.mode==='custom'?`<button class="btn" data-ps="${G.setId}">${u.again}</button><button class="btn g" data-go="sets">${u.myT}</button>`:''}
+ <button class="btn g" data-go="home">${u.menu}</button></div>${G.mode==='level'||G.mode==='daily'?lbCard():''}</div>`;
+}
+function playLevel(i){const L=LEVELS[i];startSolo({mode:'level',lv:i,title:()=>U().lv(i+1,U().L[i][0]),cats:L.c,qs:pick(L.k,L.c,L.d),mel:L.mel})}
+function playDaily(){
+ const u=U();
+ if(S.daily.last===today()){cur='daily';app.innerHTML=`${topbar()}<div class="center hand"><h2 class="sec">${u.dDoneT}</h2><div class="big">${num(S.daily.score||0)}</div><p class="sub">${u.dDoneS(S.daily.streak)}</p><button class="btn" data-go="home">${u.menu}</button></div>`;return}
+ const r=rng('bilgir'+today());const qs=shuffle(QS,r);const out=[];
+ [1,1,2,2,2,3,3].forEach(d=>{const q=qs.find(x=>x.d===d&&!out.includes(x)&&out.filter(z=>z.c===x.c).length<2);if(q)out.push(q)});
+ startSolo({mode:'daily',title:()=>U().daily+' · '+today(),qs:out});
+}
+
+/* ---- әуен жады ---- */
+const PADS=[{f:261.63,c:'#f2543f'},{f:293.66,c:'#e0a100'},{f:329.63,c:'#0f9d8f'},{f:392,c:'#2f74e0'},{f:440,c:'#00afca'}];
+function melody(opt={}){
+ timerStop();loopStop();cur=opt.bonus?'play':'melody';const u=U();
+ const M={seq:[],pos:0,busy:true,opt};
+ app.innerHTML=`${opt.bonus?'<div class="top"><div class="sp"></div>'+soundBtn()+'</div>':topbar()}<div class="center"><h2 class="sec">${opt.bonus?u.melB:u.mel}</h2>
+ <p class="sub" id="mi">${u.melI}</p>
+ <div class="big" id="ml">0</div><div class="pads">${PADS.map((p,i)=>`<button class="pad" style="background:${p.c}" data-pad="${i}" disabled>${u.notes[i]}</button>`).join('')}</div>
+ <button class="btn" id="mgo">${u.start}</button></div>`;
+ const pads=[...document.querySelectorAll('.pad')];
+ const lit=(i,ms=300)=>{pads[i].classList.add('lit');pluck(PADS[i].f,.6,1.2);setTimeout(()=>pads[i].classList.remove('lit'),ms)};
+ const round=()=>{M.seq.push(Math.floor(Math.random()*5));M.pos=0;M.busy=true;pads.forEach(p=>p.disabled=true);$('#mi').textContent=U().listen;
+  const sp=Math.max(280,560-M.seq.length*25);M.seq.forEach((n,k)=>setTimeout(()=>lit(n,sp*.7),400+k*sp));
+  setTimeout(()=>{if(window._M!==M)return;M.busy=false;pads.forEach(p=>p.disabled=false);$('#mi').textContent=U().yourTurn},400+M.seq.length*sp)};
+ const end=()=>{const len=M.seq.length-1;pads.forEach(p=>p.disabled=true);sfx.bad();if(len>S.mel){S.mel=len;save()}if(len>=6)award('mel6');if(len>=10)award('mel10');
+  $('#mi').textContent=U().wrongNote(len);const b=$('#mgo');b.hidden=false;
+  if(opt.bonus){b.textContent=U().bonusBtn(Math.max(0,len-1)*150);b.onclick=()=>{window._M=null;opt.done(len)}}else{b.textContent=U().again;b.onclick=()=>melody()}};
+ M.tap=i=>{if(M.busy)return;lit(i,180);if(i!==M.seq[M.pos])return end();M.pos++;if(M.pos===M.seq.length){$('#ml').textContent=M.seq.length;M.busy=true;if(M.seq.length%3===0)confetti(40);setTimeout(round,700)}};
+ window._M=M;
+ $('#mgo').onclick=()=>{AC();$('#mgo').hidden=true;round()};
+}
+
+/* ---- компания ---- */
+function party(){
+ cur='party';const u=U();
+ const p=P&&P.set||{names:S.names.slice(),mode:'turn',rounds:3,c:ALL.slice(),d:[1,2],tasks:true,bq:10};P={set:p};
+ const maxN=p.mode==='buzz'?4:8;
+ app.innerHTML=`${topbar()}<h2 class="sec">${u.togBig}</h2><p class="sub">${u.pS}</p>
+ <ol class="steps">${u.steps.map(x=>`<li>${x}</li>`).join('')}</ol>
+ <div class="panel"><h3>${u.mode}</h3><div class="seg" id="pm">
+  <button data-m="turn" aria-pressed="${p.mode==='turn'}">${u.turn}<small>${u.turnS}</small></button>
+  <button data-m="buzz" aria-pressed="${p.mode==='buzz'}">${u.buzz}<small>${u.buzzS}</small></button>
+  <button data-m="blitz" aria-pressed="${p.mode==='blitz'}">${u.blitzM}<small>${u.blitzMS}</small></button></div>
+  <p class="howto"><b>${u.howT}</b> ${{turn:u.mTurn,buzz:u.mBuzz,blitz:u.mBlitz}[p.mode]}</p></div>
+ <div class="panel"><h3>${u.players} (${p.names.length})</h3><div id="pls">${p.names.map((n,i)=>`<div class="pl"><span class="dot" style="background:${PCOL[i]}">${i+1}</span><input id="pn${i}" maxlength="16" value="${esc(n)}" aria-label="${u.pLabel(i+1)}">${p.names.length>2?`<button class="ib" data-rm="${i}" aria-label="${u.del}">✕</button>`:''}</div>`).join('')}</div>
+ ${p.names.length<maxN?`<button class="btn g" id="padd">${u.addP}</button>`:''}${p.mode==='buzz'?`<p class="sub" style="margin:10px 0 0">${u.keys}</p>`:''}</div>
+ ${p.mode==='blitz'?'':`<div class="panel"><h3>${p.mode==='turn'?u.rounds:u.bq}</h3><div class="seg" id="pr">${(p.mode==='turn'?[2,3,5]:[8,10,15]).map(n=>`<button data-r="${n}" aria-pressed="${(p.mode==='turn'?p.rounds:p.bq)===n}">${n}</button>`).join('')}</div>
+ ${p.mode==='turn'?`<p class="sub" style="margin:10px 0 0">${u.x2note}</p>`:''}</div>`}
+ ${p.custom?`<div class="panel"><h3>${u.setLbl} ${esc(p.custom.title)}</h3><p class="sub" style="margin:0">${u.qCount(p.custom.qs.length)}</p></div>`:`<div class="panel"><h3>${u.cats}</h3><div class="seg" id="pc">${ALL.map(c=>`<button data-c="${c}" aria-pressed="${p.c.includes(c)}">${u.C[c]}</button>`).join('')}</div></div>
+ <div class="panel"><h3>${u.diff}</h3><div class="seg" id="pd">${u.dn.map((n,i)=>`<button data-d="${i+1}" aria-pressed="${p.d.includes(i+1)}">${n}</button>`).join('')}</div></div>`}
+ ${p.mode==='turn'?`<div class="panel"><h3>${u.forfeit}</h3><div class="seg"><button id="ptk" aria-pressed="${p.tasks}">${u.forfeitT}</button></div></div>`:''}
+ <button class="btn" id="pgo">${u.pGo}</button>`;
+}
+function readNames(){const p=P.set;p.names=p.names.map((n,i)=>{const el=$('#pn'+i);return el?(el.value.trim()||U().pName(i+1)):n})}
+function partyStart(){
+ readNames();const p=P.set;S.names=p.names.slice();save();const u=U();
+ if(!(S.help||{})['p'+p.mode])return helpFirst('p'+p.mode,{turn:u.turn,buzz:u.buzz,blitz:u.blitzM}[p.mode],[{turn:u.mTurn,buzz:u.mBuzz,blitz:u.mBlitz}[p.mode]].concat(p.mode==='turn'?[u.x2note]:p.mode==='buzz'?[u.keys]:[]),partyStart);
+ const pl=p.names.map((n,i)=>({name:n,col:PCOL[i],score:0,streak:0}));
+ if(p.mode==='buzz')return buzzStart(pl,p);
+ if(p.mode==='blitz'){G={party:true,mode:'blitz',pl,turn:0,cats:p.c,d:p.d,pool:p.custom?setQs(p.custom):null};return blitzHand()}
+ G={party:true,mode:'turn',pl,qs:p.custom?cyc(setQs(p.custom),pl.length*p.rounds):shuffle(pick(pl.length*p.rounds,p.c,p.d)),i:0,turn:0,tasks:p.tasks,cats:p.c,right:0,score:0,maxS:0};
+ handoff();
+}
+function handoff(){
+ cur='play';const u=U();const pl=curPlayer();G.final=Math.floor(G.i/G.pl.length)===Math.floor((G.qs.length-1)/G.pl.length)&&G.qs.length>G.pl.length;
+ app.innerHTML=`<div class="top"><button class="ib" data-go="quit">✕</button><div class="sp"></div>${soundBtn()}</div><div class="center hand">
+ ${G.final&&G.i%G.pl.length===0?`<p class="chip fire">${u.finalR}</p>`:''}
+ <p class="sub">${u.pass}</p><div class="who pop" style="color:${pl.col}">${esc(pl.name)}</div><p class="sub">${u.qOf(G.i+1,G.qs.length)}</p>
+ <button class="btn" id="${G.final?'tobet':'ready'}">${u.iam}</button></div>`;
+ pluck(392,.4,1);
+}
+function partyNext(){G.i++;G.turn++;if(G.i>=G.qs.length)return podium(G.pl);if(G.i%G.pl.length===0)return board(G.pl,U().after(G.i/G.pl.length),'bnext');handoff()}
+function board(pls,title,id){
+ cur='play';const s=pls.slice().sort((a,b)=>b.score-a.score),mx=Math.max(1,s[0].score);
+ app.innerHTML=`<div class="top"><button class="ib" data-go="quit">✕</button><div class="sp"></div>${soundBtn()}</div><div class="center"><h2 class="sec">${title}</h2>
+ <div class="board">${s.map((p,i)=>`<div class="brow"><span class="fill" style="width:${Math.max(0,p.score)/mx*100}%;background:${p.col}"></span><b>${i+1}</b><span>${esc(p.name)}</span><b>${num(p.score)}</b></div>`).join('')}</div>
+ <button class="btn" id="${id}">${U().cont}</button></div>`;
+}
+let lastPod=null;
+function podium(pl){
+ if(pl){timerStop();loopStop();award('first');award('party');lastPod=pl;sfx.win();confetti(260);G=null}
+ cur='podium';const u=U();const s=lastPod.slice().sort((a,b)=>b.score-a.score);
+ const order=[s[1],s[0],s[2]].filter(Boolean),h={0:180,1:130,2:100};
+ app.innerHTML=`${topbar()}<div class="center"><h2 class="sec">${u.winner(esc(s[0].name))}</h2>
+ <div class="podium">${order.map(p=>{const r=s.indexOf(p);return `<div style="background:${p.col};height:${h[r]+60}px"><span class="p">${r+1}</span><span class="n">${esc(p.name)}</span><span>${num(p.score)}</span></div>`}).join('')}</div>
+ <div class="board">${s.slice(3).map((p,i)=>`<div class="brow"><b>${i+4}</b><span>${esc(p.name)}</span><b>${num(p.score)}</b></div>`).join('')}</div>
+ <div class="row" style="justify-content:center"><button class="btn" id="again">${u.again2}</button><button class="btn g" data-go="home">${u.menu}</button></div></div>`;
+}
+/* буззер */
+let B=null;
+function buzzStart(pl,p){const cs=p.c.filter(c=>c!=='yr');B={pl,qs:p.custom?cyc(setQs(p.custom),p.bq):shuffle(pick(p.bq,cs.length?cs:ALL.filter(c=>c!=='yr'),p.d)),i:0};G={party:true,buzz:true};countdownB()}
+function countdownB(){cur='play';let n=3;const d=()=>{app.innerHTML=`<div class="center hand"><p class="sub">${U().bIntro} ${B.pl.map(x=>esc(x.name)).join(', ')}</p><div class="cnt pop">${n}</div></div>`;pluck(293.66,.4,1)};d();const b=B;const iv=setInterval(()=>{n--;if(B!==b){clearInterval(iv);return}if(n<=0){clearInterval(iv);buzzQ()}else d()},800)}
+function buzzQ(){
+ cur='play';const u=U();const q=B.qs[B.i];markSeen(q);save();B.q=q;B.lock=new Set();B.who=null;B.done=false;B.opts=mkOpts(q);
+ app.innerHTML=`<div class="top"><button class="ib" data-go="quit">✕</button><span class="chip c">${q.lab?esc(q.lab):u.C[q.c]}</span><div class="sp"></div><span class="tbig" id="tn">15</span></div>
+ <div class="bar" id="bar"><i></i></div>${qCard(q,B.i+1,B.qs.length)}
+ <p class="sub" id="bmsg" style="text-align:center;font-weight:700;color:#fff">${u.bPress}</p>
+ ${ansGrid(q,B.opts,'data-b',true)}
+ <div class="buzz">${B.pl.map((p,i)=>`<button class="bz" style="background:${p.col}" data-bz="${i}">${esc(p.name)}<small>${num(p.score)} · ${BKEYS[i]}</small></button>`).join('')}</div>`;
+ const bi=$('#bar i'),tn=$('#tn'),bar=$('#bar');
+ timerStart(15,l=>{bi.style.transform=`scaleX(${l/15})`;tn.textContent=Math.ceil(l);bar.classList.toggle('low',l<5)},()=>buzzReveal(null));loopStart();
+}
+function buzzPress(i){
+ if(!B||B.done||B.who!==null||B.lock.has(i)||!B.pl[i])return;
+ B.who=i;timerPause();loopStop();sfx.buzz();
+ document.querySelectorAll('.bz').forEach((b,j)=>{b.disabled=j!==i;b.classList.toggle('on',j===i)});
+ $('#bmsg').innerHTML=`<span style="color:${B.pl[i].col};background:#fff;border-radius:8px;padding:2px 10px">${esc(B.pl[i].name)}</span> ${U().bAns}`;
+ document.querySelectorAll('[data-b]').forEach(b=>{if(!b.dataset.x)b.disabled=false});
+ clearTimeout(B.at);B.at=setTimeout(()=>buzzAns(-1),8000);
+}
+function buzzAns(j){
+ if(!B||B.done||B.who===null)return;clearTimeout(B.at);
+ const p=B.pl[B.who];
+ if(j>=0&&B.opts[j].ok){p.score+=1000;sfx.ok();confetti(60);return buzzReveal(B.who)}
+ p.score-=300;sfx.bad();B.lock.add(B.who);
+ if(j>=0){const b=document.querySelector(`[data-b="${j}"]`);b.classList.add('bad');b.disabled=true;b.dataset.x=1}
+ B.who=null;
+ document.querySelectorAll('[data-b]').forEach(b=>b.disabled=true);
+ document.querySelectorAll('.bz').forEach((b,k)=>{b.classList.remove('on');b.disabled=B.lock.has(k);b.querySelector('small').textContent=num(B.pl[k].score)+' · '+BKEYS[k]});
+ if(B.lock.size>=B.pl.length)return buzzReveal(null);
+ $('#bmsg').textContent=U().bMinus(p.name);timerResume();loopStart();
+}
+function buzzReveal(w){
+ if(B.done)return;B.done=true;timerStop();loopStop();clearTimeout(B.at);const u=U();
+ document.querySelectorAll('[data-b]').forEach((b,j)=>{b.disabled=true;if(B.opts[j].ok)b.classList.add('ok');else if(!b.dataset.x)b.classList.add('dim')});
+ document.querySelectorAll('.bz').forEach(b=>b.disabled=true);
+ if(w===null)sfx.bad();
+ const fb=document.createElement('div');fb.className='fb'+(w===null?' no':'');
+ fb.innerHTML=`<div class="in"><h3>${w===null?u.noOne:esc(B.pl[w].name)+' +1000!'}</h3><button class="btn w go" id="bzn">${u.next}</button><p>${w===null?`${u.right} <b>${esc(optText(B.q,B.opts.find(o=>o.ok)))}</b>. `:''}${esc(QT(B.q).f||'')}</p></div>`;
+ document.body.appendChild(fb);setTimeout(()=>$('#bzn')?.focus(),50);
+}
+function buzzNext(){document.querySelector('.fb')?.remove();B.i++;if(B.i>=B.qs.length){const pl=B.pl;B=null;return podium(pl)}if(B.i%5===0)return board(B.pl,U().mid,'bzc');buzzQ()}
+
+/* ---- блиц ---- */
+function blitzPool(cats,diffs){let pool=QS.filter(q=>q.c!=='yr'&&(!cats||cats.includes(q.c))&&(!diffs||diffs.includes(q.d)));if(pool.length<25)pool=QS.filter(q=>q.c!=='yr');
+ return shuffle(pool.filter(q=>q.d<3)).concat(shuffle(pool.filter(q=>q.d===3)))}
+function blitz(cfg){
+ cur='play';const u=U();const Z={score:0,right:0,streak:0,qs:cfg.pool?shuffle(cfg.pool):blitzPool(cfg.cats,cfg.d),i:0,lock:false,cfg};window._Z=Z;
+ app.innerHTML=`<div class="top"><button class="ib" data-go="quit">✕</button>${cfg.pl?`<span class="chip" style="background:${cfg.pl.col};border:0">${esc(cfg.pl.name)}</span>`:''}<div class="sp"></div><span class="chip" id="zs">0 ${u.pts}</span><span class="tbig" id="tn">${cfg.T}</span></div>
+ <div class="bar" id="bar"><i></i></div><div id="zq"></div>`;
+ const bi=$('#bar i'),tn=$('#tn'),bar=$('#bar');
+ const nq=()=>{if(window._Z!==Z)return;const q=Z.qs[Z.i++%Z.qs.length];Z.q=q;Z.opts=mkOpts(q);Z.lock=false;$('#zq').innerHTML=qCard(q,'✓ '+Z.right,'').replace('pop','')+ansGrid(q,Z.opts,'data-z')};
+ Z.tap=j=>{if(Z.lock||window._Z!==Z)return;Z.lock=true;const ok=Z.opts[j].ok;const bs=[...document.querySelectorAll('[data-z]')];
+  bs.forEach((b,k)=>{b.disabled=true;if(Z.opts[k].ok)b.classList.add('ok');else if(k===j)b.classList.add('bad');else b.classList.add('dim')});
+  if(ok){Z.right++;Z.score+=100+25*Math.min(Z.streak,8);Z.streak++;tone(880+Math.min(Z.streak,8)*60,0,.12,'triangle',.15)}else{Z.streak=0;sfx.bad()}
+  $('#zs').textContent=num(Z.score)+' '+U().pts;setTimeout(nq,ok?250:650)};
+ nq();
+ timerStart(cfg.T,l=>{bi.style.transform=`scaleX(${l/cfg.T})`;tn.textContent=Math.ceil(l);bar.classList.toggle('low',l<10)},()=>{window._Z=null;loopStop();if(Z.right>=15)award('blitz15');cfg.onEnd(Z)});
+ loopStart();
+}
+function soloBlitz(){
+ countdownSimple(U().blitz,()=>blitz({T:60,onEnd:Z=>{award('first');const rec=Z.score>(S.blitz||0);if(rec){S.blitz=Z.score;save()}lbPush();ftResult({mode:'blitz',score:Z.score,right:Z.right});sfx.win();confetti(rec?220:80);
+  const u=U();cur='bres';app.innerHTML=`${topbar()}<div class="center"><h2 class="sec">${u.blitzEnd}</h2><div class="big pop">${num(Z.score)}</div>${rec?`<p class="chip c">${u.newRec}</p>`:''}<p class="sub">${u.blitzR(Z.right)} · ${u.blitzRec} ${num(S.blitz||0)}</p>
+  <div class="row" style="justify-content:center"><button class="btn" data-go="blitz">${u.again}</button><button class="btn g" data-go="home">${u.menu}</button></div>${lbCard()}</div>`}}));
+}
+function countdownSimple(title,go){cur='play';let n=3;const tok={};window._C=tok;const d=()=>{app.innerHTML=`<div class="center hand"><p class="sub">${esc(title)}</p><div class="cnt pop">${n}</div><p class="sub">${U().ready}</p></div>`;pluck(293.66,.4,1)};d();const iv=setInterval(()=>{n--;if(window._C!==tok){clearInterval(iv);return}if(n<=0){clearInterval(iv);go()}else d()},800)}
+function blitzHand(){
+ const u=U();const pl=G.pl[G.turn];cur='play';
+ app.innerHTML=`<div class="top"><button class="ib" data-go="quit">✕</button><div class="sp"></div>${soundBtn()}</div><div class="center hand">
+ <p class="chip fire">${u.blitzM} · ${u.sec(45)}</p><p class="sub">${u.pass}</p><div class="who pop" style="color:${pl.col}">${esc(pl.name)}</div><p class="sub">${G.turn+1} / ${G.pl.length}</p>
+ <button class="btn" id="bready">${u.bready}</button></div>`;pluck(392,.4,1);
+}
+function blitzTurn(){const pl=G.pl[G.turn];const g=G;blitz({T:45,pl,cats:G.cats,d:G.d,pool:G.pool,onEnd:Z=>{if(G!==g)return;pl.score=Z.score;sfx.ach();G.turn++;if(G.turn>=G.pl.length)return podium(G.pl);board(G.pl,U().blitzEnd,'bznext')}})}
+
+/* ---- өз жинақтары ---- */
+const cyc=(qs,k)=>{let o=[];while(o.length<k)o=o.concat(shuffle(qs));return o.slice(0,k)};
+const setQs=set=>set.qs.map((x,i)=>{const q={id:'s'+set.id+'_'+i,c:x.type==='tf'?'tf':'my',d:1,lab:set.title,t:{}};
+ if(x.type==='tf'){q.ok=!!x.ok;q.t.kk={q:x.q,f:x.f||''}}else q.t.kk={q:x.q,a:x.a.slice(),f:x.f||''};return q});
+let E=null;
+function sets(){
+ cur='sets';const u=U();const L=S.sets||[];
+ app.innerHTML=`${topbar()}<h2 class="sec">${u.myT}</h2><p class="sub">${u.localNote}</p>
+ <div class="row" style="margin-bottom:16px"><button class="btn" id="snew">${u.newSet}</button><button class="btn g" id="simp">${u.importB}</button></div>
+ <div id="impbox"></div>
+ ${L.length?L.map(st=>`<div class="panel"><h3>${esc(st.title)}</h3><p class="sub" style="margin:-6px 0 12px">${u.qCount(st.qs.length)}</p>
+  <div class="row"><button class="btn" data-ps="${st.id}">${u.playSolo}</button><button class="btn g" data-pp="${st.id}">${u.playParty}</button><button class="ib" data-ed="${st.id}">${u.editB}</button><button class="ib" data-sh="${st.id}">${u.shareB}</button>
+  ${E&&E.del===st.id?`<button class="ib" style="background:var(--cor)" data-delok="${st.id}">${u.delSure}</button>`:`<button class="ib" data-dl="${st.id}">${u.delB}</button>`}</div><div id="sh${st.id}"></div></div>`).join(''):`<div class="panel"><p style="margin:0">${u.myEmpty}</p></div>`}`;
+}
+const getSet=id=>(S.sets||[]).find(x=>x.id===id);
+function editor(){
+ cur='edit';const u=U();const st=E.set;const f=E.form;
+ app.innerHTML=`<div class="top"><button class="ib" id="ecancel">${u.back}</button><div class="sp"></div><button class="btn" id="edone">${u.done}</button></div>
+ <div class="panel"><h3>${u.setTitle}</h3><div class="pl"><input id="etitle" maxlength="40" value="${esc(st.title)}" placeholder="${esc(u.setTitlePh)}"></div></div>
+ <div class="panel"><h3>${u.qList} (${st.qs.length})</h3>${st.qs.map((x,i)=>`<div class="pl"><span class="dot" style="background:${x.type==='tf'?'#f2543f':'#0f9d8f'}">${i+1}</span><span style="flex:1;overflow-wrap:anywhere">${esc(x.q)}<br><small style="color:var(--mut)">${u.ansIs} ${esc(x.type==='tf'?(x.ok?u.T:u.F):x.a[0])}</small></span><button class="ib" data-eq="${i}">${u.editB}</button><button class="ib" data-dq="${i}" aria-label="${u.delB}">✕</button></div>`).join('')}</div>
+ <div class="panel" id="qform"><h3>${f.i>=0?u.editQ(f.i+1):u.addQ}</h3>
+  <div class="seg" style="margin-bottom:12px"><button data-qt="my" aria-pressed="${f.type!=='tf'}">${u.type4}</button><button data-qt="tf" aria-pressed="${f.type==='tf'}">${u.typeTF}</button></div>
+  <div class="pl"><input id="eq" maxlength="160" placeholder="${esc(u.qPh)}" value="${esc(f.q)}" aria-label="${u.qText}"></div>
+  ${f.type==='tf'?`<div class="seg" style="margin:4px 0 8px"><button data-tok="1" aria-pressed="${!!f.ok}">${u.T}</button><button data-tok="0" aria-pressed="${!f.ok}">${u.F}</button></div>`:
+   [0,1,2,3].map(j=>`<div class="pl"><span class="dot" style="background:${j?'#6c8797':'#17b890'}">${j?'✕':'✓'}</span><input id="ea${j}" maxlength="60" value="${esc(f.a[j]||'')}" placeholder="${esc(j===0?u.corr:j===1?u.wrong:u.wrongOpt)}" aria-label="${esc(j===0?u.corr:u.wrong)}"></div>`).join('')}
+  <div class="pl"><input id="ef" maxlength="160" value="${esc(f.f||'')}" placeholder="${esc(u.factL)}" aria-label="${esc(u.factL)}"></div>
+  <p class="sub" id="eerr" style="color:#ffb4a8;margin:4px 0" role="alert"></p>
+  <div class="row"><button class="btn" id="esaveq">${u.saveQ}</button>${f.i>=0?`<button class="btn g" id="enewq">${u.cancel}</button>`:''}</div></div>`;
+}
+const blankForm=()=>({i:-1,type:'my',q:'',a:['','','',''],ok:true,f:''});
+function readForm(){if(!E)return;const f=E.form;const v=id=>{const el=$('#'+id);return el?el.value:null};
+ const t=v('etitle');if(t!==null)E.set.title=t;const q=v('eq');if(q!==null)f.q=q;const ff=v('ef');if(ff!==null)f.f=ff;
+ if(f.type!=='tf')[0,1,2,3].forEach(j=>{const x=v('ea'+j);if(x!==null)f.a[j]=x});
+ S.draft=E;save()}
+function saveQ(){readForm();const f=E.form,u=U();const q=f.q.trim();
+ let item;if(f.type==='tf'){if(!q)return $('#eerr').textContent=u.errQ;item={type:'tf',q,ok:!!f.ok,f:f.f.trim()}}
+ else{const a=f.a.map(x=>x.trim());if(!q||!a[0]||!a.slice(1).some(Boolean))return $('#eerr').textContent=u.errQ;item={type:'my',q,a:[a[0]].concat(a.slice(1).filter(Boolean)),f:f.f.trim()}}
+ if(f.i>=0)E.set.qs[f.i]=item;else E.set.qs.push(item);E.form=blankForm();S.draft=E;save();editor();$('#eq')?.focus()}
+function closeEditor(keep){readForm();if(keep){const st=E.set;st.title=st.title.trim();if(!st.title||!st.qs.length){$('#eerr').textContent=U().errSet;$('#qform').scrollIntoView({block:'center'});return}
+  S.sets=S.sets||[];const i=S.sets.findIndex(x=>x.id===st.id);if(i>=0)S.sets[i]=st;else S.sets.push(st)}
+ E=null;S.draft=null;save();sets()}
+function shareCode(id){const st=getSet(id);const code='ZEREK1:'+btoa(unescape(encodeURIComponent(JSON.stringify({t:st.title,q:st.qs}))));
+ const box=$('#sh'+id);const u=U();
+ navigator.clipboard?.writeText(code).then(()=>toast(u.copied),()=>{box.innerHTML=`<p class="sub">${u.copyFail}</p><textarea class="code" readonly>${esc(code)}</textarea>`}) ?? (box.innerHTML=`<p class="sub">${u.copyFail}</p><textarea class="code" readonly>${esc(code)}</textarea>`)}
+function importCode(){const u=U();const raw=($('#impta').value||'').trim();
+ try{const j=JSON.parse(decodeURIComponent(escape(atob(raw.replace(/^ZEREK1:/,'').replace(/\s/g,'')))));
+  const str=(x,n)=>String(x==null?'':x).slice(0,n);
+  const qs=(Array.isArray(j.q)?j.q:[]).slice(0,200).map(x=>x&&x.type==='tf'?{type:'tf',q:str(x.q,160),ok:!!x.ok,f:str(x.f,160)}:{type:'my',q:str(x&&x.q,160),a:(Array.isArray(x&&x.a)?x.a:[]).slice(0,4).map(a=>str(a,60)).filter(Boolean),f:str(x&&x.f,160)}).filter(x=>x.q&&(x.type==='tf'||x.a.length>=2));
+  if(!qs.length)throw 0;S.sets=S.sets||[];S.sets.push({id:Date.now().toString(36),title:str(j.t,40)||u.noTitle,qs});save();toast(u.imported);sets()}
+ catch(e){$('#imperr').textContent=u.importErr}}
+function playSet(id){const st=getSet(id);if(!st)return;startSolo({mode:'custom',setId:id,title:()=>st.title,cats:['__'],qs:shuffle(setQs(st))});G.life.s=0}
+function partySet(id){const st=getSet(id);if(!st)return;if(!(P&&P.set))P={set:{names:S.names.slice(),mode:'turn',rounds:3,c:ALL.slice(),d:[1,2],tasks:true,bq:10}};P.set.custom=st;party()}
+
+function achs(){
+ cur='ach';const u=U();
+ app.innerHTML=`${topbar()}<h2 class="sec">${u.achT}</h2><p class="sub">${u.achS(S.ach.length,ACHK.length,totalStars(),S.mel)}</p>
+ <div class="ach">${ACHK.map(k=>`<div class="${S.ach.includes(k)?'got':''}"><b>${u.A[k][0]}</b><span>${u.A[k][1]}</span></div>`).join('')}</div>`;
+}
+
+/* ============ КӨШБАСШЫЛАР ============ */
+let DB=null,UID=null,LBro=false,lbLastK='',lbQ=Promise.resolve(),lbRows=null,lbTok=null,lbTab='b',lbEdit=false;
+const lbAfter=()=>{if(S.lb.on)lbPush();if(cur==='lb')lbScreen();else{const el=$('#lbc');if(el)el.outerHTML=lbCard()}};
+async function lbSite(){if(!/^https?:$/.test(location.protocol))return;
+ try{const ac=new AbortController();const tt=setTimeout(()=>ac.abort(),6000);const r=await fetch('api/lb',{signal:ac.signal,headers:{accept:'application/json'}});clearTimeout(tt);if(!r.ok)return;const j=await r.json();if(!j||!Array.isArray(j.rows))return}catch(e){return}
+ if(!S.lbid){const a=new Uint8Array(24);crypto.getRandomValues(a);const h=[...a].map(x=>x.toString(16).padStart(2,'0')).join('');S.lbid=h.slice(0,16);S.lbk=h.slice(16);save()}
+ UID=S.lbid;const call=async(m,body)=>{const r=await fetch('api/lb',{method:m,headers:{'content-type':'application/json'},body:JSON.stringify(body)});if(!r.ok)throw{code:'http'+r.status};return r.json()};
+ DB={set:d=>call('POST',{...d,id:S.lbid,k:S.lbk}),del:()=>call('DELETE',{id:S.lbid,k:S.lbk}),list:async()=>{const r=await fetch('api/lb');if(!r.ok)throw{code:'http'};return (await r.json()).rows||[]}};lbAfter()}
+(async()=>{try{const c=window.claude;if(!c||!c.use)return lbSite();const [d,us]=await Promise.all([c.use('db'),c.use('user')]);if(!d||!us)return;const id=await us.id();if(!id)return;
+ try{if(await us.can('data.write')===false)LBro=true}catch(e){}UID=String(id);DB={set:x=>d.doc('lb/'+UID).set(x),del:()=>d.doc('lb/'+UID).delete(),list:async()=>(await d.collection('lb').limit(1000).get()).docs.map(x=>({...(x.data()||{}),id:x.id}))};if(S.lb.on)lbPush();
+ if(cur==='lb')lbScreen();else{const el=$('#lbc');if(el)el.outerHTML=lbCard()}}catch(e){}})();
+const lbLv=()=>Object.keys(S.best).filter(k=>/^l\d+$/.test(k)).reduce((a,k)=>a+(+S.best[k]||0),0);
+function lbData(){return{n:String(S.lb.name||'').slice(0,20),b:S.blitz||0,d:S.daily.last?(S.daily.score||0):0,dd:S.daily.last||'',s:totalStars(),t:lbLv()}}
+function lbPush(){if(!DB||!S.lb.on||LBro)return Promise.resolve(false);const d=lbData();const k=JSON.stringify(d);if(k===lbLastK)return Promise.resolve(true);
+ lbQ=lbQ.then(()=>DB.set({...d,at:Date.now()}).then(()=>{lbLastK=k;lbRows=null;return true}).catch(e=>{if(e&&e.code==='invalid_argument')LBro=true;return false}));return lbQ}
+function lbForm(u){return `<div class="pl"><input id="lbn" maxlength="20" value="${esc(S.lb.name||S.names[0]||'')}" placeholder="${esc(u.lbName)}" aria-label="${esc(u.lbName)}"></div>`}
+function lbCard(){const u=U();if(!DB||LBro)return '<div id="lbc"></div>';
+ if(S.lb.on)return `<div id="lbc"><p class="sub">✓ ${esc(u.lbIn(S.lb.name))} · <button class="lnk" data-go="lb">${u.lbOpen}</button></p></div>`;
+ if(S.lb.no)return `<div id="lbc"><p class="sub"><button class="lnk" data-go="lb">${u.lbOpen}</button></p></div>`;
+ return `<div id="lbc" class="lbc"><h3>🏆 ${u.lbAsk}</h3><p>${u.lbAskS}</p>${lbForm(u)}<div class="row"><button class="btn" data-lbsave="1">${u.lbSave}</button><button class="btn g" data-lbno="1">${u.lbNo}</button></div></div>`}
+async function lbSave(){const u=U();const el=$('#lbn');const n=(el?el.value:'').trim().replace(/\s+/g,' ').slice(0,20);if(!n){el&&el.focus();return}
+ const was=S.lb.on;S.lb={on:true,name:n,no:false};save();lbLastK='';const ok=await lbPush();
+ if(!ok){if(!was){S.lb.on=false;save()}toast(LBro?u.lbRO:u.lbErr)}else toast(u.lbOk);lbEdit=false;
+ if(cur==='lb')return lbScreen();const c=$('#lbc');if(c)c.outerHTML=lbCard()}
+async function lbLeave(){const u=U();if(!DB)return;try{await (lbQ=lbQ.then(()=>DB.del()));S.lb.on=false;S.lb.no=true;save();lbLastK='';lbRows=null;toast(u.lbBye)}catch(e){toast(u.lbErr)}lbScreen()}
+function lbMe(u){
+ if(!DB)return `<div class="lbc"><p>${u.lbOff}</p></div>`;
+ if(LBro)return `<div class="lbc"><p>${u.lbRO}</p></div>`;
+ if(S.lb.on&&!lbEdit)return `<div class="lbc"><p>✓ ${esc(u.lbIn(S.lb.name))}</p><div class="row"><button class="btn g" data-lbren="1">${u.lbRen}</button><button class="btn g" data-lbleave="1">${u.lbLeave}</button></div></div>`;
+ return `<div class="lbc"><h3>${S.lb.on?u.lbRen:u.lbJoin}</h3><p>${u.lbJoinS} ${u.lbOpt}</p>${lbForm(u)}<div class="row"><button class="btn" data-lbsave="1">${u.lbSave}</button>${S.lb.on?`<button class="btn g" data-lbren="0">${u.back}</button>`:''}</div></div>`}
+function lbList(){const u=U();const box=$('#lbl');if(!box)return;
+ if(!DB){const mine=[[u.lbB,S.blitz||0],[u.lbD,S.daily.last===today()?(S.daily.score||0):0],[u.lbS,totalStars()]];box.innerHTML=`<h3>${u.lbMine}</h3>`+mine.map(([a,b])=>`<div class="lbr"><span class="nm">${a}</span><span class="sc">${num(b)}</span></div>`).join('');return}
+ if(!lbRows)return;const td=today();const f=lbTab==='b'?'b':lbTab==='d'?'d':'s';
+ const rows=lbRows.filter(r=>(lbTab!=='d'||r.dd===td)&&r[f]>0).sort((a,b)=>b[f]-a[f]||(lbTab==='s'?b.t-a.t:0)).slice(0,50);
+ if(!rows.length){box.innerHTML=`<p class="sub">${u.lbEmpty}</p>`;return}
+ box.innerHTML=rows.map((r,i)=>`<div class="lbr${r.id===UID?' me':''}"><span class="pos">${['🥇','🥈','🥉'][i]||i+1}</span><span class="nm">${esc(r.n||'?')}${r.id===UID?` <small>(${u.lbMe})</small>`:''}</span><span class="sc">${num(r[f])}${lbTab==='s'?' ★':''}</span></div>`).join('')}
+function lbScreen(){cur='lb';const u=U();
+ app.innerHTML=`${topbar()}<h2 class="sec">🏆 ${u.lbT}</h2><p class="sub">${u.lbOpt}</p>
+ ${DB?`<div class="seg" id="lbtabs">${[['b',u.lbB],['d',u.lbD],['s',u.lbS]].map(([k,n])=>`<button data-lbt="${k}" aria-pressed="${lbTab===k}">${n}</button>`).join('')}</div>`:''}
+ <div id="lbl" class="lbl">${DB&&!lbRows?`<p class="sub">${u.lbLoad}</p>`:''}</div>${lbMe(u)}`;
+ lbList();if(!DB||lbRows)return;
+ const tok={};lbTok=tok;const tm=setTimeout(()=>{if(lbTok===tok&&!lbRows&&cur==='lb'){const b=$('#lbl');if(b)b.innerHTML=`<p class="sub">${u.lbSlow}</p>`}},10000);
+ (async()=>{try{if(S.lb.on)await lbPush();const sn=await DB.list();if(lbTok!==tok)return;clearTimeout(tm);
+  lbRows=sn.map(d=>{d=d||{};return{id:String(d.id),n:String(d.n||'').slice(0,20),b:+d.b||0,d:+d.d||0,dd:String(d.dd||''),s:+d.s||0,t:+d.t||0}});if(cur==='lb')lbList()}
+ catch(e){clearTimeout(tm);if(lbTok===tok&&cur==='lb'){const b=$('#lbl');if(b)b.innerHTML=`<p class="sub">${u.lbSlow}</p>`}}})()}
+
+/* ============ FUNTECH ПОРТАЛЫ ============ */
+const FT=window.FuntechSDK||null;
+function ftResult(o){try{FT&&FT.submitResult(o)}catch(e){}}
+if(FT){try{FT.on('lang',l=>{if(UI[l]&&l!==S.lang)setLang(l)});
+ FT.init().then(ctx=>{if(ctx&&UI[ctx.lang]&&!localStorage.getItem(SK+':ftlang')){localStorage.setItem(SK+':ftlang','1');setLang(ctx.lang)}}).catch(()=>{}).finally(()=>{try{FT.ready()}catch(e){}})}catch(e){}}
+
+/* ============ ОҚИҒАЛАР ============ */
+function setLang(l){
+ if(!UI[l])return;if(P&&P.set&&cur==='party')readNames();S.lang=l;save();document.documentElement.lang=l==='kk'?'kk':l;
+ if(cur==='edit'){readForm();return editor()} ({home,map,party,free,ach:achs,daily:playDaily,melody:()=>melody(),result,podium:()=>podium(),bres:home,sets,solo,lb:lbScreen})[cur]?.();
+}
+function go(v){document.querySelector('.fb')?.remove();timerStop();loopStop();window._M=null;window._Z=null;window._C=null;if(B){clearTimeout(B.at)}
+ if(v==='quit'){B=null;G=null;return home()}
+ if(v==='party'&&P&&P.set)P.set.custom=null;
+ ({home,map,party,free,ach:achs,daily:playDaily,melody:()=>melody(),freego:()=>freeStart(),blitz:soloBlitz,sets,solo,lb:()=>{lbEdit=false;lbRows=null;lbScreen()}})[v]?.();scrollTo(0,0)}
+function freeStart(){const f=P.free;startSolo({mode:'free',title:()=>U().free,cats:f.c,qs:pick(f.k,f.c,f.d)})}
+const tog=(arr,v)=>{const i=arr.indexOf(v);if(i>=0){if(arr.length>1)arr.splice(i,1)}else arr.push(v)};
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button');if(!t)return;AC();
+ if(t.dataset.lang)return setLang(t.dataset.lang);
+ if(t.id==='snd'){S.mute=!S.mute;save();t.textContent=S.mute?U().sndOff:U().sndOn;if(S.mute)loopStop();else if(tm&&!tm.paused)loopStart();return}
+ if(t.dataset.go)return go(t.dataset.go);
+ if(t.dataset.lbsave)return lbSave();
+ if(t.dataset.lbno){S.lb.no=true;save();const c=$('#lbc');if(c)c.outerHTML=lbCard();return}
+ if(t.dataset.lbren!==undefined){lbEdit=t.dataset.lbren==='1';return lbScreen()}
+ if(t.dataset.lbleave)return lbLeave();
+ if(t.dataset.lbt){lbTab=t.dataset.lbt;document.querySelectorAll('#lbtabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lbt===lbTab));return lbList()}
+ if(t.dataset.lv)return playLevel(+t.dataset.lv);
+ if(t.dataset.a!==undefined&&!t.disabled)return answer(+t.dataset.a);
+ if(t.dataset.b!==undefined&&!t.disabled)return buzzAns(+t.dataset.b);
+ if(t.dataset.bz!==undefined)return buzzPress(+t.dataset.bz);
+ if(t.dataset.pad!==undefined)return window._M&&window._M.tap(+t.dataset.pad);
+ if(t.dataset.z!==undefined&&!t.disabled)return window._Z&&window._Z.tap(+t.dataset.z);
+ if(t.dataset.bet!==undefined){G.bet=+t.dataset.bet;return showQ()}
+ if(t.dataset.yd!==undefined){const rg=$('#yrng');if(rg&&!rg.disabled){rg.value=Math.min(+rg.max,Math.max(+rg.min,+rg.value+ +t.dataset.yd));$('#yv').textContent=rg.value;sfx.tap()}return}
+ if(t.id==='yok')return answerYr(+$('#yrng').value);
+ if(t.id==='tobet')return betScreen();
+ if(t.id==='bready')return blitzTurn();
+ if(t.id==='bznext')return blitzHand();
+ if(t.id==='snew'){E={set:{id:Date.now().toString(36),title:'',qs:[]},form:blankForm()};S.draft=E;save();return editor()}
+ if(t.id==='simp'){$('#impbox').innerHTML=`<div class="panel"><h3>${U().importT}</h3><textarea class="code" id="impta" aria-label="${U().importT}"></textarea><p class="sub" id="imperr" style="color:#ffb4a8" role="alert"></p><button class="btn" id="impgo">${U().importGo}</button></div>`;return $('#impta').focus()}
+ if(t.id==='impgo')return importCode();
+ if(t.id==='helpok')return window._H&&window._H();
+ if(t.dataset.ps)return playSet(t.dataset.ps);
+ if(t.dataset.pp)return partySet(t.dataset.pp);
+ if(t.dataset.ed){const st=getSet(t.dataset.ed);E={set:JSON.parse(JSON.stringify(st)),form:blankForm()};return editor()}
+ if(t.dataset.sh)return shareCode(t.dataset.sh);
+ if(t.dataset.dl){E={del:t.dataset.dl};sets();E=null;return}
+ if(t.dataset.delok){S.sets=(S.sets||[]).filter(x=>x.id!==t.dataset.delok);save();return sets()}
+ if(t.dataset.qt){readForm();E.form.type=t.dataset.qt;return editor()}
+ if(t.dataset.tok!==undefined){readForm();E.form.ok=t.dataset.tok==='1';return editor()}
+ if(t.dataset.eq!==undefined){readForm();const x=E.set.qs[+t.dataset.eq];E.form={i:+t.dataset.eq,type:x.type,q:x.q,a:x.type==='tf'?['','','','']:x.a.concat(['','','','']).slice(0,4),ok:!!x.ok,f:x.f||''};editor();return $('#qform').scrollIntoView({block:'start'})}
+ if(t.dataset.dq!==undefined){readForm();E.set.qs.splice(+t.dataset.dq,1);E.form=blankForm();return editor()}
+ if(t.id==='esaveq')return saveQ();
+ if(t.id==='enewq'){readForm();E.form=blankForm();return editor()}
+ if(t.id==='edone')return closeEditor(true);
+ if(t.id==='ecancel')return closeEditor(false);
+ if(t.id==='next')return next();
+ if(t.id==='bzn')return buzzNext();
+ if(t.id==='bzc')return buzzQ();
+ if(t.id==='lh'||t.id==='lt'||t.id==='ls')return useLife(t.id[1]);
+ if(t.id==='ready')return showQ();
+ if(t.id==='bnext')return handoff();
+ if(t.id==='again')return party();
+ if(t.id==='fgo')return freeStart();
+ if(P&&P.free&&t.closest('#fc')){tog(P.free.c,t.dataset.c);return free()}
+ if(P&&P.free&&t.closest('#fd')){tog(P.free.d,+t.dataset.d);return free()}
+ if(P&&P.free&&t.closest('#fk')){P.free.k=+t.dataset.k;return free()}
+ if(P&&P.set){const p=P.set;
+  if(t.closest('#pm')){readNames();p.mode=t.dataset.m;if(p.mode==='buzz')p.names=p.names.slice(0,4);return party()}
+  if(t.id==='padd'){readNames();p.names.push(U().pName(p.names.length+1));party();$('#pn'+(p.names.length-1))?.select();return}
+  if(t.dataset.rm!==undefined){readNames();p.names.splice(+t.dataset.rm,1);return party()}
+  if(t.closest('#pr')){readNames();if(p.mode==='turn')p.rounds=+t.dataset.r;else p.bq=+t.dataset.r;return party()}
+  if(t.closest('#pc')){readNames();tog(p.c,t.dataset.c);return party()}
+  if(t.closest('#pd')){readNames();tog(p.d,+t.dataset.d);return party()}
+  if(t.id==='ptk'){readNames();p.tasks=!p.tasks;return party()}
+  if(t.id==='pgo')return partyStart();
+ }
+});
+document.addEventListener('input',e=>{if(e.target.id==='yrng')$('#yv').textContent=e.target.value;if(cur==='edit')readForm()});
+document.addEventListener('keydown',e=>{
+ if(e.target.id==='lbn'&&e.key==='Enter'){e.preventDefault();return lbSave()}
+ if(e.target.tagName==='TEXTAREA'||(e.target.tagName==='INPUT'&&e.target.type!=='range'))return;const k=e.key.toUpperCase();
+ if(window._Z&&'1234'.includes(k)){const b=document.querySelector(`[data-z="${+k-1}"]`);if(b&&!b.disabled)window._Z.tap(+k-1);return}
+ if(B&&!B.done){const bi=BKEYS.indexOf(k);if(bi>=0)return buzzPress(bi);if(B.who!==null&&'1234'.includes(k)){const b=document.querySelector(`[data-b="${+k-1}"]`);if(b&&!b.disabled)buzzAns(+k-1)}return}
+ if(G&&!G.done&&!G.buzz&&'1234'.includes(k)){const b=document.querySelector(`[data-a="${+k-1}"]`);if(b&&!b.disabled)answer(+k-1)}
+});
+document.documentElement.lang=S.lang;
+if(S.draft&&S.draft.set){E=S.draft;E.form=E.form||blankForm();editor()}else home();
+}
+</script>
+</body>
+</html>

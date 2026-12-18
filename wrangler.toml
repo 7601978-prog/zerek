@@ -5,4 +5,4 @@ compatibility_date = "2026-12-01"
 [[d1_databases]]
 binding = "LB_DB"
 database_name = "zerek-scores"
-database_id = "f3daab51-692e-411b-b49e-f63430c59356"
+database_id = "26b428a6-80b1-4097-b3c0-cfddb9ee4de4"

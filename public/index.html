@@ -214,6 +214,7 @@ textarea.code{width:100%;min-height:90px;border-radius:12px;border:1px solid var
 .lbr .pos{width:30px;text-align:center;font-weight:800;font-size:18px}.lbr .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}.lbr .sc{font-weight:800}
 .lbr.me{border-color:var(--sun);box-shadow:0 0 0 2px var(--sun) inset}
 .t8{background:#7a4bd6}
+.t9{background:#e8618c}
 </style>
 </head>
 <body>
@@ -777,6 +778,246 @@ const QS=parsed.kk.map((p,id)=>{const q={id,c:p[0],d:+p[1],t:{}};if(q.c==='tf')q
  LANGS.forEach(l=>{const r=parsed[l][id];let s=r[2];const m=s.match(/^\[(.+?)\]/);if(m){q.emo=m[1];s=s.slice(m[0].length)}
   q.t[l]=q.c==='tf'?{q:s,f:r[4]||''}:q.c==='yr'?{q:s,f:r[7]||''}:{q:s,a:r.slice(3,7),f:r[7]||''}});return q});
 
+/* ============ ТАҚЫРЫПТЫҚ ЖИНАҚТАР ============ */
+const PACKS_RAW=[
+{id:"til",ic:"🗣️",T:{"kk": "Тіл байлығы", "ru": "Богатство языка", "en": "Treasures of the language"},D:{"kk": "Тұрақты тіркестер, синонимдер мен сирек сөздер", "ru": "Казахские идиомы, синонимы и редкие слова", "en": "Kazakh idioms, synonyms and rare words"},raw:{kk:`my|1|Жылқының төлі қалай аталады?|Құлын|Бота|Қозы|Лақ|Түйенің төлі — бота, қойдікі — қозы, ешкінікі — лақ.
+my|1|«Ақ» сөзінің антонимі қайсы?|Қара|Сары|Көк|Қызыл|
+my|1|«Үлкен» сөзінің антонимі қайсы?|Кіші|Биік|Ұзын|Ауыр|
+my|1|«Әдемі» сөзінің синонимі қайсы?|Көркем|Ұсқынсыз|Жылдам|Ашулы|Сұлу, көркем, әсем — бәрі «әдемі» деген мағынада.
+tf|1|«Ата» сөзі «әкенің әкесі» дегенді білдіреді.|Ш|Ал әкенің анасы — әже.
+my|1|Жылқының дауысын қалай айтады?|Кісінейді|Маңырайды|Мөңірейді|Үреді|Қой маңырайды, сиыр мөңірейді, ит үреді.
+my|2|«Қой аузынан шөп алмас» — қандай адам?|Өте момын, жуас|Өте ашушаң|Өте сараң|Өте жалқау|
+my|2|«Ит арқасы қиян» деген не?|Өте алыс жер|Өте биік тау|Қалың орман|Суық өлке|
+my|2|«Екі сөйлеу» тіркесінің мағынасы қандай?|Уәдесінде тұрмау|Көп сөйлеу|Екі тіл білу|Сыбырлау|
+my|2|«Аузы құлағында» — адам қандай күйде?|Өте қуанышты|Өте ашулы|Ұйқылы|Қорқып тұр|
+my|2|«Мұрнын шүйіру» нені білдіреді?|Менсінбеу|Түшкіру|Ұялу|Иіс сезу|
+tf|2|«Қас пен көздің арасында» тіркесі «лезде, өте тез» дегенді білдіреді.|Ш|
+tf|2|«Құлақ асу» — «құлақ ауырды» деген мағына.|Ө|Құлақ асу — тыңдау, назар аудару.
+my|2|«Бір жеңнен қол, бір жағадан бас шығару» нені білдіреді?|Ынтымақпен бірге әрекет ету|Жаңа киім тігу|Жасырынып қалу|Таласып қалу|
+my|3|«Мәмілегер» кім?|Дипломат|Саудагер|Әскери адам|Дәрігер|
+my|3|«Ғарышкер» кім?|Ғарышқа ұшатын адам|Ұшқыш|Теңізші|Жұлдызшы|«Ғарыш» — космос. Тоқтар Әубәкіров — тұңғыш қазақ ғарышкері.
+my|3|«Тұмар» деген не?|Бойтұмар, қорғаныш әшекей|Бас киім|Ыдыс|Музыкалық аспап|
+my|3|«Табан ақы, маңдай тер» нені білдіреді?|Адал еңбек|Ұзақ жол|Ауыр ауру|Жаяу жүру|
+tf|3|«Қызыл тіл» тіркесі «шешендік, сөз өнері» дегенді білдіреді.|Ш|«Өнер алды — қызыл тіл» деген мақал да бар.
+my|3|«Көз майын тауысу» қашан айтылады?|Ұзақ, тынбай оқығанда|Көзі ауырғанда|Жылағанда|Ұйықтағанда|`,ru:`my|1|Как по-казахски называют жеребёнка?|Құлын|Бота|Қозы|Лақ|Верблюжонок — бота, ягнёнок — қозы, козлёнок — лақ.
+my|1|Какое слово противоположно казахскому «ақ» (белый)?|Қара|Сары|Көк|Қызыл|Қара — чёрный, сары — жёлтый, көк — синий, қызыл — красный.
+my|1|Какое слово противоположно «үлкен» (большой)?|Кіші|Биік|Ұзын|Ауыр|Кіші — маленький, биік — высокий, ұзын — длинный, ауыр — тяжёлый.
+my|1|Синоним слова «әдемі» (красивый)?|Көркем|Ұсқынсыз|Жылдам|Ашулы|Сұлу, көркем, әсем — всё это значит «красивый».
+tf|1|Казахское слово «ата» означает «дедушка, отец отца».|Ш|А мать отца — әже.
+my|1|Какой казахский глагол значит «ржать» (о лошади)?|Кісінейді|Маңырайды|Мөңірейді|Үреді|Маңырайды — блеет, мөңірейді — мычит, үреді — лает.
+my|2|«Қой аузынан шөп алмас» (у овцы изо рта травинки не возьмёт) — про какого человека?|Очень кроткого|Очень вспыльчивого|Очень жадного|Очень ленивого|
+my|2|Что значит «ит арқасы қиян»?|Очень далёкое место|Очень высокая гора|Густой лес|Холодный край|
+my|2|Выражение «екі сөйлеу» (говорить дважды) значит…|Не держать слово|Много болтать|Знать два языка|Шептать|
+my|2|«Аузы құлағында» (рот до ушей) — человек…|Очень рад|Очень зол|Сонный|Испуган|
+my|2|«Мұрнын шүйіру» (морщить нос) означает…|Пренебрегать|Чихать|Стесняться|Нюхать|
+tf|2|Выражение «қас пен көздің арасында» (между бровью и глазом) значит «в мгновение ока».|Ш|
+tf|2|«Құлақ асу» значит «заболело ухо».|Ө|«Құлақ асу» значит «прислушаться, обратить внимание».
+my|2|«Бір жеңнен қол, бір жағадан бас шығару» (руки из одного рукава, голова из одного ворота) значит…|Действовать сообща|Шить новую одежду|Прятаться|Спорить|
+my|3|Кто такой «мәмілегер»?|Дипломат|Торговец|Военный|Врач|
+my|3|Кто такой «ғарышкер»?|Космонавт|Лётчик|Моряк|Астролог|«Ғарыш» — космос. Токтар Аубакиров — первый казахский космонавт.
+my|3|Что такое «тұмар»?|Оберег, амулет|Головной убор|Посуда|Музыкальный инструмент|
+my|3|«Табан ақы, маңдай тер» (плата подошв, пот лба) — это…|Честный труд|Долгая дорога|Тяжёлая болезнь|Ходьба пешком|
+tf|3|«Қызыл тіл» (красный язык) означает «красноречие».|Ш|Есть даже пословица «Өнер алды — қызыл тіл».
+my|3|«Көз майын тауысу» (истратить жир глаз) говорят, когда человек…|Долго и усердно читает|Болеет глазами|Плачет|Спит|`,en:`my|1|What is the Kazakh word for a foal?|Құлын|Бота|Қозы|Лақ|A baby camel is «бота», a lamb «қозы», a kid goat «лақ».
+my|1|Which Kazakh word is the opposite of «ақ» (white)?|Қара|Сары|Көк|Қызыл|Қара is black, сары yellow, көк blue, қызыл red.
+my|1|Which word is the opposite of «үлкен» (big)?|Кіші|Биік|Ұзын|Ауыр|Кіші is small, биік tall, ұзын long, ауыр heavy.
+my|1|A synonym of «әдемі» (beautiful)?|Көркем|Ұсқынсыз|Жылдам|Ашулы|Сұлу, көркем and әсем all mean "beautiful".
+tf|1|The Kazakh word «ата» means "grandfather, father's father".|Ш|And father's mother is «әже».
+my|1|Which Kazakh verb means a horse "neighs"?|Кісінейді|Маңырайды|Мөңірейді|Үреді|Маңырайды means bleats, мөңірейді moos, үреді barks.
+my|2|«Қой аузынан шөп алмас» ("wouldn't take grass from a sheep's mouth") describes someone…|Very meek|Very hot-tempered|Very greedy|Very lazy|
+my|2|What does «ит арқасы қиян» mean?|A very faraway place|A very high mountain|A thick forest|A cold land|
+my|2|The idiom «екі сөйлеу» ("to speak twice") means…|To break your word|To talk a lot|To know two languages|To whisper|
+my|2|«Аузы құлағында» ("mouth up to the ears") — the person is…|Very happy|Very angry|Sleepy|Scared|
+my|2|«Мұрнын шүйіру» ("to wrinkle one's nose") means…|To look down on|To sneeze|To feel shy|To smell|
+tf|2|The idiom «қас пен көздің арасында» ("between brow and eye") means "in the blink of an eye".|Ш|
+tf|2|«Құлақ асу» means "to get an earache".|Ө|«Құлақ асу» means "to listen, to pay attention".
+my|2|«Бір жеңнен қол, бір жағадан бас шығару» ("arms from one sleeve, head from one collar") means…|To act together as one|To sew new clothes|To hide|To argue|
+my|3|Who is a «мәмілегер»?|A diplomat|A merchant|A soldier|A doctor|
+my|3|Who is a «ғарышкер»?|A cosmonaut|A pilot|A sailor|An astrologer|«Ғарыш» means space. Toktar Aubakirov was the first Kazakh cosmonaut.
+my|3|What is a «тұмар»?|An amulet, a charm|A hat|A dish|A musical instrument|
+my|3|«Табан ақы, маңдай тер» ("pay of the soles, sweat of the brow") means…|Honest hard work|A long road|A serious illness|Walking on foot|
+tf|3|«Қызыл тіл» ("red tongue") means "eloquence".|Ш|There is even a proverb «Өнер алды — қызыл тіл»: eloquence comes first among the arts.
+my|3|«Көз майын тауысу» ("to use up the fat of one's eyes") is said when someone…|Reads or studies hard for long|Has sore eyes|Cries|Sleeps|`}},
+{id:"est",ic:"🎤",T:{"kk": "Қазақ эстрадасы", "ru": "Казахская эстрада", "en": "Kazakh pop music"},D:{"kk": "«А'Студиодан» Димаш пен Ninety One-ға дейін", "ru": "От «А'Студио» до Димаша и Ninety One", "en": "From A'Studio to Dimash and Ninety One"},raw:{kk:`tf|1|«Ninety One» тобы Қазақстанда құрылған.|Ш|Топты JUZ Entertainment жасаған.
+my|1|Димаш Құдайберген қай қалада туған?|Ақтөбе|Алматы|Атырау|Шымкент|Димаштың ата-анасы да музыканттар.
+my|1|Димаштың жанкүйерлерін қалай атайды?|Dears|Army|Blinks|Beliebers|
+my|1|Батырхан Шүкенов қай аспапта ойнаған?|Саксофон|Скрипка|Барабан|Арфа|
+yr|2|«Ninety One» тобы алғашқы «Айыптама» әнін қай жылы шығарды?|2015|1995|2025|4|Осы әнмен Q-pop бағыты басталды.
+my|2|Imanbek Грэмми сыйлығын қай әннің ремиксі үшін алды?|«Roses»|«Despacito»|«Shape of You»|«Believer»|Imanbek — Грэмми алған тұңғыш қазақстандық (2021).
+tf|2|Imanbek музыкаға дейін теміржолда жұмыс істеген.|Ш|Ол Ақсу қаласында туған.
+my|2|Димаш «Singer» шоуында орындап, танылған француз әні?|«S.O.S d'un terrien en détresse»|«La Vie en rose»|«Je t'aime»|«Ne me quitte pas»|
+my|2|Ержан Максим 2019 жылы балалар «Евровидениесінде» нешінші орын алды?|2-орын|1-орын|5-орын|10-орын|Әні — «Арманыңнан қалма».
+my|2|Данэлия Төлешова 2018 жылы балалар «Евровидениесінде» қай әнді орындады?|«Өзіңе сен»|«Арманыңнан қалма»|«Forever»|«Жер-Ана»|Бұл Қазақстанның балалар «Евровидениесіне» алғашқы қатысуы болды.
+my|2|«А'Студио» тобының алғашқы атауы қандай болған?|«Алма-Ата Студио»|«Астана Студио»|«Арал Студио»|«Алтай Студио»|Топ 1982 жылы құрылған.
+my|2|«А'Студио» тобының алғашқы әншісі кім болған?|Батырхан Шүкенов|Димаш Құдайберген|Кети Топурия|Скриптонит|Батырхан 2000 жылы жеке шығармашылыққа кетті.
+my|2|Скриптонит қай облыста туған?|Павлодар облысы|Маңғыстау облысы|Түркістан облысы|Атырау облысы|
+my|3|Кети Топурия «А'Студиомен» шығарған алғашқы хиттердің бірі?|«Улетаю»|«Айыптама»|«Roses»|«Өзіңе сен»|Кети топқа 2004 жылы келді.
+my|3|«Дос-Мұқасан» ансамблін кімдер құрды?|Алматы политехникалық институтының студенттері|Консерватория ұстаздары|Мектеп оқушылары|Әскери оркестр музыканттары|
+yr|3|«Дос-Мұқасан» ансамблі қай жылы құрылды?|1967|1945|2000|7|
+tf|2|«Дос-Мұқасан» атауы негізін қалаушылардың есімдерінен құралған.|Ш|
+tf|3|Қазақстан ересектердің «Евровидение» байқауына жыл сайын қатысады.|Ө|Қазақстан балалар «Евровидениесіне» алғаш 2018 жылы қатысты.
+my|3|Қарақат Башанова 2020 жылы балалар «Евровидениесінде» нешінші орын алды?|2-орын|1-орын|3-орын|8-орын|Әні — «Forever».
+my|3|2020 жылдан бері «Ninety One» тобында неше мүше бар?|4|2|5|7|Alem, Ace, Zaq және Bala.`,ru:`tf|1|Группа «Ninety One» создана в Казахстане.|Ш|Группу создал лейбл JUZ Entertainment.
+my|1|В каком городе родился Димаш Кудайберген?|Актобе|Алматы|Атырау|Шымкент|Родители Димаша тоже музыканты.
+my|1|Как называют фанатов Димаша?|Dears|Army|Blinks|Beliebers|
+my|1|На каком инструменте играл Батырхан Шукенов?|Саксофон|Скрипка|Барабан|Арфа|
+yr|2|В каком году группа «Ninety One» выпустила первую песню «Айыптама»?|2015|1995|2025|4|С неё начался Q-pop.
+my|2|За ремикс какой песни Imanbek получил «Грэмми»?|«Roses»|«Despacito»|«Shape of You»|«Believer»|Imanbek — первый казахстанец с «Грэмми» (2021).
+tf|2|До музыки Imanbek работал на железной дороге.|Ш|Он родился в городе Аксу.
+my|2|Какую французскую песню Димаш спел в шоу «Singer» и прославился?|«S.O.S d'un terrien en détresse»|«La Vie en rose»|«Je t'aime»|«Ne me quitte pas»|
+my|2|Какое место занял Ержан Максим на детском «Евровидении» 2019 года?|2-е|1-е|5-е|10-е|Песня — «Арманыңнан қалма».
+my|2|Какую песню Данэлия Тулешова спела на детском «Евровидении» 2018 года?|«Өзіңе сен»|«Арманыңнан қалма»|«Forever»|«Жер-Ана»|Это было первое участие Казахстана в детском «Евровидении».
+my|2|Как изначально называлась группа «А'Студио»?|«Алма-Ата Студио»|«Астана Студио»|«Арал Студио»|«Алтай Студио»|Группа создана в 1982 году.
+my|2|Кто был первым солистом группы «А'Студио»?|Батырхан Шукенов|Димаш Кудайберген|Кети Топурия|Скриптонит|В 2000 году Батырхан ушёл в сольную карьеру.
+my|2|В какой области родился Скриптонит?|Павлодарская|Мангистауская|Туркестанская|Атырауская|
+my|3|Один из первых хитов Кети Топурии с «А'Студио»?|«Улетаю»|«Айыптама»|«Roses»|«Өзіңе сен»|Кети пришла в группу в 2004 году.
+my|3|Кто создал ансамбль «Дос-Мукасан»?|Студенты Алма-Атинского политехнического института|Преподаватели консерватории|Школьники|Музыканты военного оркестра|
+yr|3|В каком году создан ансамбль «Дос-Мукасан»?|1967|1945|2000|7|
+tf|2|Название «Дос-Мукасан» составлено из имён основателей.|Ш|
+tf|3|Казахстан каждый год участвует во взрослом «Евровидении».|Ө|В детском «Евровидении» Казахстан впервые участвовал в 2018 году.
+my|3|Какое место заняла Каракат Башанова на детском «Евровидении» 2020 года?|2-е|1-е|3-е|8-е|Песня — «Forever».
+my|3|Сколько участников в группе «Ninety One» с 2020 года?|4|2|5|7|Alem, Ace, Zaq и Bala.`,en:`tf|1|The band Ninety One was formed in Kazakhstan.|Ш|It was put together by the label JUZ Entertainment.
+my|1|In which city was Dimash Qudaibergen born?|Aktobe|Almaty|Atyrau|Shymkent|Dimash's parents are musicians too.
+my|1|What are Dimash's fans called?|Dears|Army|Blinks|Beliebers|
+my|1|Which instrument did Batyrkhan Shukenov play?|Saxophone|Violin|Drums|Harp|
+yr|2|In which year did Ninety One release their first song «Aiyptama»?|2015|1995|2025|4|Q-pop started with it.
+my|2|For a remix of which song did Imanbek win a Grammy?|«Roses»|«Despacito»|«Shape of You»|«Believer»|Imanbek became the first Kazakhstani Grammy winner in 2021.
+tf|2|Before music, Imanbek worked on the railway.|Ш|He was born in the town of Aksu.
+my|2|Which French song made Dimash famous on the show «Singer»?|«S.O.S d'un terrien en détresse»|«La Vie en rose»|«Je t'aime»|«Ne me quitte pas»|
+my|2|What place did Yerzhan Maxim take at Junior Eurovision 2019?|2nd|1st|5th|10th|His song was «Armanyńnan qalma».
+my|2|Which song did Daneliya Tuleshova sing at Junior Eurovision 2018?|«Òzińe sen»|«Armanyńnan qalma»|«Forever»|«Jer-Ana»|It was Kazakhstan's first time at Junior Eurovision.
+my|2|What was A'Studio originally called?|Alma-Ata Studio|Astana Studio|Aral Studio|Altai Studio|The band was formed in 1982.
+my|2|Who was A'Studio's first lead singer?|Batyrkhan Shukenov|Dimash Qudaibergen|Keti Topuria|Skryptonite|Batyrkhan went solo in 2000.
+my|2|In which region of Kazakhstan was Skryptonite born?|Pavlodar Region|Mangystau Region|Turkistan Region|Atyrau Region|
+my|3|One of Keti Topuria's first hits with A'Studio?|«Uletayu»|«Aiyptama»|«Roses»|«Òzińe sen»|Keti joined the band in 2004.
+my|3|Who founded the band Dos-Mukasan?|Students of the Almaty Polytechnic Institute|Conservatory teachers|Schoolchildren|Military band musicians|
+yr|3|In which year was the band Dos-Mukasan formed?|1967|1945|2000|7|
+tf|2|The name Dos-Mukasan is made up of the founders' names.|Ш|
+tf|3|Kazakhstan takes part in the adult Eurovision every year.|Ө|Kazakhstan first took part in Junior Eurovision in 2018.
+my|3|What place did Karakat Bashanova take at Junior Eurovision 2020?|2nd|1st|3rd|8th|Her song was «Forever».
+my|3|How many members has Ninety One had since 2020?|4|2|5|7|Alem, Ace, Zaq and Bala.`}},
+{id:"kino",ic:"🎬",T:{"kk": "Қазақ киносы", "ru": "Казахское кино", "en": "Kazakh cinema"},D:{"kk": "«Қыз Жібектен» «Томириске» дейін", "ru": "От «Кыз Жибек» до «Томирис»", "en": "From Kyz Zhibek to Tomiris"},raw:{kk:`my|1|«Қыз Жібек» фильмінде Жібектің сүйген жігіті кім?|Төлеген|Бекежан|Қобыланды|Алпамыс|Бекежан — Төлегенді өлтірген қарсыласы.
+tf|1|«Қыз Жібек» фильмі 1970 жылы шыққан.|Ш|Премьерасы Алматыда өтті.
+my|1|«Қазақфильм» киностудиясы кімнің атымен аталған?|Шәкен Айманов|Абай|Құрманғазы|Шоқан Уәлиханов|
+my|1|«Көшпенділер» (2005) фильмі қай тарихи тұлғаның жастығы туралы?|Абылай хан|Абай|Кенесары|Төле би|
+my|2|«Қыз Жібек» фильмінің режиссері кім?|Сұлтан-Ахмет Қожықов|Шәкен Айманов|Ақан Сатаев|Ермек Тұрсынов|
+my|2|«Қыз Жібек» фильмінің музыкасын кім жазған?|Нұрғиса Тілендиев|Шәмші Қалдаяқов|Құрманғазы|Ахмет Жұбанов|
+my|2|Жібек рөлін кім сомдады?|Меруерт Өтекешова|Самал Еслямова|Бибігүл Төлегенова|Роза Рымбаева|
+my|2|«Жаужүрек мың бала» фильмінің режиссері кім?|Ақан Сатаев|Тимур Бекмамбетов|Сергей Дворцевой|Шәкен Айманов|Фильм 2012 жылы шықты.
+my|2|«Томирис» фильмі кім туралы?|Сақ патшайымы Томирис|Қыз Жібек|Айша бибі|Домалақ ана|Режиссері — Ақан Сатаев (2019).
+my|2|Ақан Сатаевтың алғашқы көркем фильмі қайсы?|«Рэкетир»|«Томирис»|«Келін»|«Тюльпан»|«Рэкетир» 2007 жылы шықты.
+my|2|«Шал» фильмі қай шығарманың желісімен түсірілген?|Хемингуэйдің «Шал мен теңіз»|Абайдың «Қара сөздері»|«Қыз Жібек» жыры|«Соғыс және бейбітшілік»|Режиссері — Ермек Тұрсынов.
+tf|2|«Келін» фильмінің режиссері — Ермек Тұрсынов.|Ш|«Келін» «Оскардың» қысқа тізіміне енді.
+my|2|Тимур Бекмамбетов қай қалада туған?|Атырау|Алматы|Қостанай|Тараз|Ол «Түнгі күзет» және «Wanted» фильмдерін түсірген.
+my|2|«Менің атым Қожа» (1963) фильмінің режиссері кім?|Абдолла Қарсақбаев|Шәкен Айманов|Ақан Сатаев|Тимур Бекмамбетов|
+my|3|«Атаманның ақыры» (1970) фильмінің режиссері кім?|Шәкен Айманов|Сұлтан-Ахмет Қожықов|Ермек Тұрсынов|Сергей Дворцевой|
+my|3|«Қыз Жібектің» сценарийін кім жазған?|Ғабит Мүсірепов|Мұхтар Әуезов|Олжас Сүлейменов|Мұқағали Мақатаев|
+my|3|Самал Еслямова Канн фестивалінде қай фильмдегі рөлі үшін үздік актриса атанды?|«Айка»|«Тюльпан»|«Келін»|«Томирис»|Режиссері — Сергей Дворцевой.
+yr|2|Самал Еслямова Каннда қай жылы үздік актриса атанды?|2018|2000|2025|4|
+my|3|Сергей Дворцевойдың Каннда «Ерекше көзқарас» жүлдесін алған фильмі?|«Тюльпан»|«Айка»|«Шал»|«Рэкетир»|Бұл 2008 жылы болды.
+yr|3|«Көшпенділер» фильмі қай жылы шықты?|2005|1980|2025|5|`,ru:`my|1|Кого любит Жибек в фильме «Кыз Жибек»?|Толегена|Бекежана|Кобыланды|Алпамыса|Бекежан — соперник, убивший Толегена.
+tf|1|Фильм «Кыз Жибек» вышел в 1970 году.|Ш|Премьера прошла в Алматы.
+my|1|Чьё имя носит киностудия «Казахфильм»?|Шакена Айманова|Абая|Курмангазы|Чокана Валиханова|
+my|1|О юности какого исторического деятеля фильм «Кочевник» (2005)?|Абылай-хана|Абая|Кенесары|Толе би|
+my|2|Кто режиссёр фильма «Кыз Жибек»?|Султан-Ахмет Ходжиков|Шакен Айманов|Акан Сатаев|Ермек Турсунов|
+my|2|Кто написал музыку к фильму «Кыз Жибек»?|Нургиса Тлендиев|Шамши Калдаяков|Курмангазы|Ахмет Жубанов|
+my|2|Кто сыграл Жибек?|Меруерт Утекешева|Самал Еслямова|Бибигуль Тулегенова|Роза Рымбаева|
+my|2|Кто снял фильм «Жаужүрек мың бала»?|Акан Сатаев|Тимур Бекмамбетов|Сергей Дворцевой|Шакен Айманов|Фильм вышел в 2012 году.
+my|2|О ком фильм «Томирис»?|О царице саков Томирис|О Кыз Жибек|Об Айше-биби|О Домалак-ана|Режиссёр — Акан Сатаев (2019).
+my|2|Какой фильм стал дебютом Акана Сатаева?|«Рэкетир»|«Томирис»|«Келин»|«Тюльпан»|«Рэкетир» вышел в 2007 году.
+my|2|По мотивам какого произведения снят фильм «Шал»?|«Старик и море» Хемингуэя|«Слова назидания» Абая|Эпос «Кыз Жибек»|«Война и мир»|Режиссёр — Ермек Турсунов.
+tf|2|Режиссёр фильма «Келин» — Ермек Турсунов.|Ш|«Келин» вошёл в шорт-лист «Оскара».
+my|2|В каком городе родился Тимур Бекмамбетов?|Атырау (Гурьев)|Алматы|Костанай|Тараз|Он снял «Ночной дозор» и «Особо опасен».
+my|2|Кто снял фильм «Меня зовут Кожа» (1963)?|Абдулла Карсакбаев|Шакен Айманов|Акан Сатаев|Тимур Бекмамбетов|
+my|3|Кто снял фильм «Конец атамана» (1970)?|Шакен Айманов|Султан-Ахмет Ходжиков|Ермек Турсунов|Сергей Дворцевой|
+my|3|Кто написал сценарий фильма «Кыз Жибек»?|Габит Мусрепов|Мухтар Ауэзов|Олжас Сулейменов|Мукагали Макатаев|
+my|3|За роль в каком фильме Самал Еслямова стала лучшей актрисой Канн?|«Айка»|«Тюльпан»|«Келин»|«Томирис»|Режиссёр — Сергей Дворцевой.
+yr|2|В каком году Самал Еслямова стала лучшей актрисой Каннского фестиваля?|2018|2000|2025|4|
+my|3|Какой фильм Сергея Дворцевого получил в Каннах приз «Особый взгляд»?|«Тюльпан»|«Айка»|«Шал»|«Рэкетир»|Это было в 2008 году.
+yr|3|В каком году вышел фильм «Кочевник»?|2005|1980|2025|5|`,en:`my|1|In the film «Kyz Zhibek», whom does Zhibek love?|Tolegen|Bekezhan|Kobylandy|Alpamys|Bekezhan is the rival who kills Tolegen.
+tf|1|The film «Kyz Zhibek» came out in 1970.|Ш|It premiered in Almaty.
+my|1|The Kazakhfilm studio is named after…|Shaken Aimanov|Abai|Kurmangazy|Shokan Ualikhanov|
+my|1|The film «Nomad» (2005) is about the youth of…|Ablai Khan|Abai|Kenesary|Tole Bi|
+my|2|Who directed «Kyz Zhibek»?|Sultan-Akhmet Khodzhikov|Shaken Aimanov|Akan Satayev|Yermek Tursunov|
+my|2|Who wrote the music for «Kyz Zhibek»?|Nurgisa Tlendiyev|Shamshi Kaldayakov|Kurmangazy|Akhmet Zhubanov|
+my|2|Who played Zhibek?|Meruert Utekesheva|Samal Yeslyamova|Bibigul Tulegenova|Roza Rymbayeva|
+my|2|Who directed «Myn Bala»?|Akan Satayev|Timur Bekmambetov|Sergey Dvortsevoy|Shaken Aimanov|The film came out in 2012.
+my|2|Who is the film «Tomiris» about?|Tomyris, queen of the Saka|Kyz Zhibek|Aisha Bibi|Domalak Ana|Directed by Akan Satayev (2019).
+my|2|Which film was Akan Satayev's debut?|«Racketeer»|«Tomiris»|«Kelin»|«Tulpan»|«Racketeer» came out in 2007.
+my|2|The film «Shal» (The Old Man) was inspired by…|Hemingway's «The Old Man and the Sea»|Abai's «Book of Words»|The epic «Kyz Zhibek»|«War and Peace»|Directed by Yermek Tursunov.
+tf|2|«Kelin» was directed by Yermek Tursunov.|Ш|«Kelin» made the Oscar shortlist.
+my|2|In which city was Timur Bekmambetov born?|Atyrau|Almaty|Kostanay|Taraz|He directed «Night Watch» and «Wanted».
+my|2|Who directed «My Name Is Kozha» (1963)?|Abdulla Karsakbayev|Shaken Aimanov|Akan Satayev|Timur Bekmambetov|
+my|3|Who directed «The End of the Ataman» (1970)?|Shaken Aimanov|Sultan-Akhmet Khodzhikov|Yermek Tursunov|Sergey Dvortsevoy|
+my|3|Who wrote the screenplay of «Kyz Zhibek»?|Gabit Musrepov|Mukhtar Auezov|Olzhas Suleimenov|Mukagali Makatayev|
+my|3|For which film did Samal Yeslyamova win Best Actress at Cannes?|«Ayka»|«Tulpan»|«Kelin»|«Tomiris»|Directed by Sergey Dvortsevoy.
+yr|2|In which year did Samal Yeslyamova win Best Actress at Cannes?|2018|2000|2025|4|
+my|3|Which Sergey Dvortsevoy film won Un Certain Regard at Cannes?|«Tulpan»|«Ayka»|«Shal»|«Racketeer»|That was in 2008.
+yr|3|In which year did the film «Nomad» come out?|2005|1980|2025|5|`}},
+{id:"qala",ic:"🏙️",T:{"kk": "Алматы мен Астана", "ru": "Алматы и Астана", "en": "Almaty and Astana"},D:{"kk": "Бәйтеректен Медеуге дейін", "ru": "От Байтерека до Медеу", "en": "From Baiterek to Medeu"},raw:{kk:`my|1|Алматы атауы қай сөзбен байланысты?|Алма|Алтын|Арал|Ала|Алматы — алмасы көп жер.
+my|1|Астанадағы атақты мұнара-монумент?|Бәйтерек|Көктөбе|Медеу|Шымбұлақ|
+my|1|Алматыдағы телемұнара тұрған тау?|Көктөбе|Шымбұлақ|Медеу|Бәйтерек|Көктөбеге аспалы жолмен көтерілуге болады.
+my|1|«Хан Шатыр» қай қалада?|Астана|Алматы|Шымкент|Қарағанды|Ол үлкен шатыр пішінді сауда-ойын орталығы.
+tf|1|Медеу — Алматы маңындағы биік таулы мұз айдыны.|Ш|Онда талай әлемдік рекорд қойылған.
+my|1|Астана қай өзеннің бойында орналасқан?|Есіл|Іле|Сырдария|Жайық|
+my|2|Алматы қай тау бөктерінде орналасқан?|Іле Алатауы|Алтай|Қаратау|Тарбағатай|
+yr|2|Елорда Алматыдан Ақмолаға қай жылы көшірілді?|1997|1950|2025|5|Кейін Ақмола Астана деп аталды.
+my|2|Бәйтеректің биіктігі қанша метр?|97|50|150|200|Бұл сан елорданың 1997 жылы көшуін еске салады.
+yr|2|Алматы метросы қай жылы ашылды?|2011|1980|2025|4|
+my|2|Шымбұлақ деген не?|Тау шаңғысы курорты|Көл|Мешіт|Театр|Ол Медеудің жоғарғы жағында.
+my|2|Үлкен Алматы көлі қандай түсімен әйгілі?|Көгілдір-жасыл|Қызыл|Қара|Сүттей ақ|
+my|2|«Әзірет Сұлтан» мешіті қай қалада?|Астана|Алматы|Түркістан|Тараз|
+my|2|Астанадағы Президент резиденциясы қалай аталады?|Ақорда|Бәйтерек|Хан Шатыр|Нұр Әлем|
+tf|2|Астана бұрын «Ақмола» және «Целиноград» деп аталған.|Ш|2019–2022 жылдары «Нұр-Сұлтан» деп аталды.
+my|2|Медеудің жанындағы бөгет қаланы неден қорғайды?|Селден|Желден|Құмнан|Боран мен қардан|
+my|3|Алматының бұрынғы атауы қандай болған?|Верный|Ақмешіт|Перовск|Целиноград|Ақмешіт пен Перовск — Қызылорданың бұрынғы атаулары.
+my|3|Алматыдағы Көк базардың орысша атауы?|Зелёный базар|Красный базар|Белый базар|Жёлтый базар|
+tf|3|Алматыдағы Вознесенский соборы ағаштан салынған.|Ш|Ол 1911 жылғы қатты жер сілкінісіне шыдаған.
+my|3|Астанадағы «Нұр Әлем» шар-павильоны қай іс-шараға салынды?|EXPO-2017|Олимпиада|Қысқы Азия ойындары|Әлем чемпионаты|`,ru:`my|1|С каким словом связано название Алматы?|Алма (яблоко)|Алтын (золото)|Арал (остров)|Ала (пёстрый)|Алматы — «место, где много яблок».
+my|1|Знаменитая башня-монумент в Астане?|Байтерек|Коктобе|Медеу|Шымбулак|
+my|1|На какой горе в Алматы стоит телебашня?|Коктобе|Шымбулак|Медеу|Байтерек|На Коктобе можно подняться по канатной дороге.
+my|1|В каком городе «Хан Шатыр»?|Астана|Алматы|Шымкент|Караганда|Это огромный торгово-развлекательный центр в форме шатра.
+tf|1|Медеу — высокогорный каток рядом с Алматы.|Ш|На нём установлено много мировых рекордов.
+my|1|На какой реке стоит Астана?|Есиль (Ишим)|Или|Сырдарья|Урал|
+my|2|У подножия каких гор лежит Алматы?|Заилийский Алатау|Алтай|Каратау|Тарбагатай|
+yr|2|В каком году столицу перенесли из Алматы в Акмолу?|1997|1950|2025|5|Позже Акмолу переименовали в Астану.
+my|2|Какой высоты Байтерек (в метрах)?|97|50|150|200|Число напоминает о переносе столицы в 1997 году.
+yr|2|В каком году открылось метро Алматы?|2011|1980|2025|4|
+my|2|Что такое Шымбулак?|Горнолыжный курорт|Озеро|Мечеть|Театр|Он находится выше Медеу.
+my|2|Каким цветом славится Большое Алматинское озеро?|Бирюзовым|Красным|Чёрным|Молочно-белым|
+my|2|В каком городе мечеть «Хазрет Султан»?|Астана|Алматы|Туркестан|Тараз|
+my|2|Как называется резиденция Президента в Астане?|Акорда|Байтерек|Хан Шатыр|Нур Алем|
+tf|2|Астана раньше называлась «Акмола» и «Целиноград».|Ш|В 2019–2022 годах город назывался «Нур-Султан».
+my|2|От чего защищает город плотина возле Медеу?|От селей|От ветра|От песка|От метелей|
+my|3|Как раньше назывался Алматы?|Верный|Акмечеть|Перовск|Целиноград|Акмечеть и Перовск — прежние названия Кызылорды.
+my|3|Как по-русски называют алматинский Көк базар?|Зелёный базар|Красный базар|Белый базар|Жёлтый базар|
+tf|3|Вознесенский собор в Алматы построен из дерева.|Ш|Он выдержал сильное землетрясение 1911 года.
+my|3|К какому событию построили шар-павильон «Нур Алем» в Астане?|EXPO-2017|Олимпиаде|Зимним Азиатским играм|Чемпионату мира|`,en:`my|1|Which word is the name Almaty linked to?|Alma (apple)|Altyn (gold)|Aral (island)|Ala (motley)|Almaty means "a place rich in apples".
+my|1|The famous tower monument in Astana?|Baiterek|Kok-Tobe|Medeu|Shymbulak|
+my|1|On which hill in Almaty does the TV tower stand?|Kok-Tobe|Shymbulak|Medeu|Baiterek|You can ride a cable car up Kok-Tobe.
+my|1|Which city is Khan Shatyr in?|Astana|Almaty|Shymkent|Karaganda|It is a huge tent-shaped shopping and leisure centre.
+tf|1|Medeu is a high-mountain ice rink near Almaty.|Ш|Many world records have been set there.
+my|1|Which river does Astana stand on?|Yesil (Ishim)|Ili|Syr Darya|Ural|
+my|2|At the foot of which mountains does Almaty lie?|Trans-Ili Alatau|Altai|Karatau|Tarbagatai|
+yr|2|In which year was the capital moved from Almaty to Akmola?|1997|1950|2025|5|Akmola was later renamed Astana.
+my|2|How tall is Baiterek, in metres?|97|50|150|200|The number recalls the capital's move in 1997.
+yr|2|In which year did the Almaty Metro open?|2011|1980|2025|4|
+my|2|What is Shymbulak?|A ski resort|A lake|A mosque|A theatre|It lies above Medeu.
+my|2|What colour is Big Almaty Lake famous for?|Turquoise|Red|Black|Milky white|
+my|2|Which city is the Hazrat Sultan Mosque in?|Astana|Almaty|Turkistan|Taraz|
+my|2|What is the President's residence in Astana called?|Akorda|Baiterek|Khan Shatyr|Nur Alem|
+tf|2|Astana used to be called Akmola and Tselinograd.|Ш|From 2019 to 2022 it was called Nur-Sultan.
+my|2|What does the dam near Medeu protect the city from?|Mudflows|Wind|Sand|Snowstorms|
+my|3|What was Almaty's earlier name?|Verny|Akmeshit|Perovsk|Tselinograd|Akmeshit and Perovsk were old names of Kyzylorda.
+my|3|Almaty's Kok Bazar is also known in Russian as…|The Green Bazaar|The Red Bazaar|The White Bazaar|The Yellow Bazaar|
+tf|3|Almaty's Ascension Cathedral is built of wood.|Ш|It survived the strong earthquake of 1911.
+my|3|For which event was the Nur Alem sphere in Astana built?|EXPO 2017|The Olympics|The Asian Winter Games|A World Cup|`}}];
+const PACKS=PACKS_RAW.map(p=>{const pr={};LANGS.forEach(l=>pr[l]=p.raw[l].trim().split('\n').map(x=>x.split('|')));
+ const P={id:'pk_'+p.id,ic:p.ic,T:p.T,D:p.D,pack:true};Object.defineProperty(P,'title',{get(){return P.T[S.lang]||P.T.kk}});
+ P.qs=pr.kk.map((r,i)=>{const q={id:P.id+'_'+i,c:r[0]==='tf'?'tf':r[0]==='yr'?'yr':'my',d:+r[1],t:{}};Object.defineProperty(q,'lab',{get(){return P.title}});
+  if(q.c==='tf')q.ok=r[3]==='Ш';if(q.c==='yr'){q.y=+r[3];q.min=+r[4];q.max=+r[5];q.tol=+r[6]}
+  LANGS.forEach(l=>{const x=pr[l][i];q.t[l]=q.c==='tf'?{q:x[2],f:x[4]||''}:q.c==='yr'?{q:x[2],f:x[7]||''}:{q:x[2],a:x.slice(3,7),f:x[7]||''}});return q});return P});
+
 /* ============ ИНТЕРФЕЙС МӘТІНДЕРІ ============ */
 const UI={
 kk:{soloBig:'Жалғыз ойнау',soloBigS:'Өз телефоныңда сұрақтарға жалғыз жауап бересің: деңгейлерден өт, рекорд жаса.',togBig:'Бірге ойнау',togBigS:'Бәріне бір құрылғы: телефонды кезекпен бересіңдер немесе өз батырмаңды жарыса басасыңдар.',soloSub:'Ойын түрін таңда:',howT:'Қалай ойнаймыз?',got:'Түсінікті, бастайық!',
@@ -918,6 +1159,10 @@ kk:{lbT:'Көшбасшылар кестесі',hLb:'Басқа ойыншыла
 ru:{lbT:'Таблица лидеров',hLb:'Соревнуйся с другими игроками',lbAsk:'Записать результат в таблицу лидеров?',lbAskS:'Твоё имя увидят все, кто открывает игру. Можно и не записываться.',lbName:'Твоё имя',lbSave:'Записать',lbNo:'Не надо',lbIn:n=>'Ты в таблице как '+n,lbOpen:'Открыть таблицу',lbB:'Блиц 60',lbD:'Задание дня',lbS:'Звёзды',lbEmpty:'Пока никого. Стань первым!',lbLoad:'Загружаю...',lbSlow:'Таблица пока недоступна, загляни позже.',lbOff:'Здесь общая таблица недоступна. Видны только твои рекорды на этом устройстве.',lbRO:'Чтобы попасть в таблицу, владелец игры должен дать тебе доступ с правом участвовать (Contributor).',lbJoin:'Попасть в таблицу',lbJoinS:'Напиши имя, и твои рекорды появятся рядом с другими.',lbRen:'Сменить имя',lbLeave:'Убрать меня из таблицы',lbMe:'ты',lbErr:'Не получилось сохранить, попробуй позже.',lbOk:'Ты в таблице!',lbBye:'Ты убран из таблицы',lbMine:'Мои рекорды',lbPts:'очков',lbOpt:'Только по желанию: играть можно и без таблицы.'},
 en:{lbT:'Leaderboard',hLb:'Compete with other players',lbAsk:'Add your score to the leaderboard?',lbAskS:'Everyone who opens the game will see your name. You can skip it.',lbName:'Your name',lbSave:'Save',lbNo:'No thanks',lbIn:n=>'You are on the board as '+n,lbOpen:'Open leaderboard',lbB:'Blitz 60',lbD:'Daily challenge',lbS:'Stars',lbEmpty:'Nobody yet. Be the first!',lbLoad:'Loading...',lbSlow:'The leaderboard can\'t be reached yet, try later.',lbOff:'The shared board isn\'t available here. You see only your own records on this device.',lbRO:'To join the board, the game\'s owner has to give you Contributor access.',lbJoin:'Join the board',lbJoinS:'Type a name and your records show up next to everyone else\'s.',lbRen:'Change name',lbLeave:'Remove me from the board',lbMe:'you',lbErr:'Couldn\'t save, try later.',lbOk:'You are on the board!',lbBye:'You were removed from the board',lbMine:'My records',lbPts:'points',lbOpt:'Only if you want: you can play without it.'}};
 for(const l in LBT)Object.assign(UI[l],LBT[l]);
+const PKT={kk:{packsT:'Тақырыптық жинақтар',hPacks:'Тіл, эстрада, кино, қалалар: дайын тақырыптар',packsS:'Әр жинақта 20 сұрақ. Жалғыз немесе компаниямен ойна.',best:'рекорд'},
+ru:{packsT:'Тематические наборы',hPacks:'Язык, эстрада, кино, города: готовые темы',packsS:'В каждом наборе 20 вопросов. Играй один или компанией.',best:'рекорд'},
+en:{packsT:'Themed packs',hPacks:'Language, pop music, cinema, cities: ready-made topics',packsS:'Each pack has 20 questions. Play solo or with friends.',best:'best'}};
+for(const l in PKT)Object.assign(UI[l],PKT[l]);
 /* ============ САҚТАУ ============ */
 const SK='bilgir:v1';
 let S={stars:{},best:{},mel:0,daily:{last:'',streak:0},ach:[],mute:false,lang:'kk',seen:[],names:['Асел','Айдос','Дана']};
@@ -1002,6 +1247,7 @@ function home(){
  </div>
  <div class="menu small">
   <button class="tile t3" data-go="daily"><span class="badge">${S.daily.streak?u.streakDays(S.daily.streak):u.fresh}</span><b>${u.daily}</b><span>${ds?u.dailyDone:u.hDaily}</span></button>
+  <button class="tile t9" data-go="packs"><span class="badge">${PACKS.length}</span><b>${u.packsT}</b><span>${u.hPacks}</span></button>
   <button class="tile t7" data-go="sets"><span class="badge">${(S.sets||[]).length}</span><b>${u.my}</b><span>${u.hSets}</span></button>
   <button class="tile t8" data-go="lb"><span class="badge">🏆</span><b>${u.lbT}</b><span>${u.hLb}</span></button>
  </div>
@@ -1015,6 +1261,7 @@ function solo(){
   <button class="tile t3" data-go="daily"><span class="badge">${S.daily.streak?u.streakDays(S.daily.streak):u.fresh}</span><b>${u.daily}</b><span>${u.hDaily}</span></button>
   <button class="tile t6" data-go="blitz"><span class="badge">${u.blitzRec} ${S.blitz||0}</span><b>${u.blitz}</b><span>${u.hBlitz}</span></button>
   <button class="tile t4" data-go="melody"><span class="badge">${u.rec} ${S.mel}</span><b>${u.mel}</b><span>${u.hMel}</span></button>
+  <button class="tile t9" data-go="packs"><span class="badge">${PACKS.length}</span><b>${u.packsT}</b><span>${u.hPacks}</span></button>
   <button class="tile t5" data-go="free"><b>${u.free}</b><span>${u.hFree}</span></button>
   <button class="tile t7" data-go="sets"><b>${u.my}</b><span>${u.hSets}</span></button>
  </div>
@@ -1131,6 +1378,7 @@ function result(){
  if(!G.saved){G.saved=1;G.st=st;G.extra=false;award('first');
   if(G.mode==='level'){const L=G.lv;if(st>(S.stars[L]||0))S.stars[L]=st;if(G.score>(S.best['l'+L]||0)){S.best['l'+L]=G.score;G.extra=true}
    if(r===n)award('perfect');if(L>=5&&st)award('half');if(L===11&&st)award('peak');if(totalStars()>=24)award('stars')}
+  if(G.mode==='custom'&&String(G.setId).startsWith('pk_')&&G.score>(S.best[G.setId]||0)){S.best[G.setId]=G.score;G.extra=true}
   if(G.mode==='daily'){const y=new Date();y.setDate(y.getDate()-1);if(S.daily.last!==today()){S.daily.streak=S.daily.last===today(y)?S.daily.streak+1:1;S.daily.last=today();S.daily.score=G.score}if(S.daily.streak>=3)award('day3')}
   save();if(st>=2||r===n){sfx.win();confetti(200)}lbPush();ftResult({mode:G.mode,level:G.mode==='level'?G.lv+1:undefined,score:G.score,right:r,total:n,stars:st})}
  cur='result';const u=U();
@@ -1143,7 +1391,7 @@ function result(){
  ${G.mode==='daily'?`<p class="sub">${u.dailyNote(S.daily.streak)}</p>`:''}
  <div class="row" style="justify-content:center">${nextLv?`<button class="btn" data-lv="${G.lv+1}">${u.nextLv}</button>`:''}
  ${G.mode==='level'?`<button class="btn ${nextLv?'g':''}" data-lv="${G.lv}">${u.again}</button><button class="btn g" data-go="map">${u.mapB}</button>`:''}
- ${G.mode==='free'?`<button class="btn" data-go="freego">${u.more}</button>`:''}${G.mode==='custom'?`<button class="btn" data-ps="${G.setId}">${u.again}</button><button class="btn g" data-go="sets">${u.myT}</button>`:''}
+ ${G.mode==='free'?`<button class="btn" data-go="freego">${u.more}</button>`:''}${G.mode==='custom'?`<button class="btn" data-ps="${G.setId}">${u.again}</button><button class="btn g" data-go="${getSet(G.setId)&&getSet(G.setId).pack?'packs':'sets'}">${getSet(G.setId)&&getSet(G.setId).pack?u.packsT:u.myT}</button>`:''}
  <button class="btn g" data-go="home">${u.menu}</button></div>${G.mode==='level'||G.mode==='daily'?lbCard():''}</div>`;
 }
 function playLevel(i){const L=LEVELS[i];startSolo({mode:'level',lv:i,title:()=>U().lv(i+1,U().L[i][0]),cats:L.c,qs:pick(L.k,L.c,L.d),mel:L.mel})}
@@ -1204,7 +1452,7 @@ function partyStart(){
  if(!(S.help||{})['p'+p.mode])return helpFirst('p'+p.mode,{turn:u.turn,buzz:u.buzz,blitz:u.blitzM}[p.mode],[{turn:u.mTurn,buzz:u.mBuzz,blitz:u.mBlitz}[p.mode]].concat(p.mode==='turn'?[u.x2note]:p.mode==='buzz'?[u.keys]:[]),partyStart);
  const pl=p.names.map((n,i)=>({name:n,col:PCOL[i],score:0,streak:0}));
  if(p.mode==='buzz')return buzzStart(pl,p);
- if(p.mode==='blitz'){G={party:true,mode:'blitz',pl,turn:0,cats:p.c,d:p.d,pool:p.custom?setQs(p.custom):null};return blitzHand()}
+ if(p.mode==='blitz'){G={party:true,mode:'blitz',pl,turn:0,cats:p.c,d:p.d,pool:p.custom?setQs(p.custom).filter(q=>q.c!=='yr'):null};return blitzHand()}
  G={party:true,mode:'turn',pl,qs:p.custom?cyc(setQs(p.custom),pl.length*p.rounds):shuffle(pick(pl.length*p.rounds,p.c,p.d)),i:0,turn:0,tasks:p.tasks,cats:p.c,right:0,score:0,maxS:0};
  handoff();
 }
@@ -1235,7 +1483,7 @@ function podium(pl){
 }
 /* буззер */
 let B=null;
-function buzzStart(pl,p){const cs=p.c.filter(c=>c!=='yr');B={pl,qs:p.custom?cyc(setQs(p.custom),p.bq):shuffle(pick(p.bq,cs.length?cs:ALL.filter(c=>c!=='yr'),p.d)),i:0};G={party:true,buzz:true};countdownB()}
+function buzzStart(pl,p){const cs=p.c.filter(c=>c!=='yr');B={pl,qs:p.custom?cyc(setQs(p.custom).filter(q=>q.c!=='yr'),p.bq):shuffle(pick(p.bq,cs.length?cs:ALL.filter(c=>c!=='yr'),p.d)),i:0};G={party:true,buzz:true};countdownB()}
 function countdownB(){cur='play';let n=3;const d=()=>{app.innerHTML=`<div class="center hand"><p class="sub">${U().bIntro} ${B.pl.map(x=>esc(x.name)).join(', ')}</p><div class="cnt pop">${n}</div></div>`;pluck(293.66,.4,1)};d();const b=B;const iv=setInterval(()=>{n--;if(B!==b){clearInterval(iv);return}if(n<=0){clearInterval(iv);buzzQ()}else d()},800)}
 function buzzQ(){
  cur='play';const u=U();const q=B.qs[B.i];markSeen(q);save();B.q=q;B.lock=new Set();B.who=null;B.done=false;B.opts=mkOpts(q);
@@ -1311,7 +1559,7 @@ function blitzTurn(){const pl=G.pl[G.turn];const g=G;blitz({T:45,pl,cats:G.cats,
 
 /* ---- өз жинақтары ---- */
 const cyc=(qs,k)=>{let o=[];while(o.length<k)o=o.concat(shuffle(qs));return o.slice(0,k)};
-const setQs=set=>set.qs.map((x,i)=>{const q={id:'s'+set.id+'_'+i,c:x.type==='tf'?'tf':'my',d:1,lab:set.title,t:{}};
+const setQs=set=>set.pack?set.qs.slice():set.qs.map((x,i)=>{const q={id:'s'+set.id+'_'+i,c:x.type==='tf'?'tf':'my',d:1,lab:set.title,t:{}};
  if(x.type==='tf'){q.ok=!!x.ok;q.t.kk={q:x.q,f:x.f||''}}else q.t.kk={q:x.q,a:x.a.slice(),f:x.f||''};return q});
 let E=null;
 function sets(){
@@ -1323,7 +1571,7 @@ function sets(){
   <div class="row"><button class="btn" data-ps="${st.id}">${u.playSolo}</button><button class="btn g" data-pp="${st.id}">${u.playParty}</button><button class="ib" data-ed="${st.id}">${u.editB}</button><button class="ib" data-sh="${st.id}">${u.shareB}</button>
   ${E&&E.del===st.id?`<button class="ib" style="background:var(--cor)" data-delok="${st.id}">${u.delSure}</button>`:`<button class="ib" data-dl="${st.id}">${u.delB}</button>`}</div><div id="sh${st.id}"></div></div>`).join(''):`<div class="panel"><p style="margin:0">${u.myEmpty}</p></div>`}`;
 }
-const getSet=id=>(S.sets||[]).find(x=>x.id===id);
+const getSet=id=>(S.sets||[]).find(x=>x.id===id)||PACKS.find(x=>x.id===id);
 function editor(){
  cur='edit';const u=U();const st=E.set;const f=E.form;
  app.innerHTML=`<div class="top"><button class="ib" id="ecancel">${u.back}</button><div class="sp"></div><button class="btn" id="edone">${u.done}</button></div>
@@ -1362,6 +1610,12 @@ function importCode(){const u=U();const raw=($('#impta').value||'').trim();
 function playSet(id){const st=getSet(id);if(!st)return;startSolo({mode:'custom',setId:id,title:()=>st.title,cats:['__'],qs:shuffle(setQs(st))});G.life.s=0}
 function partySet(id){const st=getSet(id);if(!st)return;if(!(P&&P.set))P={set:{names:S.names.slice(),mode:'turn',rounds:3,c:ALL.slice(),d:[1,2],tasks:true,bq:10}};P.set.custom=st;party()}
 
+function packs(){
+ cur='packs';const u=U();
+ app.innerHTML=`${topbar()}<h2 class="sec">${u.packsT}</h2><p class="sub">${u.packsS}</p>
+ ${PACKS.map(p=>`<div class="panel"><h3>${p.ic} ${esc(p.title)}</h3><p class="sub" style="margin:-6px 0 12px">${esc(p.D[S.lang]||p.D.kk)} · ${u.qCount(p.qs.length)}${S.best[p.id]?` · ${u.best} ${num(S.best[p.id])}`:''}</p>
+  <div class="row"><button class="btn" data-ps="${p.id}">${u.playSolo}</button><button class="btn g" data-pp="${p.id}">${u.playParty}</button></div></div>`).join('')}`;
+}
 function achs(){
  cur='ach';const u=U();
  app.innerHTML=`${topbar()}<h2 class="sec">${u.achT}</h2><p class="sub">${u.achS(S.ach.length,ACHK.length,totalStars(),S.mel)}</p>
@@ -1423,12 +1677,12 @@ if(FT){try{FT.on('lang',l=>{if(UI[l]&&l!==S.lang)setLang(l)});
 /* ============ ОҚИҒАЛАР ============ */
 function setLang(l){
  if(!UI[l])return;if(P&&P.set&&cur==='party')readNames();S.lang=l;save();document.documentElement.lang=l==='kk'?'kk':l;
- if(cur==='edit'){readForm();return editor()} ({home,map,party,free,ach:achs,daily:playDaily,melody:()=>melody(),result,podium:()=>podium(),bres:home,sets,solo,lb:lbScreen})[cur]?.();
+ if(cur==='edit'){readForm();return editor()} ({home,map,party,free,ach:achs,daily:playDaily,melody:()=>melody(),result,podium:()=>podium(),bres:home,sets,solo,lb:lbScreen,packs})[cur]?.();
 }
 function go(v){document.querySelector('.fb')?.remove();timerStop();loopStop();window._M=null;window._Z=null;window._C=null;if(B){clearTimeout(B.at)}
  if(v==='quit'){B=null;G=null;return home()}
  if(v==='party'&&P&&P.set)P.set.custom=null;
- ({home,map,party,free,ach:achs,daily:playDaily,melody:()=>melody(),freego:()=>freeStart(),blitz:soloBlitz,sets,solo,lb:()=>{lbEdit=false;lbRows=null;lbScreen()}})[v]?.();scrollTo(0,0)}
+ ({home,map,party,free,ach:achs,daily:playDaily,melody:()=>melody(),freego:()=>freeStart(),blitz:soloBlitz,sets,solo,packs,lb:()=>{lbEdit=false;lbRows=null;lbScreen()}})[v]?.();scrollTo(0,0)}
 function freeStart(){const f=P.free;startSolo({mode:'free',title:()=>U().free,cats:f.c,qs:pick(f.k,f.c,f.d)})}
 const tog=(arr,v)=>{const i=arr.indexOf(v);if(i>=0){if(arr.length>1)arr.splice(i,1)}else arr.push(v)};
 document.addEventListener('click',e=>{

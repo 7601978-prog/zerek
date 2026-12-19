@@ -17,7 +17,7 @@ if(q?q==='tv':/smart-?tv|smart tv|tizen|web0s|webos|netcast|hbbtv|vidaa|viera|br
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="claude:search" content="Зерек — қазақ, орыс және ағылшын тілдерінде ойналатын көңілді викторина-ойын. Жалғыз ойнауға деңгейлер картасы мен күнделікті сынақ, компанияға кезекпен және батырма режимдері бар. Әуен турлары мен әуен жады ойыны, мақал-мәтел, эмодзи жұмбақ, шын-өтірік турлары. Жылдамдыққа ұпай беретін квиз, көк-алтын түсті қазақ ою-өрнегімен безендірілген. Басты бетте поп-арт стиліндегі көзілдірікті барыс қарсы алады.">
+<meta name="claude:search" content="Зерек — қазақ, орыс және ағылшын тілдерінде ойналатын көңілді викторина-ойын. Жалғыз ойнауға деңгейлер картасы мен күнделікті сынақ, компанияға кезекпен және батырма режимдері бар. Әуен турлары мен әуен жады ойыны, мақал-мәтел, эмодзи жұмбақ, шын-өтірік турлары. Жылдамдыққа ұпай беретін квиз, толығымен поп-арт комикс стилінде безендірілген. Басты бетте көзілдірікті барыс қарсы алады.">
 <link rel="artifact-thumbnail" href="thumb.jpg">
 <style>
 @font-face {
@@ -229,11 +229,117 @@ textarea.code{width:100%;min-height:90px;border-radius:12px;border:1px solid var
 .t8{background:#7a4bd6}
 .t9{background:#e8618c}
 .tvc #pgo{width:100%}
+/* ==== Поп-арт: комикс-стиль в тон баннеру. Чёрный контур, жёсткие тени, точки-растр, яркие плашки. ==== */
+:root{color-scheme:light;--paper:#fff3d1;--bg:#fff3d1;--bg2:#fff;--deep:#17121f;--ink:#17121f;--mut:#5b4f66;--sun:#ffd21f;--sky:#2ec4f1;--cor:#ff5a4e;--grn:#1fd39a;--blu:#5b8cff;--pink:#ff5fa8;--vio:#9a6bff;--card:#fff;--line:#17121f;--sh:4px 4px 0 var(--ink);--sh2:6px 6px 0 var(--ink);--bw:3px}
+body{background-color:var(--paper);color:var(--ink);background-image:radial-gradient(rgba(23,18,31,.13) 1.3px,transparent 1.8px);background-size:14px 14px}
+body::before{opacity:1;background-image:radial-gradient(ellipse 60% 45% at 100% 0,rgba(255,95,168,.28),transparent 70%),radial-gradient(ellipse 55% 45% at 0 100%,rgba(46,196,241,.25),transparent 70%);background-size:auto}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+/* верхняя панель */
+.ib{background:#fff;border:var(--bw) solid var(--ink);border-radius:14px;box-shadow:3px 3px 0 var(--ink);font-weight:800;color:var(--ink)}
+.ib:hover{background:var(--sun)}
+.ib:active,.btn:active,.tile:active,.lang button:active,.seg button:active,.life button:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
+.lang{border:var(--bw) solid var(--ink);border-radius:14px;background:#fff;box-shadow:3px 3px 0 var(--ink)}
+.lang button{font-weight:800;color:var(--ink)}
+.lang button+button{border-left:2px solid var(--ink)}
+.lang button[aria-pressed=true]{background:var(--sun);color:var(--ink)}
+.lang.big{border:var(--bw) solid var(--ink);box-shadow:var(--sh)}
+/* баннер */
+.poster{border:4px solid var(--ink);border-radius:26px;box-shadow:var(--sh2)}
+.hero p{color:var(--ink);font-weight:500}
+/* заголовки */
+.sec{font-weight:900;letter-spacing:-.01em;display:inline-block;align-self:flex-start;transform:rotate(-1.5deg);background:linear-gradient(transparent 58%,var(--sun) 58%,var(--sun) 92%,transparent 92%);padding:0 6px;margin-left:-6px}
+.center .sec{align-self:center;margin-left:0}
+.sub{color:var(--mut)}
+/* плитки меню */
+.tile{border:var(--bw) solid var(--ink);box-shadow:var(--sh2);border-radius:22px;overflow:hidden;color:var(--ink);isolation:isolate}
+.tile::after{content:"";position:absolute;z-index:-1;inset:0;background-image:radial-gradient(rgba(23,18,31,.22) 1.6px,transparent 2.2px);background-size:10px 10px;-webkit-mask-image:radial-gradient(circle at 100% 0,#000 0,transparent 62%);mask-image:radial-gradient(circle at 100% 0,#000 0,transparent 62%);pointer-events:none}
+.tile:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--ink)}
+.tile b{font-weight:900;letter-spacing:-.01em}
+.tile span{opacity:1}
+.tile .badge{background:#fff;color:var(--ink);border:2px solid var(--ink);opacity:1}
+.t1{background:var(--sun);color:var(--ink)}.t2{background:var(--cor)}.t3{background:var(--grn)}.t4{background:var(--blu)}.t5{background:var(--sky);color:var(--ink)}
+.t6{background:var(--ink);color:#fff;border-color:var(--ink)}.t6::after{background-image:radial-gradient(rgba(255,255,255,.25) 1.6px,transparent 2.2px)}
+.t7{background:#fff;color:var(--ink)}.t8{background:var(--vio);color:#fff}.t9{background:var(--pink)}
+.t8 .badge,.t6 .badge{color:var(--ink)}
+.bigt b{font-size:clamp(28px,4.4vw,40px);text-transform:uppercase;transform:rotate(-1.5deg);transform-origin:left}
+.bigt svg{opacity:1;filter:drop-shadow(3px 3px 0 rgba(23,18,31,.25))}
+.howto{background:#fff;color:var(--ink);border:2px dashed var(--ink);border-radius:14px}
+/* карта уровней */
+.lv{background:#fff;border:var(--bw) solid var(--ink);box-shadow:var(--sh);color:var(--ink);transition:transform .15s,box-shadow .15s}
+.lv:not(.lock):hover{border-color:var(--ink);transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.lv .no{background:var(--sun);color:var(--ink);border:var(--bw) solid var(--ink)}
+.lv .st{color:var(--sun);-webkit-text-stroke:1.5px var(--ink);paint-order:stroke fill}
+.stars .off{color:rgba(23,18,31,.14);-webkit-text-stroke:1.5px rgba(23,18,31,.35)}
+.lv.lock{opacity:1;cursor:not-allowed;background:repeating-linear-gradient(-45deg,#f1e6c9 0 10px,#e9dcba 10px 20px);box-shadow:none;border-style:dashed;color:var(--mut)}
+.lv.lock .no{background:#d8cba8;color:var(--mut)}
+/* вопрос */
+.chip{background:#fff;color:var(--ink);border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink)}
+.chip.c{background:var(--sun);color:var(--ink);border:2px solid var(--ink)}
+.chip.fire{background:var(--cor);border:2px solid var(--ink)}
+.bar{height:16px;background:#fff;border:var(--bw) solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.bar i{background:repeating-linear-gradient(-45deg,var(--sun) 0 10px,#ffbe0b 10px 20px);border-radius:0}
+.bar.low i{background:repeating-linear-gradient(-45deg,var(--cor) 0 10px,#ff3b30 10px 20px)}
+.tbig{background:var(--sun);color:var(--ink);border:var(--bw) solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.qcard{background:#fff;color:var(--ink);border:var(--bw) solid var(--ink);box-shadow:var(--sh2);border-radius:26px;margin-bottom:30px}
+.qcard::before{content:"";position:absolute;left:44px;bottom:-22px;width:30px;height:22px;background:var(--ink);clip-path:polygon(0 0,100% 0,8% 100%)}
+.qcard::after{content:"";position:absolute;left:47px;bottom:-14px;width:22px;height:15px;background:#fff;clip-path:polygon(0 0,100% 0,6% 100%)}
+.qcard .q{font-weight:900}
+.qcard .num{background:var(--pink);color:var(--ink);border:var(--bw) solid var(--ink);box-shadow:2px 2px 0 var(--ink);transform:translateX(-50%) rotate(-2deg)}
+.a{border:var(--bw) solid var(--ink);box-shadow:var(--sh);color:var(--ink);font-weight:800}
+.a:hover:not([disabled]){transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.a:active:not([disabled]){transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
+.a .k{background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:50%}
+.a0{background:var(--sky)}.a1{background:var(--sun);color:var(--ink)}.a2{background:var(--pink)}.a3{background:var(--grn)}
+.a1 .k{color:var(--ink)}
+.a.dim{opacity:.35;filter:grayscale(.8);box-shadow:none}
+.a.ok{outline:none;box-shadow:0 0 0 4px #fff,0 0 0 7px var(--ink),6px 6px 0 7px var(--ink)}
+.life button{background:#fff;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);color:var(--ink)}
+.life button[disabled]{box-shadow:none;opacity:.4}
+/* ответ верно/неверно */
+.fb{background:var(--grn);color:var(--ink);border-top:4px solid var(--ink);box-shadow:0 -6px 0 rgba(23,18,31,.12)}
+.fb.no{background:var(--cor)}
+.fb h3{font-weight:900;text-transform:uppercase;transform:rotate(-1.5deg)}
+.fb .pts{background:#fff;border:2px solid var(--ink)}
+/* кнопки */
+.btn{background:var(--sun);color:var(--ink);border:var(--bw) solid var(--ink);box-shadow:var(--sh);font-weight:900}
+.btn:hover{background:#ffdf4d}
+.btn.w,.btn.g{background:#fff;color:var(--ink);border:var(--bw) solid var(--ink);box-shadow:var(--sh)}
+.btn.g:hover,.btn.w:hover{background:#fff8e1}
+.big:not(.lang),.cnt,.yv{color:var(--sun);-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:5px 5px 0 var(--ink)}
+.rstars{color:var(--sun);-webkit-text-stroke:2px var(--ink);paint-order:stroke fill}
+.rstars .off{color:#fff;-webkit-text-stroke:2px rgba(23,18,31,.3)}
+.stats div,.lbr,.brow,.ach div,.lbc,.yr{background:#fff;border:var(--bw) solid var(--ink);box-shadow:var(--sh);color:var(--ink)}
+.stats span{color:var(--mut)}
+/* компания */
+.panel{background:#fff;border:var(--bw) solid var(--ink);box-shadow:var(--sh2);border-radius:22px;color:var(--ink)}
+.panel h3{font-weight:900}
+.pl .dot{border:2px solid var(--ink);color:#fff;text-shadow:1px 1px 0 var(--ink)}
+.pl input,textarea.code{background:#fffbea;color:var(--ink);border:2px solid var(--ink)}
+.pl input::placeholder,textarea.code::placeholder{color:#8b7f95}
+.seg button{background:#fff;border:2px solid var(--ink);color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.seg button[aria-pressed=true]{background:var(--sun);color:var(--ink);border-color:var(--ink)}
+.hand .who{-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:5px 5px 0 var(--ink);text-transform:uppercase}
+.brow .fill{opacity:.55}
+.podium div{border:var(--bw) solid var(--ink);border-bottom:0;color:var(--ink)}
+.bz{border:var(--bw) solid var(--ink);box-shadow:var(--sh);text-shadow:2px 2px 0 var(--ink)}
+.bz.on{outline:none;box-shadow:0 0 0 4px #fff,0 0 0 7px var(--ink)}
+.task{background:var(--sun);color:var(--ink);border:var(--bw) solid var(--ink);box-shadow:var(--sh)}
+.pad{border:var(--bw) solid var(--ink);box-shadow:var(--sh);text-shadow:2px 2px 0 var(--ink)}
+.ach div.got{background:var(--sun);color:var(--ink);border-color:var(--ink)}
+.ach div:not(.got){color:var(--mut)}
+.ach div:not(.got) b{color:var(--ink)}
+.toast{background:var(--sun);color:var(--ink);border:var(--bw) solid var(--ink);box-shadow:var(--sh)}
+.lnk{color:var(--ink);text-decoration-color:var(--pink);text-decoration-thickness:3px;text-underline-offset:4px}
+.lbr.me{background:var(--sun);border-color:var(--ink);box-shadow:var(--sh)}
+.yr input[type=range]{accent-color:var(--pink)}
+.yl{color:var(--mut)}
+.foot{color:var(--mut)}
+.err{color:#c4122f!important;font-weight:700}
 /* ---- Телевизор: слой портала ставит html[data-ft-device="tv"]. Всё в долях высоты экрана, поэтому 720p и 1080p выглядят одинаково. ---- */
 html[data-ft-device=tv]{font-size:2.6vh}
 [data-ft-device=tv] body{font-size:2.6vh;line-height:1.35}
 [data-ft-device=tv] #app{max-width:none;padding:5vh 5vw;min-height:100vh}
-[data-ft-device=tv] button:focus,[data-ft-device=tv] input:focus,[data-ft-device=tv] textarea:focus{outline:.6vh solid #fff!important;outline-offset:.5vh!important;box-shadow:0 0 0 .5vh #072a40,0 0 3vh 1vh rgba(255,255,255,.35)!important;position:relative;z-index:3}
+[data-ft-device=tv] button:focus,[data-ft-device=tv] input:focus,[data-ft-device=tv] textarea:focus{outline:.7vh solid #ff2d8a!important;outline-offset:.5vh!important;box-shadow:0 0 0 .5vh #fff3d1,0 0 3vh 1vh rgba(255,45,138,.35)!important;position:relative;z-index:3}
 [data-ft-device=tv] .top{min-height:7vh;margin-bottom:2vh}
 [data-ft-device=tv] .top>*+*{margin-left:1vw}
 [data-ft-device=tv] .top,[data-ft-device=tv] .qhead,[data-ft-device=tv] .row,[data-ft-device=tv] .life,[data-ft-device=tv] .seg{gap:0}
@@ -1505,7 +1611,7 @@ const LEVELS=[
  {c:['maq'],d:[1,2,3],k:8},{c:['kz','yr'],d:[1,2],k:8},{c:['emo'],d:[1,2,3],k:8},{c:['muz'],d:[2,3],k:7,mel:1},
  {c:['bil','jum'],d:[2,3],k:8},{c:['tf'],d:[1,2,3],k:10},{c:['kz','sal','yr'],d:[2,3],k:8},{c:ALL,d:[3],k:10}];
 const ACHK=['first','fire5','fire10','perfect','fast','mel6','mel10','day3','party','half','peak','stars','blitz15'];
-const PCOL=['#f2543f','#2f74e0','#0f9d8f','#e0a100','#9b5de5','#ff8fab','#3bc14a','#00afca'];
+const PCOL=['#ff5a4e','#5b8cff','#1fd39a','#ffd21f','#9a6bff','#ff5fa8','#7ed957','#2ec4f1'];
 const BKEYS=['Q','P','Z','M'],BLBL=TV?['◄','▲','►','▼']:BKEYS;
 const LBT={
 kk:{lbT:'Көшбасшылар кестесі',hLb:'Басқа ойыншылармен жарыс',lbAsk:'Нәтижеңді кестеге жазасың ба?',lbAskS:'Атың ойынды ашқандардың бәріне көрінеді. Қаламасаң, жазылмай-ақ ойна.',lbName:'Атың',lbSave:'Жазу',lbNo:'Керек емес',lbIn:n=>'Кестедесің: '+n,lbOpen:'Кестені ашу',lbB:'Блиц 60',lbD:'Бүгінгі сынақ',lbS:'Жұлдыздар',lbEmpty:'Әзірге ешкім жоқ. Бірінші бол!',lbLoad:'Жүктелуде...',lbSlow:'Кесте әзір қолжетімсіз, кейінірек қара.',lbOff:'Мұнда ортақ кесте қолжетімсіз. Осы құрылғыдағы өз рекордтарың ғана көрінеді.',lbRO:'Кестеге жазылу үшін ойын иесі саған ойынға қатысу рұқсатын (Contributor) беруі керек.',lbJoin:'Кестеге қосылу',lbJoinS:'Атыңды жаз, сонда рекордтарың басқалармен бірге көрінеді.',lbRen:'Атын өзгерту',lbLeave:'Мені кестеден өшір',lbMe:'сен',lbErr:'Сақталмады, кейінірек көр.',lbOk:'Кестеге жазылдың!',lbBye:'Кестеден өшірілдің',lbMine:'Менің рекордтарым',lbPts:'ұпай',lbOpt:'Қаласаң ғана: жазылмасаң да ойнай бересің.'},
@@ -1878,7 +1984,7 @@ function buzzQ(){
  cur='play';const u=U();const q=B.qs[B.i];markSeen(q);save();B.q=q;B.lock=new Set();B.who=null;B.done=false;B.opts=mkOpts(q);
  app.innerHTML=`<div class="top"><button class="ib" data-go="quit">✕</button><span class="chip c">${q.lab?esc(q.lab):u.C[q.c]}</span><div class="sp"></div><span class="tbig" id="tn">15</span></div>
  <div class="bar" id="bar"><i></i></div>${qCard(q,B.i+1,B.qs.length)}
- <p class="sub" id="bmsg" style="text-align:center;font-weight:700;color:#fff">${u.bPress}</p>
+ <p class="sub" id="bmsg" style="text-align:center;font-weight:700;color:var(--ink)">${u.bPress}</p>
  ${ansGrid(q,B.opts,'data-b',true)}
  <div class="buzz">${B.pl.map((p,i)=>`<button class="bz" style="background:${p.col}" data-bz="${i}">${TV?`<span><i class="ar">${BLBL[i]}</i> `:''}${esc(p.name)}${TV?'</span>':''}<small>${num(p.score)}${TV?"":" · "+BKEYS[i]}</small></button>`).join('')}</div>`;
  const bi=$('#bar i'),tn=$('#tn'),bar=$('#bar');
@@ -1965,14 +2071,14 @@ function editor(){
  cur='edit';const u=U();const st=E.set;const f=E.form;
  app.innerHTML=`<div class="top"><button class="ib" id="ecancel">${u.back}</button><div class="sp"></div><button class="btn" id="edone">${u.done}</button></div>
  <div class="panel"><h3>${u.setTitle}</h3><div class="pl"><input id="etitle" maxlength="40" value="${esc(st.title)}" placeholder="${esc(u.setTitlePh)}"></div></div>
- <div class="panel"><h3>${u.qList} (${st.qs.length})</h3>${st.qs.map((x,i)=>`<div class="pl"><span class="dot" style="background:${x.type==='tf'?'#f2543f':'#0f9d8f'}">${i+1}</span><span style="flex:1;overflow-wrap:anywhere">${esc(x.q)}<br><small style="color:var(--mut)">${u.ansIs} ${esc(x.type==='tf'?(x.ok?u.T:u.F):x.a[0])}</small></span><button class="ib" data-eq="${i}">${u.editB}</button><button class="ib" data-dq="${i}" aria-label="${u.delB}">✕</button></div>`).join('')}</div>
+ <div class="panel"><h3>${u.qList} (${st.qs.length})</h3>${st.qs.map((x,i)=>`<div class="pl"><span class="dot" style="background:${x.type==='tf'?'#ff5fa8':'#2ec4f1'}">${i+1}</span><span style="flex:1;overflow-wrap:anywhere">${esc(x.q)}<br><small style="color:var(--mut)">${u.ansIs} ${esc(x.type==='tf'?(x.ok?u.T:u.F):x.a[0])}</small></span><button class="ib" data-eq="${i}">${u.editB}</button><button class="ib" data-dq="${i}" aria-label="${u.delB}">✕</button></div>`).join('')}</div>
  <div class="panel" id="qform"><h3>${f.i>=0?u.editQ(f.i+1):u.addQ}</h3>
   <div class="seg" style="margin-bottom:12px"><button data-qt="my" aria-pressed="${f.type!=='tf'}">${u.type4}</button><button data-qt="tf" aria-pressed="${f.type==='tf'}">${u.typeTF}</button></div>
   <div class="pl"><input id="eq" maxlength="160" placeholder="${esc(u.qPh)}" value="${esc(f.q)}" aria-label="${u.qText}"></div>
   ${f.type==='tf'?`<div class="seg" style="margin:4px 0 8px"><button data-tok="1" aria-pressed="${!!f.ok}">${u.T}</button><button data-tok="0" aria-pressed="${!f.ok}">${u.F}</button></div>`:
-   [0,1,2,3].map(j=>`<div class="pl"><span class="dot" style="background:${j?'#6c8797':'#17b890'}">${j?'✕':'✓'}</span><input id="ea${j}" maxlength="60" value="${esc(f.a[j]||'')}" placeholder="${esc(j===0?u.corr:j===1?u.wrong:u.wrongOpt)}" aria-label="${esc(j===0?u.corr:u.wrong)}"></div>`).join('')}
+   [0,1,2,3].map(j=>`<div class="pl"><span class="dot" style="background:${j?'#a99db3':'#1fd39a'}">${j?'✕':'✓'}</span><input id="ea${j}" maxlength="60" value="${esc(f.a[j]||'')}" placeholder="${esc(j===0?u.corr:j===1?u.wrong:u.wrongOpt)}" aria-label="${esc(j===0?u.corr:u.wrong)}"></div>`).join('')}
   <div class="pl"><input id="ef" maxlength="160" value="${esc(f.f||'')}" placeholder="${esc(u.factL)}" aria-label="${esc(u.factL)}"></div>
-  <p class="sub" id="eerr" style="color:#ffb4a8;margin:4px 0" role="alert"></p>
+  <p class="sub err" id="eerr" style="margin:4px 0" role="alert"></p>
   <div class="row"><button class="btn" id="esaveq">${u.saveQ}</button>${f.i>=0?`<button class="btn g" id="enewq">${u.cancel}</button>`:''}</div></div>`;
 }
 const blankForm=()=>({i:-1,type:'my',q:'',a:['','','',''],ok:true,f:''});
@@ -2098,7 +2204,7 @@ document.addEventListener('click',e=>{
  if(t.id==='bready')return blitzTurn();
  if(t.id==='bznext')return blitzHand();
  if(t.id==='snew'){E={set:{id:Date.now().toString(36),title:'',qs:[]},form:blankForm()};S.draft=E;save();return editor()}
- if(t.id==='simp'){$('#impbox').innerHTML=`<div class="panel"><h3>${U().importT}</h3><textarea class="code" id="impta" aria-label="${U().importT}"></textarea><p class="sub" id="imperr" style="color:#ffb4a8" role="alert"></p><button class="btn" id="impgo">${U().importGo}</button></div>`;return $('#impta').focus()}
+ if(t.id==='simp'){$('#impbox').innerHTML=`<div class="panel"><h3>${U().importT}</h3><textarea class="code" id="impta" aria-label="${U().importT}"></textarea><p class="sub err" id="imperr" role="alert"></p><button class="btn" id="impgo">${U().importGo}</button></div>`;return $('#impta').focus()}
  if(t.id==='impgo')return importCode();
  if(t.id==='helpok')return window._H&&window._H();
  if(t.dataset.ps)return playSet(t.dataset.ps);

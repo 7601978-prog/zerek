@@ -1,0 +1,99 @@
+{
+  "game": "Зерек",
+  "title": "Зерек — қазақша викторина",
+  "url": "https://zerek-bwp.pages.dev/",
+  "covers": [
+    {
+      "url": "https://zerek-bwp.pages.dev/covers/zerek-9x16-1080x1920.webp",
+      "width": 1080,
+      "height": 1920,
+      "aspect": "9:16",
+      "device": "phone"
+    },
+    {
+      "url": "https://zerek-bwp.pages.dev/covers/zerek-9x16-720x1280.webp",
+      "width": 720,
+      "height": 1280,
+      "aspect": "9:16",
+      "device": "phone"
+    },
+    {
+      "url": "https://zerek-bwp.pages.dev/covers/zerek-3x4-1536x2048.webp",
+      "width": 1536,
+      "height": 2048,
+      "aspect": "3:4",
+      "device": "tablet-portrait"
+    },
+    {
+      "url": "https://zerek-bwp.pages.dev/covers/zerek-3x4-768x1024.webp",
+      "width": 768,
+      "height": 1024,
+      "aspect": "3:4",
+      "device": "tablet-portrait"
+    },
+    {
+      "url": "https://zerek-bwp.pages.dev/covers/zerek-4x3-2048x1536.webp",
+      "width": 2048,
+      "height": 1536,
+      "aspect": "4:3",
+      "device": "tablet"
+    },
+    {
+      "url": "https://zerek-bwp.pages.dev/covers/zerek-4x3-1024x768.webp",
+      "width": 1024,
+      "height": 768,
+      "aspect": "4:3",
+      "device": "tablet"
+    },
+    {
+      "url": "https://zerek-bwp.pages.dev/covers/zerek-16x9-1920x1080.webp",
+      "width": 1920,
+      "height": 1080,
+      "aspect": "16:9",
+      "device": "tv"
+    },
+    {
+      "url": "https://zerek-bwp.pages.dev/covers/zerek-16x9-1280x720.webp",
+      "width": 1280,
+      "height": 720,
+      "aspect": "16:9",
+      "device": "desktop"
+    },
+    {
+      "url": "https://zerek-bwp.pages.dev/covers/zerek-16x9-640x360.webp",
+      "width": 640,
+      "height": 360,
+      "aspect": "16:9",
+      "device": "thumb"
+    },
+    {
+      "url": "https://zerek-bwp.pages.dev/covers/zerek-1x1-1024x1024.webp",
+      "width": 1024,
+      "height": 1024,
+      "aspect": "1:1",
+      "device": "square"
+    },
+    {
+      "url": "https://zerek-bwp.pages.dev/covers/zerek-1x1-512x512.webp",
+      "width": 512,
+      "height": 512,
+      "aspect": "1:1",
+      "device": "square"
+    },
+    {
+      "url": "https://zerek-bwp.pages.dev/covers/zerek-16x10-1280x800.webp",
+      "width": 1280,
+      "height": 800,
+      "aspect": "16:10",
+      "device": "portal",
+      "text": false
+    },
+    {
+      "url": "https://zerek-bwp.pages.dev/covers/zerek-link-1200x630.jpg",
+      "width": 1200,
+      "height": 630,
+      "aspect": "1.91:1",
+      "device": "link-preview"
+    }
+  ]
+}

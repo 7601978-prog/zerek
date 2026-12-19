@@ -1340,7 +1340,27 @@ for(const l in PKT)Object.assign(UI[l],PKT[l]);
 /* ============ САҚТАУ ============ */
 const SK='bilgir:v1';
 let S={stars:{},best:{},mel:0,daily:{last:'',streak:0},ach:[],mute:false,lang:'kk',seen:[],names:['Асел','Айдос','Дана']};
-try{const o=JSON.parse(localStorage.getItem(SK)||'{}');S={...S,...o,daily:{...S.daily,...(o.daily||{})}}}catch(e){}
+/*save-check:start*/
+// Сохранение могло испортиться: каждое поле проверяется отдельно. Негодное заменяется начальным, остальной прогресс остаётся. Тест: tests/save.test.mjs
+function cleanSave(raw,def,langs){
+ const obj=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{},arr=x=>Array.isArray(x)?x:[],isStr=x=>typeof x==='string',isNum=x=>typeof x==='number'&&isFinite(x)&&x>=0,num=x=>isNum(x)?x:0;
+ const nums=(x,max)=>{const r={};x=obj(x);Object.keys(x).forEach(k=>{if(isNum(x[k]))r[k]=Math.min(x[k],max)});return r};
+ const okQ=q=>isStr(obj(q).q)&&(q.type==='tf'||(arr(q.a).length>1&&q.a.every(isStr)));
+ const set=st=>{st=obj(st);return isStr(st.id)&&Array.isArray(st.qs)?{...st,title:isStr(st.title)?st.title:'',qs:st.qs.filter(okQ)}:null};
+ const o=obj(raw),r={...def,...o},d=obj(o.daily);
+ r.stars=nums(o.stars,3);r.best=nums(o.best,1e9);r.mel=num(o.mel);r.blitz=num(o.blitz);
+ r.daily={...d,last:isStr(d.last)?d.last:'',streak:num(d.streak),score:num(d.score)};
+ r.ach=arr(o.ach).filter(isStr);r.seen=arr(o.seen).filter(x=>isNum(x)||isStr(x));
+ r.names=arr(o.names).filter(isStr);if(!r.names.length)r.names=def.names.slice();
+ r.mute=o.mute===true;r.lang=langs.includes(o.lang)?o.lang:def.lang;r.help={...obj(o.help)};
+ const lb=obj(o.lb);r.lb={on:lb.on===true,name:isStr(lb.name)?lb.name:'',no:lb.no===true};
+ if(!isStr(o.lbid)||!o.lbid||!isStr(o.lbk)||!o.lbk){delete r.lbid;delete r.lbk}
+ r.sets=arr(o.sets).map(set).filter(x=>x&&x.qs.length);
+ const dr=obj(o.draft),ds=set(dr.set),f=obj(dr.form);
+ r.draft=ds?{set:ds,form:isStr(f.q)&&isStr(f.f)&&arr(f.a).length===4&&f.a.every(isStr)?f:null}:null;
+ return r}
+/*save-check:end*/
+try{S=cleanSave(JSON.parse(localStorage.getItem(SK)||'{}'),S,Object.keys(UI))}catch(e){}
 S.lb={on:false,name:'',no:false,...(S.lb||{})};
 const save=()=>{try{localStorage.setItem(SK,JSON.stringify(S))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

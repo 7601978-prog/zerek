@@ -27,3 +27,9 @@ curl -X POST "https://funtech.kz/api/v1/creator/games/zerek/versions?submit=1" \
   -H "Authorization: Bearer $FUNTECH_TOKEN" -H "Idempotency-Key: zerek-1.0.0" \
   -H "content-type: application/zip" --data-binary @zerek-funtech.zip
 ```
+
+## Игра с телефонов (комнаты FUNTECH)
+
+На funtech.kz игра работает в комнатах портала (SDK `room`). Телевизор открывает комнату и показывает QR-код,
+игроки входят с телефонов. Ведущий (телевизор, а без него телефон, открывший комнату) хранит ход игры и рассылает его
+через `room.setState`, телефоны выбирают тему и отвечают через `room.action`. Код: блок «БӨЛМЕ» в `public/index.html`.

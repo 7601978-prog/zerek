@@ -7,9 +7,9 @@
 - `public/` — сама игра (статический сайт): `index.html`, картинки и шрифт Rubik (OFL) в `assets/`, `funtech.json` и `cover.jpg` для портала FUNTECH.
 - `public/covers/` — обложки под все экраны и для ссылок, список в `covers.json`; собираются в `~/Developer/covers-lab`.
 - `functions/api/lb.js` — таблица лидеров для Cloudflare Pages (`GET/POST/DELETE /api/lb`), база D1 `zerek-scores` (привязка `LB_DB`, см. `wrangler.toml`, схема `schema.sql`).
-- `funtech.json` — манифест для портала funtech.kz (SDK v1). ZIP для портала: `python3 tools/build_funtech_zip.py` (берёт `public/` и подключает `/__funtech/sdk-v1.js`).
+- `funtech.json` — манифест для портала funtech.kz (SDK v1). ZIP для портала: `python3 tools/build_funtech_zip.py` (берёт `public/`; SDK портала игра подключает сама, когда открыта на funtech.kz).
 
-Таблица лидеров работает так: в Claude — через хранилище артефакта, на Cloudflare Pages — через `/api/lb` и D1, на портале (где сетевые запросы запрещены) показываются только свои рекорды, а результаты уходят в портал через `FuntechSDK.submitResult`.
+Таблица лидеров работает так: в Claude — через хранилище артефакта, на Cloudflare Pages — через `/api/lb` и D1, на портале, если игра подключена к сайту («Обновления» в админке), портал передаёт `/api/lb` этому же серверу и таблица общая; в ZIP-пакете видны только свои рекорды. Результаты раундов уходят в портал через `FuntechSDK.submitResult`.
 
 ## Деплой на Cloudflare Pages
 

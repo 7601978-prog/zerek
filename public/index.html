@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script>/* на портале FUNTECH: язык игрока и сигнал «игра готова» приходят через SDK портала */
+if(/(^|\.)funtech\.kz$/.test(location.hostname)){const p=['/__funtech/sdk-v1','js'].join('.');document.write(`<script src=${p}><\/script>`)}</script>
 <title>Зерек — қазақша викторина</title>
 <meta name="description" content="Қазақша көңілді викторина: жалғыз да, компаниямен де ойнауға болады.">
 <meta property="og:type" content="website">

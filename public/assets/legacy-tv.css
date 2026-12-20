@@ -1,0 +1,14 @@
+/* The older TV engines have no CSS Grid, custom properties or clamp(). */
+.ft-legacy-layout body { background: #f5f3e8; color: #172344; }
+.ft-legacy-layout .menu, .ft-legacy-layout .map, .ft-legacy-layout .ans,
+.ft-legacy-layout .rcols, .ft-legacy-layout .seg { display: block; }
+.ft-legacy-layout .menu > *, .ft-legacy-layout .map > *, .ft-legacy-layout .ans > * {
+  display: inline-block; vertical-align: top; width: 46%; margin: 1%; min-height: 70px;
+}
+.ft-legacy-layout .menu .tile b { display: block; }
+.ft-legacy-layout .menu .tile span { display: block; }
+.ft-legacy-layout .ans .a { font-size: 20px; text-align: left; }
+.ft-legacy-layout .qcard .q { font-size: 27px; }
+.ft-legacy-layout .hero { min-height: 130px; overflow: hidden; }
+.ft-legacy-layout .sec { font-size: 30px; }
+.ft-legacy-layout button:focus, .ft-legacy-layout a:focus { outline: 4px solid #ffc61e; outline-offset: 2px; }

@@ -7,3 +7,5 @@ dev.log
 node_modules/
 dist/
 **/funtech-release.json
+
+public/assets/legacy-polyfills.js

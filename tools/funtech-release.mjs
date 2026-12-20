@@ -25,4 +25,4 @@ function inventory(dir, prefix = "") {
   });
 }
 execFileSync(process.execPath, ["tools/build-pwa.mjs", assets, game], { stdio: "inherit" });
-writeFileSync(join(assets, "funtech-release.json"), JSON.stringify({ game, commit, version, files: inventory(assets).sort() }) + "\n");
+writeFileSync(join(assets, "funtech-release.json"), JSON.stringify({ game, commit, version, apiContract: { client: 1, backend: [1] }, files: inventory(assets).sort() }) + "\n");

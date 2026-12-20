@@ -49,7 +49,7 @@ jobs:
       - name: Tests
         run: node --test tests/*.test.mjs
       - name: Build
-        run: true
+        run: npm run build:legacy
       - name: Release identity
         run: node tools/funtech-release.mjs public zerek
       - name: Install browser
@@ -67,6 +67,9 @@ jobs:
       - name: Verify staging
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         run: node tools/funtech-smoke.mjs https://zerek-staging.pages.dev /api/lb
+      - name: Verify older TV compatibility
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: node tools/legacy-smoke.mjs https://zerek-staging.pages.dev
       - name: Verify staging through FUNTECH Publisher
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         run: node tools/funtech-portal-smoke.mjs https://funtech-staging.7601978.workers.dev zerek https://zerek-staging.pages.dev /api/lb

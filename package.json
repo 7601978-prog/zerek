@@ -1,0 +1,14 @@
+{
+  "name": "zerek",
+  "private": true,
+  "scripts": { "build:legacy": "node tools/build-legacy.mjs" },
+  "devDependencies": {
+    "@babel/core": "^7.28.0",
+    "@babel/preset-env": "^7.28.0",
+    "core-js-bundle": "^3.47.0",
+    "whatwg-fetch": "^3.6.20",
+    "postcss": "^8.5.6",
+    "postcss-custom-properties": "^14.0.6",
+    "acorn": "^8.15.0"
+  }
+}

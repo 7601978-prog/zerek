@@ -545,7 +545,25 @@ html[data-ft-device=tv]{font-size:2.6vh}
 [data-ft-device=tv] .rtv .ans .a{min-height:11vh}
 
 /* Mobile game layout */
-#app { min-height:100vh; min-height:100dvh; padding-top:max(8px,env(safe-area-inset-top,0px)); padding-left:max(12px,env(safe-area-inset-left,0px)); padding-right:max(12px,env(safe-area-inset-right,0px)); padding-bottom:max(8px,env(safe-area-inset-bottom,0px)); }
+#app {
+  --app-safe-top:env(safe-area-inset-top,0px);
+  --app-safe-bottom:env(safe-area-inset-bottom,0px);
+  min-height:100vh;
+  min-height:100dvh;
+  padding-top:max(8px,var(--app-safe-top));
+  padding-left:max(12px,env(safe-area-inset-left,0px));
+  padding-right:max(12px,env(safe-area-inset-right,0px));
+  padding-bottom:max(8px,var(--app-safe-bottom));
+}
+/* Installed iOS web apps can draw beneath the status bar even when WebKit reports a zero top inset. */
+@supports (-webkit-touch-callout:none) {
+  @media (display-mode:standalone) and (orientation:portrait), (display-mode:fullscreen) and (orientation:portrait) {
+    #app { --app-safe-top:max(24px,env(safe-area-inset-top,0px)); }
+  }
+  @media (display-mode:standalone) and (orientation:portrait) and (max-aspect-ratio:1/2), (display-mode:fullscreen) and (orientation:portrait) and (max-aspect-ratio:1/2) {
+    #app { --app-safe-top:max(64px,env(safe-area-inset-top,0px)); }
+  }
+}
 #app:has(> .qcard) { gap:6px; }
 #app:has(> .qcard) .top,#app:has(> .qcard) .qhead,#app:has(> .qcard) .bar,#app:has(> .qcard) .qcard,#app:has(> .qcard) .life { margin-block:0; }
 #app:has(> .qcard) .qcard { min-height:0; padding:24px 10px 12px; }
@@ -558,14 +576,14 @@ html[data-ft-device=tv]{font-size:2.6vh}
 .lang.big { display:none; }
 @media(max-width:600px) { .hero .poster { max-height:180px; } .hero p { font-size:15px; margin:4px auto; } .two { gap:8px; grid-template-columns:repeat(2,minmax(0,1fr)); } .bigt { min-height:112px; padding:10px; } .bigt b { font-size:20px; } .bigt span { font-size:13px; } .bigt svg { width:34px;height:34px; } }
 @media(max-height:700px) and (orientation:portrait) {
- #app:has(> .qcard) { padding-block:6px; gap:5px; }
+ #app:has(> .qcard) { padding-top:max(6px,var(--app-safe-top)); padding-bottom:max(6px,var(--app-safe-bottom)); gap:5px; }
  #app:has(> .qcard) .qcard { padding:20px 8px 8px; }
  #app:has(> .qcard) .bar { height:10px; }
  #app:has(> .qcard) .life { flex-wrap:nowrap; }
  #app:has(> .qcard) .life button { flex:1; font-size:12px; padding:4px; }
 }
 @media(orientation:landscape) and (max-height:620px) {
- #app:has(> .qcard) { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.5fr); grid-template-rows:auto auto auto minmax(0,1fr) auto; min-height:100dvh; padding-block:5px; gap:5px 10px; }
+ #app:has(> .qcard) { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.5fr); grid-template-rows:auto auto auto minmax(0,1fr) auto; min-height:100dvh; padding-top:max(5px,var(--app-safe-top)); padding-bottom:max(5px,var(--app-safe-bottom)); gap:5px 10px; }
  #app:has(> .qcard)>.top { grid-column:1/-1; }
  #app:has(> .qcard)>.qhead { grid-column:1; grid-row:2; }
  #app:has(> .qcard)>.bar { grid-column:1/-1; grid-row:3; height:9px; }

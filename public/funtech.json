@@ -1,6 +1,6 @@
 {
   "id": "zerek",
-  "version": "1.3.4",
+  "version": "1.3.5",
   "entry": "index.html",
   "i18n": {
     "kk": {
@@ -46,6 +46,6 @@
   "supportsProgress": false,
   "supportsOffline": true,
   "sdkVersion": 1,
-  "cover": "cover.jpg",
+  "cover": "cover.webp",
   "hostLeaveRule": "transfer"
 }

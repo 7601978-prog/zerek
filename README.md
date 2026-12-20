@@ -4,7 +4,7 @@
 
 ## Структура
 
-- `public/` — сама игра (статический сайт): `index.html`, картинки и шрифт Rubik (OFL) в `assets/`, `funtech.json` и `cover.jpg` для портала FUNTECH.
+- `public/` — сама игра (статический сайт): `index.html`, картинки и шрифт Rubik (OFL) в `assets/`, `funtech.json` и `cover.webp` для портала FUNTECH.
 - `public/covers/` — обложки под все экраны и для ссылок, список в `covers.json`; собираются в `~/Developer/covers-lab`.
 - `functions/api/lb.js` — таблица лидеров для Cloudflare Pages (`GET/POST/DELETE /api/lb`), база D1 `zerek-scores` (привязка `LB_DB`, см. `wrangler.toml`, схема `schema.sql`).
 - `funtech.json` — манифест для портала funtech.kz (SDK v1). ZIP для портала: `python3 tools/build_funtech_zip.py` (берёт `public/`; SDK портала игра подключает сама, когда открыта на funtech.kz).

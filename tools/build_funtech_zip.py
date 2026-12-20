@@ -9,7 +9,7 @@ out = root / 'zerek-funtech.zip'
 with zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED) as z:
     z.writestr('index.html', html)
     z.write(root / 'funtech.json', 'funtech.json')
-    z.write(pub / 'cover.jpg', 'cover.jpg')
+    z.write(pub / 'cover.webp', 'cover.webp')
     for p in sorted((pub / 'assets').rglob('*')):
         if p.is_file():
             z.write(p, p.relative_to(pub).as_posix())

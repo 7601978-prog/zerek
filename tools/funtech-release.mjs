@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import { readFileSync, writeFileSync, existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
+import { execFileSync } from "node:child_process";
 const [assets, game] = process.argv.slice(2);
 const commit = process.env.RELEASE_COMMIT || process.env.GITHUB_SHA;
 if (!assets || !game || !/^[a-f0-9]{40}$/.test(commit || "")) throw Error("Missing release build identity");
@@ -23,4 +24,5 @@ function inventory(dir, prefix = "") {
     return /^[a-zA-Z0-9_@./-]+$/.test(name) ? [name] : [];
   });
 }
+execFileSync(process.execPath, ["tools/build-pwa.mjs", assets, game], { stdio: "inherit" });
 writeFileSync(join(assets, "funtech-release.json"), JSON.stringify({ game, commit, version, files: inventory(assets).sort() }) + "\n");

@@ -2,7 +2,7 @@
 <html lang="kk">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1, viewport-fit=cover">
 <script>/* на портале FUNTECH: язык игрока и сигнал «игра готова» приходят через SDK портала */
 if(/(^|\.)funtech\.kz$/.test(location.hostname)){const p=['/__funtech/sdk-v1','js'].join('.');document.write(`<script src=${p}><\/script>`)}</script>
 <script>/* телевизор: портал открывает игру с ?device=tv; свой слой он добавляет в конец страницы, а вид нужен сразу */
@@ -543,7 +543,52 @@ html[data-ft-device=tv]{font-size:2.6vh}
 [data-ft-device=tv] .rm .top{margin-bottom:1vh}
 [data-ft-device=tv] .rsetg .sub{margin:1vh 0 2vh}
 [data-ft-device=tv] .rtv .ans .a{min-height:11vh}
+
+/* Mobile game layout */
+#app { min-height:100vh; min-height:100dvh; padding-top:max(8px,env(safe-area-inset-top,0px)); padding-left:max(12px,env(safe-area-inset-left,0px)); padding-right:max(12px,env(safe-area-inset-right,0px)); padding-bottom:max(8px,env(safe-area-inset-bottom,0px)); }
+#app:has(> .qcard) { gap:6px; }
+#app:has(> .qcard) .top,#app:has(> .qcard) .qhead,#app:has(> .qcard) .bar,#app:has(> .qcard) .qcard,#app:has(> .qcard) .life { margin-block:0; }
+#app:has(> .qcard) .qcard { min-height:0; padding:24px 10px 12px; }
+#app:has(> .qcard) .q { font-size:clamp(18px,4.6vw,26px); line-height:1.15; }
+#app:has(> .qcard) .emo { font-size:32px; line-height:1; }
+#app:has(> .qcard) .ans { gap:6px; }
+#app:has(> .qcard) .a { min-height:50px; padding:6px 8px; font-size:clamp(15px,3.8vw,20px); line-height:1.15; }
+#app:has(> .qcard) .life { gap:5px; }
+#app:has(> .qcard) .life button { min-height:44px; padding:5px 7px; font-size:13px; }
+.lang.big { display:none; }
+@media(max-width:600px) { .hero .poster { max-height:180px; } .hero p { font-size:15px; margin:4px auto; } .two { gap:8px; grid-template-columns:repeat(2,minmax(0,1fr)); } .bigt { min-height:112px; padding:10px; } .bigt b { font-size:20px; } .bigt span { font-size:13px; } .bigt svg { width:34px;height:34px; } }
+@media(max-height:700px) and (orientation:portrait) {
+ #app:has(> .qcard) { padding-block:6px; gap:5px; }
+ #app:has(> .qcard) .qcard { padding:20px 8px 8px; }
+ #app:has(> .qcard) .bar { height:10px; }
+ #app:has(> .qcard) .life { flex-wrap:nowrap; }
+ #app:has(> .qcard) .life button { flex:1; font-size:12px; padding:4px; }
+}
+@media(orientation:landscape) and (max-height:620px) {
+ #app:has(> .qcard) { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.5fr); grid-template-rows:auto auto auto minmax(0,1fr) auto; min-height:100dvh; padding-block:5px; gap:5px 10px; }
+ #app:has(> .qcard)>.top { grid-column:1/-1; }
+ #app:has(> .qcard)>.qhead { grid-column:1; grid-row:2; }
+ #app:has(> .qcard)>.bar { grid-column:1/-1; grid-row:3; height:9px; }
+ #app:has(> .qcard)>.qcard { grid-column:1; grid-row:4; align-self:stretch; }
+ #app:has(> .qcard)>:is(.tf,.ans,.yr,div:has(>.ans)) { grid-column:2; grid-row:4; align-self:center; }
+ #app:has(> .qcard) .ans { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ #app:has(> .qcard) .a { min-height:48px; }
+ #app:has(> .qcard)>.life { grid-column:1/-1; grid-row:5; flex-wrap:nowrap; }
+ #app:has(> .qcard) .q { font-size:18px; }
+ #app:has(> .qcard) .emo { font-size:26px; }
+}
+
+#app:has(>.qcard) .a span:last-child {min-width:0;overflow-wrap:anywhere;}
+#app:has(>.qcard) .a .k {flex-shrink:0;}
+@media(orientation:landscape) and (max-height:620px) { #app:has(>.qcard) .a {font-size:clamp(14px,2.7vw,20px);} }
+
 </style>
+
+<!-- PWA -->
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./pwa-icons/icon-180.png">
+<script src="./pwa.js" defer></script>
+<!-- /PWA -->
 </head>
 <body>
 <div id="app"><p style="margin:auto;font-size:22px">Зерек…</p></div>
@@ -1788,7 +1833,7 @@ function home(){
   <button class="tile t7" data-go="sets"><span class="badge">${(S.sets||[]).length}</span><b>${u.my}</b><span>${u.hSets}</span></button>
   <button class="tile t8" data-go="lb"><span class="badge">🏆</span><b>${u.lbT}</b><span>${u.hLb}</span></button>
  </div>
- <p class="foot">${u.foot(QS.length)}</p>`;
+ <button class="btn g" data-pwa-install hidden type="button"></button><p class="foot">${u.foot(QS.length)}</p>`;
 }
 function solo(){
  cur='solo';const u=U();

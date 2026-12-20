@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { QS, LEVELS } from '../functions/api/rank-questions.js';
 import { validPlan, verifyProof, dailyQuestions } from '../functions/api/rank-proof.js';
 import { execFileSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 
 test('question metadata agrees with canonical browser quiz',()=> {
   execFileSync(process.execPath,['tools/rank-questions.mjs','--check'],{cwd:new URL('../',import.meta.url)});
@@ -27,4 +28,12 @@ test('blitz rejects impossible answer timing and calculates points',()=>{
  const answers=blitzIds.slice(0,4).map(id=>({id,a:QS[id].c==='tf'?QS[id].ok:0}));
  assert.equal(verifyProof(run,answers,5000),null);
  assert.equal(verifyProof(run,answers,60000).score,550);
+});
+
+test('server daily plan matches the real browser PRNG for several dates',()=>{
+ const html=readFileSync(new URL('../public/index.html',import.meta.url),'utf8');
+ const browserBank=html.slice(html.indexOf('const RAW='),html.indexOf('/* ============ ТАҚЫРЫПТЫҚ ЖИНАҚТАР'));
+ const browserRng=html.slice(html.indexOf('const rng='),html.indexOf('const totalStars='));
+ const browserPlan=new Function('day',browserBank+browserRng+"const out=[];const qs=shuffle(QS,rng('bilgir'+day));[1,1,2,2,2,3,3].forEach(d=>{const q=qs.find(x=>x.d===d&&!out.includes(x)&&out.filter(z=>z.c===x.c).length<2);if(q)out.push(q)});return out.map(q=>q.id)");
+ for(const day of ['2026-12-20','2026-12-21','2027-01-01'])assert.deepEqual(dailyQuestions(day),browserPlan(day));
 });

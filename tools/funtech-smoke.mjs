@@ -1,13 +1,15 @@
 #!/usr/bin/env node
 import { chromium } from "playwright";
 const [base, api] = process.argv.slice(2);
-const expected = process.env.GITHUB_SHA;
+const expected = process.env.RELEASE_COMMIT || process.env.GITHUB_SHA;
 let lastError;
 for (let i = 0; i < 6; i++) {
   try {
     const r = await fetch(base + "/funtech-release.json", { headers: { "user-agent": "funtech-ci", "cache-control": "no-cache" }, signal: AbortSignal.timeout(15000) });
     const data = await r.json();
     if (!r.ok || data.commit !== expected) throw Error("Release has not propagated");
+    const entry = await fetch(base + "/", { headers: { "user-agent": "funtech-ci", "cache-control": "no-cache" }, signal: AbortSignal.timeout(15000) });
+    if (!entry.ok || !entry.headers.get("content-type")?.includes("text/html")) throw Error("Entry is not ready: " + entry.status);
     if (api) {
       const ar = await fetch(base + api, { signal: AbortSignal.timeout(15000) });
       if (!ar.ok || !ar.headers.get("content-type")?.includes("json")) throw Error(api + " HTTP " + ar.status);

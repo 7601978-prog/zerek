@@ -5,9 +5,19 @@
 <meta name="viewport" content="width=device-width,initial-scale=1, viewport-fit=cover">
 <script>/* на портале FUNTECH: язык игрока и сигнал «игра готова» приходят через SDK портала */
 if(/(^|\.)funtech\.kz$/.test(location.hostname)){const p=['/__funtech/sdk-v1','js'].join('.');document.write(`<script src=${p}><\/script>`)}</script>
-<script>/* телевизор: портал открывает игру с ?device=tv; свой слой он добавляет в конец страницы, а вид нужен сразу */
-try{const q=new URLSearchParams(location.search).get('device')||sessionStorage.getItem('ft:device');
-if(q?q==='tv':/smart-?tv|smart tv|tizen|web0s|webos|netcast|hbbtv|vidaa|viera|bravia|aquos|android ?tv|google ?tv|crkey|mibox|mitv|aft[a-z]/i.test(navigator.userAgent))document.documentElement.setAttribute('data-ft-device','tv')}catch(e){}</script>
+<script>
+/* Set the TV layout before first paint, including browsers without URLSearchParams. */
+(function () {
+  var query = location.search;
+  var match = /(?:^|[?&])device=([^&]*)/.exec(query);
+  var saved = '';
+  try { saved = sessionStorage.getItem('ft:device') || ''; } catch (_) {}
+  var device = match ? match[1] : saved;
+  if (device === 'tv' || (!device && /smart-?tv|smart tv|tizen|web0s|webos|netcast|hbbtv|vidaa|viera|bravia|aquos|android ?tv|google ?tv|crkey|mibox|mitv|aft[a-z]/i.test(navigator.userAgent))) {
+    document.documentElement.setAttribute('data-ft-device', 'tv');
+  }
+}());
+</script>
 <title>Зерек — қазақша викторина</title>
 <meta name="description" content="Қазақша көңілді викторина: жалғыз да, компаниямен де ойнауға болады.">
 <meta property="og:type" content="website">
@@ -634,6 +644,34 @@ html[data-ft-device=tv]{font-size:2.6vh}
  #app:has(>.hero) .bigt svg { width:26px; height:26px; }
  #app:has(>.hero) .bigt .badge { top:5px; right:5px; font-size:10px; }
 }
+
+/* TV screens use static WOFF fonts and flex layouts compatible with early webOS/Tizen. */
+@font-face{font-family:'Rubik TV';src:url(assets/fonts/rubik-tv-700.woff) format('woff');font-style:normal;font-weight:700}
+@font-face{font-family:'Rubik TV';src:url(assets/fonts/rubik-tv-900.woff) format('woff');font-style:normal;font-weight:900}
+[data-ft-device=tv] body{font-family:'Rubik TV',Arial,sans-serif}
+[data-ft-device=tv] #fx{top:0;left:0;width:100%;height:100%}
+[data-ft-device=tv] .pcub{height:98%;width:27vh}
+[data-ft-device=tv] .poster{height:24vh}
+[data-ft-device=tv] .pbars,[data-ft-device=tv] .pbulb{animation:none;filter:none}
+[data-ft-device=tv] .two,[data-ft-device=tv] .menu,[data-ft-device=tv] .map,[data-ft-device=tv] .ans,
+[data-ft-device=tv] .stats,[data-ft-device=tv] .buzz,[data-ft-device=tv] .pads,[data-ft-device=tv] .packs,
+[data-ft-device=tv] .ach,[data-ft-device=tv] .lbl,[data-ft-device=tv] .board.rest{
+display:flex;flex-wrap:wrap;justify-content:space-between}
+[data-ft-device=tv] .two>*,[data-ft-device=tv] .ans>*,[data-ft-device=tv] .board.rest>*{width:49%;margin:0 0 1vh}
+[data-ft-device=tv] .menu>*,[data-ft-device=tv] .map>*,[data-ft-device=tv] .buzz>*,[data-ft-device=tv] .packs>*{width:24%;margin:0 0 1vh}
+[data-ft-device=tv] .stats>*,[data-ft-device=tv] .ach>*{width:32%;margin:0 0 1vh}
+[data-ft-device=tv] .pads>*{width:19%;margin-bottom:1vh}
+[data-ft-device=tv] .lbl>h3,[data-ft-device=tv] .lbl>.sub{width:100%}
+[data-ft-device=tv] .lbl .lbr{width:49%;margin:.3vh 0}
+[data-ft-device=tv] .brow{display:flex}
+[data-ft-device=tv] .brow>*{margin-right:1vw}
+[data-ft-device=tv] .tvc{display:flex;flex-wrap:wrap;justify-content:space-between}
+[data-ft-device=tv] .tvc>div{display:block;width:49%}
+[data-ft-device=tv] .tvc .panel{margin-bottom:1vh}
+[data-ft-device=tv] .tvc #pc,[data-ft-device=tv] .tvc #pd,[data-ft-device=tv] #pls{display:flex;flex-wrap:wrap}
+[data-ft-device=tv] .tvc #pc button,[data-ft-device=tv] .tvc #pd button,[data-ft-device=tv] #pls > *{width:48%;margin:.3vh .3vw}
+[data-ft-device=tv] .rcols,[data-ft-device=tv] .rsetg{display:flex;flex-wrap:wrap;justify-content:space-between}
+[data-ft-device=tv] .rcols>*,[data-ft-device=tv] .rsetg>*{width:49%}
 </style>
 
 <!-- PWA -->

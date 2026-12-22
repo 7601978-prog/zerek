@@ -87,7 +87,7 @@ async function snapshot(db,actor,cursor=0,actionsEnabled=false){
   const now=Date.now();
   if(!room||room.expires_at<=now)fail(410,'room_expired');
   if(room.closed)fail(410,'room_closed');
-  const {results:players}=await db.prepare(`SELECT id,name FROM review_room_members WHERE room_code=?1 AND is_host=0 ORDER BY joined_at,id`).bind(actor.code).all();
+  const {results:players}=await db.prepare(`SELECT id,name FROM review_room_members WHERE room_code=?1 AND is_host=0 ORDER BY joined_at,rowid`).bind(actor.code).all();
   let state=parseState(room);
   if(state){
     // Translate elapsed server time into the TV clock's timeline, so the

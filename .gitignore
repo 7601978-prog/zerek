@@ -9,3 +9,16 @@ dist/
 **/funtech-release.json
 
 public/assets/legacy-polyfills.js
+
+# FUNTECH local credentials
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+.admin-token
+.*-key
+.*-token
+*.key
+*.pem
+*.p12

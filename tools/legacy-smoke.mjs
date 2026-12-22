@@ -44,7 +44,7 @@ try {
       return route.fulfill({ response, body });
     });
     await page.goto(process.argv[2] + "/?lang=ru&device=tv", { waitUntil: "load" });
-    await page.getByRole("button", { name: /играть одному/i }).waitFor();
+    await page.getByRole("button", { name: /быстрая игра/i }).waitFor();
     await page.evaluate(() => document.fonts.ready);
     assert.ok(await page.evaluate(() => [...document.fonts].some(font =>
       font.status === "loaded" && font.family.replace(/['"]/g, "") === "Rubik TV")), "static WOFF font loaded");
@@ -55,7 +55,7 @@ try {
     };
     assert.ok(await page.evaluate(() => document.documentElement.scrollHeight <= innerHeight + 1 &&
       document.documentElement.scrollWidth <= innerWidth + 1), `${name}: main menu fits the display`);
-    const menu = page.locator(".two .tile, .menu .tile");
+    const menu = page.locator(".tv-main .tile, .tv-secondary .tile");
     assert.equal(await menu.count(), 6);
     for (const tile of await menu.all()) await fits(tile);
     await page.getByRole("button", { name: /задание дня/i }).click();

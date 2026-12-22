@@ -386,3 +386,14 @@ html[data-ft-device="tv"] .rm.rtv .rmsg + .rpl .rp.on { background: #1fd39a; }
 html[data-ft-device="tv"] .rm.rtv .rmsg + .rpl .rp.on::after { content: '✓'; margin-left: .4vw; }
 html[data-ft-device="tv"] .rm.rtv .rrev { font-size: 2.9vh; line-height: 1.2; margin: .5vh 0 .8vh; padding: .75vh 1.2vw; }
 html[data-ft-device="tv"] .rm.rtv .rrev p { margin: .3vh 0; }
+
+/* The FUNTECH portal handles invitations before the SDK match opens. */
+html[data-ft-device="tv"] .rtv .native-room-lobby .review-room-join {
+  display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column;
+  -webkit-justify-content: center; justify-content: center;
+}
+html[data-ft-device="tv"] .rtv .native-room-lobby .review-room-join > p { font-size: 3.5vh; line-height: 1.35; }
+
+/* Phone controllers keep answer hit targets stationary, including touch hover. */
+.rm.rph .a { transition: opacity .2s, filter .2s; }
+.rm.rph .a:hover:not([disabled]), .rm.rph .a:active:not([disabled]) { transform: none; }

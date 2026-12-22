@@ -2524,9 +2524,9 @@ const RU=()=>RT[S.lang]||RT.kk;
 let R=null,Rbuf=null;
 let reviewSession=null,reviewGeneration=0,reviewRequestedCode='',reviewName='',reviewConnection='connected';
 const REVIEW_TEXT={
- kk:{title:'Телефондармен ойын',subtitle:'QR-код арқылы қосылыңдар · әркім өз жауабын береді',localParty:'Бір пультпен',joinTitle:'Теледидарға қосылу',code:'Бөлме коды',name:'Есімің',connect:'Қосылу',connecting:'Қосылып жатырмыз…',scan:'Телефон камерасымен QR-кодты сканерлеңіз',manual:'Немесе телефонда Зеректі ашып, кодты енгізіңіз.',players:'Ойыншылар',settings:'Ойын баптаулары',hideSettings:'Баптауларды жасыру',wait:'Теледидардағы бастау батырмасын күтіңіз',sending:'Жауап жіберіліп жатыр…',reconnect:'Байланыс қалпына келтіріліп жатыр…',closed:'Бөлме жабылды немесе мерзімі өтті.',failed:'Қосылу мүмкін болмады. Кодты және интернетті тексеріңіз.',leave:'Шығу',close:'Бөлмені жабу'},
- ru:{title:'Игра с телефонов',subtitle:'Вход по QR-коду · каждый отвечает со своего экрана',localParty:'С одним пультом',joinTitle:'Подключиться к телевизору',code:'Код комнаты',name:'Твоё имя',connect:'Подключиться',connecting:'Подключаемся…',scan:'Отсканируйте QR-код камерой телефона',manual:'Или откройте Зерек на телефоне и введите код.',players:'Игроки',settings:'Настройки игры',hideSettings:'Скрыть настройки',wait:'Подождите, пока ведущий на ТВ начнёт игру',sending:'Отправляем ответ…',reconnect:'Восстанавливаем соединение…',closed:'Комната закрыта или срок её действия истёк.',failed:'Не удалось подключиться. Проверьте код и интернет.',leave:'Выйти',close:'Закрыть комнату'},
- en:{title:'Play with phones',subtitle:'Scan a QR code · each player answers on their own screen',localParty:'One remote',joinTitle:'Connect to the TV',code:'Room code',name:'Your name',connect:'Join',connecting:'Connecting…',scan:'Scan the QR code with your phone camera',manual:'Or open Zerek on your phone and enter the code.',players:'Players',settings:'Game settings',hideSettings:'Hide settings',wait:'Wait for the TV host to start the game',sending:'Sending your answer…',reconnect:'Reconnecting…',closed:'The room is closed or expired.',failed:'Could not connect. Check the code and your connection.',leave:'Leave',close:'Close room'}
+ kk:{title:'Телефондармен ойын',subtitle:'QR-код арқылы қосылыңдар · әркім өз жауабын береді',localParty:'Бір пультпен',joinTitle:'Теледидарға қосылу',code:'Бөлме коды',name:'Есімің',connect:'Қосылу',connecting:'Қосылып жатырмыз…',scan:'Телефон камерасымен QR-кодты сканерлеңіз',manual:'Немесе телефонда Зеректі ашып, кодты енгізіңіз.',players:'Ойыншылар',settings:'Ойын баптаулары',hideSettings:'Баптауларды жасыру',wait:'Теледидардағы бастау батырмасын күтіңіз',nativeHint:'«Бастау» түймесін басыңыз. Әр ойыншы өз телефонынан жауап береді.',nativeEmpty:'Қосылған ойыншылар жоқ.',sending:'Жауап жіберіліп жатыр…',reconnect:'Байланыс қалпына келтіріліп жатыр…',closed:'Бөлме жабылды немесе мерзімі өтті.',failed:'Қосылу мүмкін болмады. Кодты және интернетті тексеріңіз.',leave:'Шығу',close:'Бөлмені жабу'},
+ ru:{title:'Игра с телефонов',subtitle:'Вход по QR-коду · каждый отвечает со своего экрана',localParty:'С одним пультом',joinTitle:'Подключиться к телевизору',code:'Код комнаты',name:'Твоё имя',connect:'Подключиться',connecting:'Подключаемся…',scan:'Отсканируйте QR-код камерой телефона',manual:'Или откройте Зерек на телефоне и введите код.',players:'Игроки',settings:'Настройки игры',hideSettings:'Скрыть настройки',wait:'Подождите, пока ведущий на ТВ начнёт игру',nativeHint:'Нажмите «Начать». Каждый подключённый игрок отвечает со своего телефона.',nativeEmpty:'Нет подключённых игроков.',sending:'Отправляем ответ…',reconnect:'Восстанавливаем соединение…',closed:'Комната закрыта или срок её действия истёк.',failed:'Не удалось подключиться. Проверьте код и интернет.',leave:'Выйти',close:'Закрыть комнату'},
+ en:{title:'Play with phones',subtitle:'Scan a QR code · each player answers on their own screen',localParty:'One remote',joinTitle:'Connect to the TV',code:'Room code',name:'Your name',connect:'Join',connecting:'Connecting…',scan:'Scan the QR code with your phone camera',manual:'Or open Zerek on your phone and enter the code.',players:'Players',settings:'Game settings',hideSettings:'Hide settings',wait:'Wait for the TV host to start the game',nativeHint:'Press Start. Every connected player answers on their own phone.',nativeEmpty:'No connected players.',sending:'Sending your answer…',reconnect:'Reconnecting…',closed:'The room is closed or expired.',failed:'Could not connect. Check the code and your connection.',leave:'Leave',close:'Close room'}
 };
 const reviewWords=()=>REVIEW_TEXT[S.lang]||REVIEW_TEXT.kk;
 function canReviewRoom(){return !FT&&!!window.ZerekReviewRooms&&window.ZerekReviewRooms.enabled}
@@ -2570,9 +2570,15 @@ function reviewRoomEnded(session,message){
  if(message)reviewFailed(session.screen,message);else home();
 }
 function leaveReviewRoom(){const session=reviewSession;if(!session)return;reviewRoomEnded(session);(session.screen?session.close():session.leave()).catch(()=>{})}
+function leavePhoneRoom(){
+ if(reviewSession)return leaveReviewRoom();
+ if(!R||!FT)return;const room=R;clearTimeout(room.tm);loopStop();R=null;Rbuf=null;
+ const dialog=$('#review-room-exit');if(dialog)dialog.remove();
+ try{if(room.screen){if(room.host)FT.room.end();FT.exit()}else if(typeof FT.home==='function')FT.home();else FT.exit()}catch(e){}
+}
 function askReviewExit(){
- if($('#review-room-exit'))return;const r=reviewWords(),d=document.createElement('div');d.className='tvp';d.id='review-room-exit';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
- d.innerHTML=`<h2 class="sec">${reviewSession.screen?r.close:r.leave}?</h2><button class="btn" id="review-stay">${U().cancel}</button><button class="btn g" id="review-exit-now">${reviewSession.screen?r.close:r.leave}</button>`;document.body.appendChild(d);$('#review-stay').focus();
+ if(!R||$('#review-room-exit'))return;const r=reviewWords(),d=document.createElement('div');d.className='tvp';d.id='review-room-exit';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
+ d.innerHTML=`<h2 class="sec">${R.screen?r.close:r.leave}?</h2><button class="btn" id="review-stay">${U().cancel}</button><button class="btn g" id="review-exit-now">${R.screen?r.close:r.leave}</button>`;document.body.appendChild(d);$('#review-stay').focus();
 }
 function attachReviewRoom(session){
  reviewSession=session;reviewConnection='connected';
@@ -2600,12 +2606,13 @@ function reviewQR(){
 }
 const rq=id=>typeof id==='number'?QS[id]:((PACKS.find(p=>String(id).startsWith(p.id+'_'))||{qs:[]}).qs.find(q=>q.id===id));
 const rT=q=>q.c==='tf'?12:(q.c==='yr'||q.d===3?25:20);
+const rTvRoom=()=>!!R&&(R.tvRoom||!!(R.st&&R.st.tv));
 const rCol=id=>{const i=R.pl.findIndex(p=>p.id===id);return PCOL[Math.max(0,i)%PCOL.length]};
 const rSrcs=()=>['mix'].concat(ALL,PACKS.map(p=>p.id));
 const rSrcName=s=>s==='mix'?RU().mix:(U().C[s]||((PACKS.find(p=>p.id===s)||{}).title)||s);
 const rRank=()=>{const s=R.st;return R.pl.map(p=>({...p,col:rCol(p.id),score:(s.sc||{})[p.id]||0})).sort((a,b)=>b.score-a.score)};
 function roomInit(ctx){
- R={me:ctx.room.you,host:!!ctx.room.isHost,screen:!!ctx.room.isScreen,pl:ctx.room.players||[],st:null,my:null,key:'',tm:0,review:!!ctx.review,code:ctx.code||'',settings:false};
+ R={me:ctx.room.you,host:!!ctx.room.isHost,screen:!!ctx.room.isScreen,pl:ctx.room.players||[],st:null,my:null,key:'',tm:0,review:!!ctx.review,tvRoom:!!(ctx.review||ctx.room.isScreen||ctx.room.canControl&&!ctx.room.isHost),code:ctx.code||ctx.room.code||'',settings:false};
  document.documentElement.classList.add('room');if(R.screen)document.documentElement.classList.add('rscreen');
  timerStop();loopStop();G=null;B=null;
  if(Rbuf){rOnState(Rbuf);Rbuf=null}
@@ -2614,13 +2621,14 @@ function roomInit(ctx){
 }
 /* күй: әр жариялау k санағышын өсіреді, ескі не өз жаңғырығымыз еленбейді */
 function rOnState(m){const s=m&&m.state;if(!s||s.z!=='zerek')return;if(!R){Rbuf=m;return}if(R.st&&s.k<=R.st.k)return;
- s._dl=Date.now()+(s.dl-s.now);R.st=s;rDraw();if(R.host)rSched()}
+ s._dl=R.host?s.dl:Date.now()+(s.dl-s.now);R.st=s;
+ if(!R.review&&rTvRoom()&&!R.screen&&s.ph==='q'&&R.my&&s.a[R.me]){R.my.pending=false;rDraw(true)}else rDraw();if(R.host)rSched()}
 function rPub(){const s=R.st;s.k=(s.k||0)+1;s.now=Date.now();s._dl=s.dl;const o={...s};delete o._dl;try{if(reviewSession)reviewSession.setState(o).catch(()=>{});else FT.room.setState(o)}catch(e){}rDraw()}
 /* ---- ұйымдастырушы ---- */
-function rNew(){const o=R.st||{};if(R.review)R.settings=false;R.st={z:'zerek',ph:'set',src:o.src||'mix',d:o.d||[1,2],n:o.n||(R.review?5:10),sc:{},k:o.k||0};rLeadFix();rPub()}
-/* жүргізуші: бөлмені телефоннан ашқан адам, ал теледидар бөлмесінде бірінші кірген телефон. Тақырыпты ол таңдайды (теледидар пульті де) */
-function rLeadFix(){const s=R.st;if(!s)return false;const l=R.review?R.me:R.screen?((R.pl.some(p=>p.id===s.lead))?s.lead:(R.pl[0]||{}).id||''):R.me;if(l===s.lead)return false;s.lead=l;return true}
-const rIsLead=()=>R.st&&(R.screen||!R.review&&R.st.lead===R.me);
+function rNew(){const o=R.st||{},tv=rTvRoom();if(tv)R.settings=false;R.st={z:'zerek',ph:'set',src:o.src||'mix',d:o.d||[1,2],n:o.n||(tv?5:10),sc:{},k:o.k||0};if(tv&&!R.review)R.st.tv=true;rLeadFix();rPub()}
+/* The room host controls setup. Phones in TV rooms answer questions. */
+function rLeadFix(){const s=R.st;if(!s)return false;const l=R.me;if(l===s.lead)return false;s.lead=l;return true}
+const rIsLead=()=>R.st&&(R.screen||R.host&&R.st.lead===R.me);
 function rStart(){const s=R.st;let qs;
  if(s.src.startsWith('pk_'))qs=shuffle((PACKS.find(p=>p.id===s.src)||PACKS[0]).qs).slice(0,s.n);
  else qs=shuffle(partyPick(s.n,s.src==='mix'?ALL:[s.src],s.d));
@@ -2628,7 +2636,7 @@ function rStart(){const s=R.st;let qs;
  s.qs=qs.map(q=>q.id);s.n=s.qs.length;s.i=-1;s.sc={};s.sk={};s.a={};s.g={};R.pl.forEach(p=>s.sc[p.id]=0);
  s.ph='go';s.dl=Date.now()+3500;rPub();rSched()}
 function rQ(){const s=R.st;s.i++;if(s.i>=s.qs.length){s.ph='end';s.dl=0;return rPub()}
- const q=rq(s.qs[s.i]);s.ph='q';s.T=R.review?(q.c==='tf'?25:q.c==='yr'?40:35):rT(q);s.o=q.c==='yr'?null:mkOpts(q);s.a={};s.g={};s.t0=Date.now();s.dl=s.t0+s.T*1000;rPub();rSched()}
+ const q=rq(s.qs[s.i]);s.ph='q';s.T=rTvRoom()?(q.c==='tf'?25:q.c==='yr'?40:35):rT(q);s.o=q.c==='yr'?null:mkOpts(q);s.a={};s.g={};s.t0=Date.now();s.dl=s.t0+s.T*1000;rPub();rSched()}
 const rAll=()=>{const s=R.st;return R.pl.length>0&&R.pl.every(p=>s.a[p.id])};
 function rSched(){clearTimeout(R.tm);if(!R.host||!R.st)return;const s=R.st;let ms;
  if(s.ph==='go'||s.ph==='rev')ms=s.dl-Date.now();else if(s.ph==='q')ms=rAll()?700:s.dl-Date.now()+(R.review?1600:800);else return;
@@ -2642,10 +2650,10 @@ function rReveal(){const s=R.st,q=rq(s.qs[s.i]);s.g={};
   s.sc[p.id]=(s.sc[p.id]||0)+pts;s.g[p.id]={p:pts,ok}});
  s.ph='rev';s.dl=Date.now()+(QT(q).f?7500:5000);rPub();rSched()}
 function rAct(from,d){const s=R.st;if(!s||!d||(from!==R.me&&!R.pl.some(p=>p.id===from)))return;
- if(d.a==='ans'){const received=R.review&&Number.isFinite(d.receivedAt)?d.receivedAt:Date.now();if(s.ph!=='q'||d.i!==s.i||R.review&&d.t0!==s.t0||s.a[from]||received>s.dl+1500)return;const q=rq(s.qs[s.i]);let v=+d.v;if(!isFinite(v))return;
+ if(d.a==='ans'){const received=R.review&&Number.isFinite(d.receivedAt)?d.receivedAt:Date.now();if(s.ph!=='q'||d.i!==s.i||rTvRoom()&&d.t0!==s.t0||s.a[from]||received>s.dl+1500)return;const q=rq(s.qs[s.i]);let v=+d.v;if(!isFinite(v))return;
   if(q.c==='yr')v=Math.round(Math.min(q.max,Math.max(q.min,v)));else if(!(v>=0&&v<s.o.length&&v===Math.floor(v)))return;
   s.a[from]={v,t:Math.min(Math.max(s.t0,received),s.dl)};rPub();if(rAll())rSched();return}
- if((d.a==='again'||s.ph==='set')&&from!==R.me&&from!==s.lead)return;
+ if((d.a==='again'||s.ph==='set')&&from!==R.me&&(rTvRoom()||from!==s.lead))return;
  if(d.a==='again'&&s.ph==='end')return rNew();
  if(s.ph!=='set')return;
  if(d.a==='src'&&rSrcs().includes(d.v))s.src=d.v;
@@ -2656,16 +2664,19 @@ function rAct(from,d){const s=R.st;if(!s||!d||(from!==R.me&&!R.pl.some(p=>p.id==
  rPub()}
 function rSend(d){if(R.host)return rAct(R.me,d);if(reviewSession)return reviewSession.action(d);try{FT.room.action(d)}catch(e){}}
 function rAns(v){
- const s=R.st;if(!s||s.ph!=='q'||R.my||s.a[R.me])return;const room=R,answer={v,pending:!!reviewSession};R.my=answer;sfx.tap();try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}
- const sent=rSend({a:'ans',i:s.i,v});rDraw(true);
+ const s=R.st;if(!s||s.ph!=='q'||R.my||s.a[R.me]||rTvRoom()&&Date.now()>s._dl)return;
+ const room=R,nativePhone=!R.review&&rTvRoom()&&!R.host,answer={v,pending:!!reviewSession||nativePhone},intent=R.review?{a:'ans',i:s.i,v}:{a:'ans',i:s.i,t0:s.t0,v};
+ R.my=answer;sfx.tap();try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}
+ const sent=rSend(intent);rDraw(true);
+ if(nativePhone){const retry=()=>{if(R!==room||R.my!==answer||!R.st||R.st.ph!=='q'||R.st.t0!==intent.t0||R.st.a[R.me]||Date.now()>R.st._dl)return;rSend(intent);setTimeout(retry,1500)};setTimeout(retry,1500)}
  if(reviewSession&&sent&&sent.then)sent.then(()=>{if(R===room&&R.my===answer){answer.pending=false;rDraw(true)}}).catch(()=>{if(R===room&&R.my===answer&&R.st.ph==='q'&&!R.st.a[R.me]){R.my=null;rDraw(true);toast(reviewWords().failed)}})
 }
 function rClick(t){if(!R)return false;
- if(t.id==='review-stay'&&R.review){$('#review-room-exit').remove();rDraw(true);return true}
- if(t.id==='review-exit-now'&&R.review){leaveReviewRoom();return true}
- if(t.id==='review-leave'&&R.review){askReviewExit();return true}
+ if(t.id==='review-stay'&&rTvRoom()){$('#review-room-exit').remove();rDraw(true);return true}
+ if(t.id==='review-exit-now'&&rTvRoom()){leavePhoneRoom();return true}
+ if(t.id==='review-leave'&&rTvRoom()){askReviewExit();return true}
  const s=R.st;if(!s)return false;
- if(t.id==='review-settings'&&R.review&&R.screen){R.settings=!R.settings;rDraw(true);return true}
+ if(t.id==='review-settings'&&rTvRoom()&&R.screen){R.settings=!R.settings;rDraw(true);return true}
  if(t.dataset.rs){rSend({a:'src',v:t.dataset.rs});return true}
  if(t.dataset.rd){rSend({a:'d',v:+t.dataset.rd});return true}
  if(t.dataset.rn){rSend({a:'n',v:+t.dataset.rn});return true}
@@ -2676,7 +2687,7 @@ function rClick(t){if(!R)return false;
  return false}
 /* ---- сурет ---- */
 function rDraw(force){if(!R)return;cur='room';const s=R.st;
- const key=s?s.ph+':'+(s.i===undefined?'':s.i)+(s.ph==='set'?':'+s.k+':'+R.pl.length:''):'w';
+ const key=s?s.ph+':'+(s.i===undefined?'':s.i)+(s.ph==='set'?':'+s.k+':'+R.pl.length:s.ph==='q'?':'+s.t0:''):'w';
  if(!force&&key===R.key&&s&&s.ph==='q')return rLight();
  const changed=key!==R.key;if(changed&&s&&s.ph==='q')R.my=null;R.key=key;
  app.innerHTML=`<div class="rm${R.screen?' rtv':' rph'}">${R.review?`<p class="review-connection" id="review-connection" role="status" ${reviewConnection==='connected'?'hidden':''}>${reviewWords().reconnect}</p>`:''}${R.screen?rTv():rPhone()}</div>`;if(R.review&&R.screen&&s&&s.ph==='set')reviewQR();rTick();
@@ -2694,7 +2705,7 @@ function rTick(){const s=R&&R.st;if(!s||(s.ph!=='q'&&s.ph!=='go'))return;const l
 setInterval(rTick,200);
 function rStripIn(){const s=R.st||{},rev=s.ph==='rev'||s.ph==='end';const list=rev?rRank():R.pl.map(p=>({...p,col:rCol(p.id),score:(s.sc||{})[p.id]||0}));
  return list.map(p=>{const on=s.ph==='q'?!!(s.a&&s.a[p.id]):s.ph==='set'||rev;const g=s.ph==='rev'&&s.g&&s.g[p.id];
-  return `<span class="rp${on?' on':''}" style="--c:${p.col}"><i></i>${s.lead===p.id&&s.ph==='set'?'👑 ':''}${esc(p.name)}${s.ph!=='set'?`<b>${num(p.score)}</b>`:''}${g&&g.p?`<em>+${num(g.p)}</em>`:''}</span>`}).join('')||`<span class="sub">${RU().noPl}</span>`}
+  return `<span class="rp${on?' on':''}" style="--c:${p.col}"><i></i>${s.lead===p.id&&s.ph==='set'?'👑 ':''}${esc(p.name)}${s.ph!=='set'?`<b>${num(p.score)}</b>`:''}${g&&g.p?`<em>+${num(g.p)}</em>`:''}</span>`}).join('')||`<span class="sub">${!R.review&&rTvRoom()?reviewWords().nativeEmpty:RU().noPl}</span>`}
 const rStrip=()=>`<div class="rpl" id="rpl" aria-live="polite">${rStripIn()}</div>`;
 function rSetup(){const s=R.st,u=U(),r=RU(),pk=s.src.startsWith('pk_');
  return `<div class="panel"><h3>${r.topic}</h3><div class="seg" id="rsrc">${rSrcs().map(x=>{const p=PACKS.find(y=>y.id===x);return `<button data-rs="${x}" aria-pressed="${s.src===x}">${p?p.ic+' ':''}${esc(rSrcName(x))}</button>`}).join('')}</div></div>
@@ -2730,28 +2741,28 @@ function rEnd(){const u=U(),r=RU(),s=rRank();if(!s.length)return `<div class="ce
  ${rIsLead()?`<button class="btn" id="ragain">${r.again}</button>`:''}</div>`}
 function rTv(){const s=R.st,u=U(),r=RU();
  if(!s)return `<div class="center hand"><p class="sub">${r.wait}</p></div>`;
- if(R.review&&s.ph==='set'){
+ if(rTvRoom()&&s.ph==='set'){
   const w=reviewWords();
   return `<div class="top"><button class="ib" id="review-leave">${w.close}</button>${langSw()}<div class="sp"></div>${soundBtn()}</div>
-  <h2 class="sec">${w.title}</h2><div class="review-room-lobby"><div class="review-room-join">
-   <p>${w.scan}</p><div id="review-qr" aria-label="${w.scan}"></div><p>${w.code}</p><strong class="review-room-code">${esc(R.code)}</strong><p class="review-room-link">${w.manual}<br><b>${esc(location.host)}</b></p>
-  </div><div class="review-room-panel"><div class="panel"><h3>${w.players} (${R.pl.length}/8)</h3>${rStrip()}</div>
+  <h2 class="sec">${w.title}</h2><div class="review-room-lobby${R.review?'':' native-room-lobby'}"><div class="review-room-join">
+   ${R.review?`<p>${w.scan}</p><div id="review-qr" aria-label="${w.scan}"></div><p>${w.code}</p><strong class="review-room-code">${esc(R.code)}</strong><p class="review-room-link">${w.manual}<br><b>${esc(location.host)}</b></p>`:`<p>${w.code}</p><strong class="review-room-code">${esc(R.code)}</strong><p>${w.nativeHint}</p>`}
+  </div><div class="review-room-panel"><div class="panel"><h3>${w.players} (${R.pl.length}${R.review?'/8':''})</h3>${rStrip()}</div>
    <p class="chip c">${esc(rSrcName(s.src))} · ${u.qCount(s.n)}</p>${rGo()}
    <button class="btn g" id="review-settings" aria-expanded="${R.settings}">${R.settings?w.hideSettings:w.settings}</button>
   </div></div>${R.settings?`<div class="review-room-options">${rSetup()}</div>`:''}`;
  }
  if(s.ph==='set')return `${topbar(false)}<h2 class="sec">${r.title}</h2><div class="rsetg"><div>${rSetup()}</div><div><div class="panel"><h3>${r.players} (${R.pl.length})</h3>${rStrip()}</div><p class="sub">${r.setHint}</p>${rGo()}</div></div>`;
  if(s.ph==='go')return `<div class="center hand"><p class="sub">${esc(rSrcName(s.src))} · ${u.qCount(s.n)}</p><div class="cnt pop" id="rcnt">3</div><p class="sub">${r.phones}</p></div>`;
- if(s.ph==='end')return (R.review?`<div class="top"><button class="ib" id="review-leave">${reviewWords().close}</button><div class="sp"></div></div>`:'')+rEnd();
+ if(s.ph==='end')return (rTvRoom()?`<div class="top"><button class="ib" id="review-leave">${reviewWords().close}</button>${langSw()}<div class="sp"></div></div>`:'')+rEnd();
  const q=rq(s.qs[s.i]),rev=s.ph==='rev';
  return `<div class="qhead"><span class="chip c">${esc(q.lab||u.C[q.c])}</span>${q.lab?'':`<span class="chip">${'★'.repeat(q.d)}</span>`}<div class="sp"></div>${rev?'':`<span class="chip">${r.answered}: <b id="rcount">${Object.keys(s.a).length}/${R.pl.length}</b></span><span class="tbig" id="tn">${s.T}</span>`}</div>
  <div class="bar" id="bar"${rev?' style="visibility:hidden"':''}><i></i></div>${qCard(q,s.i+1,s.n)}
  ${q.c==='yr'?rYr(q,s,rev,false):rOpts(q,s,rev,false)}${rev?rRev(q,s):`<p class="sub rmsg">📱 ${r.phones}</p>`}${rStrip()}`}
 function rPhone(){const s=R.st,u=U(),r=RU(),mi=R.pl.findIndex(p=>p.id===R.me),me=R.pl[mi]||{name:''},col=rCol(R.me);
- const head=`<div class="top">${R.review?`<button class="ib" id="review-leave">${reviewWords().leave}</button>`:''}${langSw()}<div class="sp"></div>${me.name?`<span class="chip rme" style="background:${col}">${esc(me.name)}</span>`:''}${s&&s.sc&&s.ph!=='set'?`<span class="chip">${num(s.sc[R.me]||0)} ${u.pts}</span>`:''}</div>`;
+ const head=`<div class="top">${rTvRoom()?`<button class="ib" id="review-leave">${reviewWords().leave}</button>`:''}${langSw()}<div class="sp"></div>${me.name?`<span class="chip rme" style="background:${col}">${esc(me.name)}</span>`:''}${s&&s.sc&&s.ph!=='set'?`<span class="chip">${num(s.sc[R.me]||0)} ${u.pts}</span>`:''}</div>`;
  if(!s)return head+`<div class="center hand"><p class="sub">${r.wait}</p></div>`;
  if(s.ph==='set'){const ld=R.pl.find(p=>p.id===s.lead);
-  if(R.review)return head+`<div class="center hand"><div class="who pop" style="color:${col}">${esc(me.name)}</div><p class="chip c">${reviewWords().code} ${esc(R.code)}</p><p class="sub">${reviewWords().wait}</p><p class="chip">${esc(rSrcName(s.src))} · ${u.qCount(s.n)}</p></div>`;
+  if(rTvRoom()&&!R.host)return head+`<div class="center hand"><div class="who pop" style="color:${col}">${esc(me.name)}</div><p class="chip c">${reviewWords().code} ${esc(R.code)}</p><p class="sub">${reviewWords().wait}</p><p class="chip">${esc(rSrcName(s.src))} · ${u.qCount(s.n)}</p></div>`;
   if(!rIsLead())return head+`<div class="center hand"><div class="who pop" style="color:${col}">${esc(me.name)}</div><p class="sub">${r.waitLead(ld?'👑 '+esc(ld.name):'')}</p><p class="chip c">${esc(rSrcName(s.src))} · ${u.qCount(s.n)}</p></div>`;
   return head+`<h2 class="sec">${r.title}</h2><p class="chip c rlead">👑 ${r.youLead}</p>${rSetup()}`}
  if(s.ph==='go')return head+`<div class="center hand"><div class="who pop" style="color:${col}">${esc(me.name)}</div><div class="cnt pop" id="rcnt">3</div><p class="sub">${r.ready}</p></div>`;
@@ -2759,8 +2770,12 @@ function rPhone(){const s=R.st,u=U(),r=RU(),mi=R.pl.findIndex(p=>p.id===R.me),me
  const q=rq(s.qs[s.i]),rev=s.ph==='rev',mine=s.a[R.me]||R.my;
  return head+`<div class="qhead"><span class="chip c">${esc(q.lab||u.C[q.c])}</span><div class="sp"></div>${rev?'':`<span class="tbig" id="tn">${s.T}</span>`}</div>
  <div class="bar" id="bar"${rev?' style="visibility:hidden"':''}><i></i></div>${qCard(q,s.i+1,s.n)}
- ${q.c==='yr'?rYr(q,s,rev,true):rOpts(q,s,rev,true)}${rev?rRev(q,s):mine?`<p class="sub rmsg">${R.review&&R.my&&R.my.pending?reviewWords().sending:'✓ '+r.sent}</p>`:''}`}
-function roomMembers(rm){if(!rm||!R)return;const was=R.host;R.pl=rm.players||[];R.host=!!rm.isHost;R.screen=!!rm.isScreen;if(R.host&&!was){if(R.st)rSched();else rNew()}else if(R.host&&rLeadFix())return rPub();if(R.st&&R.st.ph!=='set'&&R.st.ph!=='end')rLight();else rDraw()}
+ ${q.c==='yr'?rYr(q,s,rev,true):rOpts(q,s,rev,true)}${rev?rRev(q,s):mine?`<p class="sub rmsg">${R.my&&R.my.pending?reviewWords().sending:'✓ '+r.sent}</p>`:''}`}
+function roomMembers(rm){if(!rm||!R||rm.code&&R.code&&rm.code!==R.code)return;const was=R.host;R.pl=rm.players||[];R.host=!!rm.isHost;R.screen=!!rm.isScreen;
+ if(!R.review&&rm.code)R.code=rm.code;if(R.screen)R.tvRoom=true;
+ if(R.host&&!was){if(R.st){rLeadFix();rPub();rSched()}else rNew()}else if(R.host&&rLeadFix())return rPub();
+ if(!R.review&&R.host&&rTvRoom()&&R.st){rPub();rSched();return}
+ if(R.st&&R.st.ph!=='set'&&R.st.ph!=='end')rLight();else rDraw()}
 if(FT){try{FT.on('room',roomMembers);
  FT.on('roomState',rOnState);
  FT.on('roomAction',m=>{if(R&&R.host&&m)rAct(m.from,m.data)})}catch(e){}}
@@ -2928,7 +2943,7 @@ if(TV){
    const handled=()=>{e.preventDefault();e.stopImmediatePropagation()};
    if(e.repeat){handled();return}
    if($('#review-room-exit')){handled();$('#review-room-exit').remove();rDraw(true);return}
-   if(R&&R.review&&cur==='room'){handled();return askReviewExit()}
+   if(R&&rTvRoom()&&cur==='room'){handled();return askReviewExit()}
    if(pauseEl()){handled();return resume()}
    if((cur==='play'||cur==='melody'&&window._M)&&!document.querySelector('.cnt')&&!document.querySelector('#helpok')){handled();return pause()}
    const b=cur==='play'?null:document.querySelector('.top [data-go="home"],.top [data-go="solo"],#ecancel');

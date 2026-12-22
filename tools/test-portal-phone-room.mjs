@@ -8,10 +8,22 @@ const portal=new URL(process.argv[2]||stage).origin,expected=process.env.RELEASE
 const local=process.env.FUNTECH_LOCAL_GAME_DIR?resolve(process.env.FUNTECH_LOCAL_GAME_DIR):null;
 assert([stage,prod].includes(portal));assert(!local||portal===stage);
 if(portal===prod)assert(process.argv.includes('--production')&&/^[a-f0-9]{40}$/.test(expected||''),'Production requires exact RELEASE_COMMIT and --production');
-const card=await fetch(portal+'/api/v1/games/zerek',{headers:{'user-agent':'funtech-ci','cache-control':'no-cache'},signal:AbortSignal.timeout(15000)});assert(card.ok);
-const {game}=await card.json();assert.equal(game.id,'zerek');assert.equal(game.status,'published');assert.equal(game.portalRooms,true);assert.equal(game.maxPlayers,8);if(expected)assert.equal(game.sourceCommit,expected);
-const origin=new URL(game.playUrl).origin;assert.equal(origin,portal===stage?'https://stage-zerek.funtech.kz':'https://zerek.funtech.kz');
-const marker=await fetch(origin+'/funtech-release.json',{headers:{'cache-control':'no-cache'}});assert(marker.ok);assert.equal((await marker.json()).commit,game.sourceCommit);
+const cardURL=new URL('/api/v1/games/zerek',portal);
+if(expected)cardURL.searchParams.set('release',expected);
+let game,origin,last;
+for(let attempt=0;attempt<12;attempt++){
+ try{
+  const card=await fetch(cardURL,{headers:{'user-agent':'funtech-ci','cache-control':'no-cache'},signal:AbortSignal.timeout(15000)});
+  assert(card.ok,`Catalog HTTP ${card.status}`);
+  ({game}=await card.json());assert.equal(game.id,'zerek');assert.equal(game.status,'published');assert.equal(game.portalRooms,true);assert.equal(game.maxPlayers,8);
+  if(expected)assert.equal(game.sourceCommit,expected,'Publisher has not activated the requested commit');
+  origin=new URL(game.playUrl).origin;assert.equal(origin,portal===stage?'https://stage-zerek.funtech.kz':'https://zerek.funtech.kz');
+  const marker=await fetch(origin+'/funtech-release.json',{headers:{'cache-control':'no-cache','user-agent':'funtech-ci'},signal:AbortSignal.timeout(15000)});
+  assert(marker.ok);assert.equal((await marker.json()).commit,game.sourceCommit,'Public game build differs from Publisher');
+  last=null;break;
+ }catch(error){last=error;if(attempt<11)await new Promise(resolve=>setTimeout(resolve,5000))}
+}
+if(last)throw last;
 const out=process.env.FUNTECH_SCREENSHOTS;if(out)mkdirSync(out,{recursive:true});
 const browser=await chromium.launch({headless:true,...(process.env.FUNTECH_CHROME?{executablePath:process.env.FUNTECH_CHROME}:{})});
 const pages=[],errors=[],names=['Smoke A','Smoke B','Smoke C'],languages=['kk','ru','en'];let state,roster,code,passed=false;

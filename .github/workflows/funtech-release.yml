@@ -76,6 +76,9 @@ jobs:
       - name: Verify staging TV room and phone controllers
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && inputs.target != 'rollback'
         run: node tools/test-portal-phone-room.mjs https://funtech-staging.7601978.workers.dev
+      - name: Verify staging mobile phone host and guests
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && inputs.target != 'rollback'
+        run: node tools/test-native-mobile-phone-room.mjs https://funtech-staging.7601978.workers.dev
       - name: Record production deployment
         id: previous
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && inputs.target != 'staging'
@@ -100,6 +103,9 @@ jobs:
       - name: Verify production TV room and phone controllers
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && inputs.target != 'staging' && inputs.target != 'rollback'
         run: node tools/test-portal-phone-room.mjs https://funtech.kz --production
+      - name: Verify production mobile phone host and guests
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && inputs.target != 'staging' && inputs.target != 'rollback'
+        run: node tools/test-native-mobile-phone-room.mjs https://funtech.kz --production
       - name: Return to previous source if production verification failed
         if: failure() && steps.previous.outcome == 'success' && steps.production.outcome != 'skipped'
         env:

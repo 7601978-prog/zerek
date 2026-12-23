@@ -69,7 +69,7 @@ try{
   const start=solo.locator('[data-go="tvquick"]');await start.waitFor();
   await start.focus();await tv.keyboard.press('Enter');
   const answer=solo.locator('[data-a="0"]');await answer.waitFor();
-  await question(solo,0);await tv.waitForTimeout(500);await answer.focus();await tv.keyboard.press('Enter');
+  await question(solo,0);await tv.waitForTimeout(800);await answer.focus();await tv.keyboard.press('Enter');
   await solo.locator('#next').waitFor();
   assert.equal(implicitRoomCreates,0,'TV remote tile must not create a generic room');
   await shot(tv,'remote-solo');

@@ -62,6 +62,8 @@ try {
     const intro = page.getByRole("button", { name: /понятно, начинаем/i });
     if (await intro.isVisible()) await intro.click();
     await page.locator(".ans button").first().waitFor({ state: "visible" });
+    // The game ignores answers during the first 0.7 s of a question.
+    await page.waitForTimeout(800);
     await page.locator(".ans button").first().click();
     const next = page.locator("#next");
     await next.waitFor({ state: "visible" });

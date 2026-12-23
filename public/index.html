@@ -302,8 +302,11 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .a .k{background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:50%}
 .a0{background:var(--sky)}.a1{background:var(--sun);color:var(--ink)}.a2{background:var(--pink)}.a3{background:var(--grn)}
 .a1 .k{color:var(--ink)}
-.a.dim{opacity:.35;filter:grayscale(.8);box-shadow:none}
-.a.ok{outline:none;box-shadow:0 0 0 4px #fff,0 0 0 7px var(--ink),6px 6px 0 7px var(--ink)}
+.a.dim{background:#dcd6e2;color:#4a4254;opacity:1;filter:none;box-shadow:none}
+.a.sel{background:#fff;color:var(--ink)}
+/* The colour repeats the verdict: green is right, red is the wrong choice, everything else is grey. */
+.a.ok{background:#1fd39a;color:var(--ink);opacity:1;outline:none;box-shadow:0 0 0 4px #fff,0 0 0 7px var(--ink),6px 6px 0 7px var(--ink)}
+.a.bad{background:#ff5a4e;color:var(--ink)}
 .life button{background:#fff;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);color:var(--ink)}
 .life button[disabled]{box-shadow:none;opacity:.4}
 /* ответ верно/неверно */
@@ -618,7 +621,34 @@ html:not([data-ft-device=tv]) #app:has(> .qcard) .life button { min-height:44px;
  html:not([data-ft-device=tv]) #app:has(> .qcard) .emo { font-size:26px; }
 }
 
-html:not([data-ft-device=tv]) #app:has(>.qcard) .a span:last-child {min-width:0;overflow-wrap:anywhere;}
+html:not([data-ft-device=tv]) #app:has(>.qcard) .a span:last-child {min-width:0;overflow-wrap:break-word;}
+/* Words stay whole: long ones get a smaller size, not a line break in the middle. */
+html:not([data-ft-device=tv]) .ans.w11 .a { font-size:16px !important; gap:8px; }
+html:not([data-ft-device=tv]) .ans.w14 .a { font-size:14px !important; gap:6px; }
+@media(max-width:420px) { .yrow { flex-wrap:wrap; } .yrow .yv { order:-1; flex:1 0 100%; } .yrow .ib { flex:1 1 0; min-width:48px; } }
+@media(max-width:350px) { .menu .tile { padding-left:8px; padding-right:8px; } .menu .tile b,.two .bigt b { font-size:15px !important; overflow-wrap:break-word; letter-spacing:-.02em; } }
+/* The mark sits on the corner, so it does not take width from the answer. */
+html:not([data-ft-device=tv]) .a { position:relative; }
+html:not([data-ft-device=tv]) .a.ok::after,html:not([data-ft-device=tv]) .a.bad::after { position:absolute; top:-10px; right:-6px; width:26px; height:26px; margin:0; display:flex; align-items:center; justify-content:center; font-size:16px; line-height:1; background:#fff; color:var(--ink); border:2px solid var(--ink); border-radius:50%; z-index:1; }
+@media(max-width:600px) { .hero .poster { justify-self:center; width:min(100%,320px); } }
+@media(orientation:portrait) and (max-width:440px) and (max-height:680px) { .hero .poster { width:192px; } }
+/* On a phone held sideways the verdict covers the question column, so all four answers stay in sight. */
+@media(orientation:landscape) and (max-height:620px) {
+ html:not([data-ft-device=tv]) .fb { inset:auto auto 0 0; width:40vw; max-height:calc(100vh - 60px); max-height:calc(100dvh - 60px); overflow:auto; padding:12px 14px calc(12px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left)); border-right:4px solid var(--ink); border-radius:0 18px 0 0; }
+ html:not([data-ft-device=tv]) .fb .in { gap:6px 10px; }
+ html:not([data-ft-device=tv]) .fb h3 { font-size:22px; }
+ html:not([data-ft-device=tv]) .fb .go { margin-left:0; flex-basis:100%; min-height:44px; padding:8px 16px; order:9; }
+ html:not([data-ft-device=tv]) .fb p { font-size:14px; line-height:1.3; }
+}
+@media(orientation:landscape) and (max-height:620px) and (max-width:760px) {
+ html:not([data-ft-device=tv]) #app:has(> .qcard) { grid-template-columns:minmax(0,1fr) minmax(0,1.8fr); }
+ html:not([data-ft-device=tv]) #app:has(> .qcard) .a { font-size:15px; gap:7px; }
+ html:not([data-ft-device=tv]) #app:has(> .qcard) .a .k { width:30px; height:30px; font-size:15px; }
+ html:not([data-ft-device=tv]) .ans.w11 .a { font-size:14px !important; }
+ html:not([data-ft-device=tv]) .ans.w14 .a { font-size:13px !important; }
+ html:not([data-ft-device=tv]) .fb { width:36vw; }
+}
+.resume { width:100%; min-height:0 !important; margin-bottom:12px; padding:12px 16px !important; }
 html:not([data-ft-device=tv]) #app:has(>.qcard) .a .k {flex-shrink:0;}
 @media(orientation:landscape) and (max-height:620px) { html:not([data-ft-device=tv]) #app:has(>.qcard) .a {font-size:clamp(14px,2.7vw,20px);} }
 
@@ -709,7 +739,7 @@ muz|2|«Көзімнің қарасы» әнінің авторы кім?|Аба
 muz|3|Ақан серінің әнге айналған атақты тұлпары?|Құлагер|Тайбурыл|Тарлан|Байшұбар|Тайбурыл — Қобыланды батырдың тұлпары.
 muz|3|«Ана бұйрығы» күйінің авторы?|Дина Нұрпейісова|Құрманғазы|Тәттімбет|Қазанғап|Дина — Құрманғазының шәкірті.
 muz|3|«Көкейкесті» күйінің авторы?|Тәттімбет|Дина Нұрпейісова|Сүгір|Құрманғазы|Тәттімбет — шертпе күйдің шебері.
-muz|3|«Отырар сазы» оркестрінің негізін кім қалаған?|Нұрғиса Тілендиев|Шәмші Қалдаяқов|Ахмет Жұбанов|Дина Нұрпейісова|Оркестр 1981 жылы құрылған.
+muz|3|«Отырар сазы» оркестрінің негізін кім қалаған?|Нұрғиса Тілендиев|Шәмші Қалдаяқов|Ахмет Жұбанов|Дина Нұрпейісова|Нұрғиса Тілендиев — композитор, дирижёр әрі домбырашы.
 muz|3|«Қазақ вальсінің королі» деп кімді атайды?|Шәмші Қалдаяқов|Нұрғиса Тілендиев|Ахмет Жұбанов|Мұқағали Мақатаев|
 muz|3|«Елім-ай» әні қай тарихи кезеңмен байланысты?|Ақтабан шұбырынды|Ұлы Отан соғысы|Желтоқсан оқиғасы|Тәуелсіздік алу|Жоңғар шапқыншылығы кезіндегі қасірет туралы ән.
 muz|3|Құрманғазы атындағы ұлт аспаптар оркестрін кім құрған?|Ахмет Жұбанов|Нұрғиса Тілендиев|Шәмші Қалдаяқов|Абай|Оркестр 1934 жылы құрылған.
@@ -781,7 +811,7 @@ kz|3|Тоғызқұмалақта әр ойыншыда неше отау бар
 kz|3|Шарын шатқалын көбіне қай әйгілі каньонның «інісі» дейді?|Ұлы каньон (АҚШ)|Колка|Фиш-Ривер|Тара|
 kz|3|Қазақстан аумағынан ағатын ең ұзын өзен?|Ертіс|Іле|Сырдария|Есіл|
 kz|3|2012 жылғы Лондон Олимпиадасында үштік секіруден чемпион болған кім?|Ольга Рыпакова|Зульфия Чиншанло|Илья Ильин|Серік Сәпиев|
-kz|3|Астана 1997 жылға дейін қалай аталған? (бір атауы)|Ақмола|Ақтау|Ақсу|Ақтөбе|Қала Целиноград, Ақмола, Астана, Нұр-Сұлтан деп те аталған.
+kz|3|Астана 1998 жылға дейін қалай аталған? (бір атауы)|Ақмола|Ақтау|Ақсу|Ақтөбе|Қала Целиноград, Ақмола, Астана, Нұр-Сұлтан деп те аталған.
 sal|1|Киіз үйдің төбесіндегі дөңгелек бөлігі?|Шаңырақ|Уық|Кереге|Есік|
 sal|1|Наурыз көже неше дәмнен тұрады?|7|3|5|12|
 sal|1|Тойда басқа шашылатын тәттілер мен тиындар?|Шашу|Сүйінші|Байғазы|Көрімдік|
@@ -891,7 +921,7 @@ muz|2|Кто автор песни «Көзімнің қарасы»?|Абай �
 muz|3|Как звали знаменитого скакуна Акана сери, ставшего песней?|Кулагер|Тайбурыл|Тарлан|Байшубар|Тайбурыл — конь батыра Кобыланды.
 muz|3|Кто автор кюя «Ана бұйрығы»?|Дина Нурпеисова|Курмангазы|Таттимбет|Казангап|Дина — ученица Курмангазы.
 muz|3|Кто автор кюя «Көкейкесті»?|Таттимбет|Дина Нурпеисова|Сугир|Курмангазы|Таттимбет — мастер кюев шертпе.
-muz|3|Кто основал оркестр «Отырар сазы»?|Нургиса Тлендиев|Шамши Калдаяков|Ахмет Жубанов|Дина Нурпеисова|Оркестр создан в 1981 году.
+muz|3|Кто основал оркестр «Отырар сазы»?|Нургиса Тлендиев|Шамши Калдаяков|Ахмет Жубанов|Дина Нурпеисова|Нургиса Тлендиев — композитор, дирижёр и домбрист.
 muz|3|Кого называют «королём казахского вальса»?|Шамши Калдаяков|Нургиса Тлендиев|Ахмет Жубанов|Мукагали Макатаев|
 muz|3|С каким историческим периодом связана песня «Елім-ай»?|Актабан шубырынды|Великая Отечественная война|Декабрьские события|Обретение независимости|Песня о бедствии времён джунгарского нашествия.
 muz|3|Кто создал оркестр народных инструментов имени Курмангазы?|Ахмет Жубанов|Нургиса Тлендиев|Шамши Калдаяков|Абай|Оркестр создан в 1934 году.
@@ -944,7 +974,7 @@ kz|1|Какой город самый населённый?|Алматы|Аст�
 kz|1|Национальная валюта Казахстана?|Тенге|Сом|Рубль|Манат|Тенге ввели 15 ноября 1993 года.
 kz|1|Когда отмечают День независимости?|16 декабря|22 марта|1 мая|30 августа|
 kz|1|Знаменитый высокогорный каток в Алматы?|Медеу|Шымбулак|Коктобе|Бурабай|
-kz|1|Какая птица на флаге Казахстана?|Беркут (степной орёл)|Лебедь|Ласточка|Сова|
+kz|1|Какая птица на флаге Казахстана?|Беркут|Лебедь|Ласточка|Сова|
 kz|1|С какого космодрома полетел Гагарин?|Байконур|Канаверал|Плесецк|Восточный|
 kz|1|Каким видом спорта прославился Геннадий Головкин?|Бокс|Футбол|Теннис|Шахматы|
 kz|2|Самая высокая вершина Казахстана?|Хан-Тенгри|Эверест|Белуха|Талгар|Высота Хан-Тенгри около 7000 метров.
@@ -963,7 +993,7 @@ kz|3|Сколько лунок у каждого игрока в тогызку�
 kz|3|«Младшим братом» какого каньона называют Чарын?|Большой каньон (США)|Колка|Фиш-Ривер|Тара|
 kz|3|Самая длинная река, текущая по Казахстану?|Иртыш|Или|Сырдарья|Ишим|
 kz|3|Кто стал олимпийской чемпионкой по тройному прыжку в Лондоне-2012?|Ольга Рыпакова|Зульфия Чиншанло|Илья Ильин|Серик Сапиев|
-kz|3|Как называлась Астана до 1997 года? (одно из названий)|Акмола|Актау|Аксу|Актобе|Город назывался также Целиноград, Акмола, Астана, Нур-Султан.
+kz|3|Как называлась Астана до 1998 года? (одно из названий)|Акмола|Актау|Аксу|Актобе|Город назывался также Целиноград, Акмола, Астана, Нур-Султан.
 sal|1|Как называется круглая верхушка юрты?|Шанырак|Уык|Кереге|Дверь|
 sal|1|Из скольких ингредиентов состоит наурыз-коже?|7|3|5|12|
 sal|1|Как называются сладости и монеты, которые осыпают на празднике?|Шашу|Суюнши|Байгазы|Коримдик|
@@ -1073,7 +1103,7 @@ muz|2|Who wrote the song «Kozimnin karasy»?|Abai Kunanbaiuly|Birzhan Sal|Akan 
 muz|3|What was the name of Akan Seri's famous horse that became a song?|Kulager|Taiburyl|Tarlan|Baishubar|Taiburyl was the horse of the hero Kobylandy.
 muz|3|Who composed the kuy «Ana buiyrygy»?|Dina Nurpeisova|Kurmangazy|Tattimbet|Kazangap|Dina was a student of Kurmangazy.
 muz|3|Who composed the kuy «Kokeikesti»?|Tattimbet|Dina Nurpeisova|Sugir|Kurmangazy|Tattimbet was a master of shertpe kuys.
-muz|3|Who founded the «Otyrar Sazy» orchestra?|Nurgisa Tlendiyev|Shamshi Kaldayakov|Akhmet Zhubanov|Dina Nurpeisova|The orchestra was founded in 1981.
+muz|3|Who founded the «Otyrar Sazy» orchestra?|Nurgisa Tlendiyev|Shamshi Kaldayakov|Akhmet Zhubanov|Dina Nurpeisova|Nurgisa Tlendiyev was a composer, conductor and dombra player.
 muz|3|Who is called «the king of the Kazakh waltz»?|Shamshi Kaldayakov|Nurgisa Tlendiyev|Akhmet Zhubanov|Mukagali Makatayev|
 muz|3|Which period of history is the song «Elim-ai» about?|Aktaban Shubyryndy|World War II|December 1986 events|Independence|A song about the tragedy of the Dzungar invasion.
 muz|3|Who created the Kurmangazy folk instruments orchestra?|Akhmet Zhubanov|Nurgisa Tlendiyev|Shamshi Kaldayakov|Abai|The orchestra was founded in 1934.
@@ -1145,7 +1175,7 @@ kz|3|How many pits does each player have in togyzkumalak?|9|7|12|5|
 kz|3|Charyn Canyon is called the «little brother» of which canyon?|Grand Canyon (USA)|Colca|Fish River|Tara|
 kz|3|The longest river flowing through Kazakhstan?|Irtysh|Ili|Syr Darya|Ishim|
 kz|3|Who won Olympic gold in the triple jump in London 2012?|Olga Rypakova|Zulfiya Chinshanlo|Ilya Ilyin|Serik Sapiyev|
-kz|3|What was Astana called before 1997? (one of its names)|Akmola|Aktau|Aksu|Aktobe|The city was also called Tselinograd, Akmola, Astana and Nur-Sultan.
+kz|3|What was Astana called before 1998? (one of its names)|Akmola|Aktau|Aksu|Aktobe|The city was also called Tselinograd, Akmola, Astana and Nur-Sultan.
 sal|1|What is the round top of a yurt called?|Shanyrak|Uyk|Kerege|Door|
 sal|1|How many ingredients go into Nauryz kozhe?|7|3|5|12|
 sal|1|Sweets and coins showered on people at a celebration?|Shashu|Suiinshi|Baigazy|Korimdik|
@@ -1315,7 +1345,7 @@ my|2|Димаш «Singer» шоуында орындап, танылған фр�
 my|2|Ержан Максим 2019 жылы балалар «Евровидениесінде» нешінші орын алды?|2-орын|1-орын|5-орын|10-орын|Әні — «Арманыңнан қалма».
 my|2|Данэлия Төлешова 2018 жылы балалар «Евровидениесінде» қай әнді орындады?|«Өзіңе сен»|«Арманыңнан қалма»|«Forever»|«Жер-Ана»|Бұл Қазақстанның балалар «Евровидениесіне» алғашқы қатысуы болды.
 my|2|«А'Студио» тобының алғашқы атауы қандай болған?|«Алма-Ата Студио»|«Астана Студио»|«Арал Студио»|«Алтай Студио»|Топ 1982 жылы құрылған.
-my|2|«А'Студио» тобының алғашқы әншісі кім болған?|Батырхан Шүкенов|Димаш Құдайберген|Кети Топурия|Скриптонит|Батырхан 2000 жылы жеке шығармашылыққа кетті.
+my|2|«А'Студио» тобының «Джулия» әнін кім айтқан?|Батырхан Шүкенов|Димаш Құдайберген|Кети Топурия|Скриптонит|Батырхан 2000 жылы жеке шығармашылыққа кетті.
 my|2|Скриптонит қай облыста туған?|Павлодар облысы|Маңғыстау облысы|Түркістан облысы|Атырау облысы|
 my|3|Кети Топурия «А'Студиомен» шығарған алғашқы хиттердің бірі?|«Улетаю»|«Айыптама»|«Roses»|«Өзіңе сен»|Кети топқа 2004 жылы келді.
 my|3|«Дос-Мұқасан» ансамблін кімдер құрды?|Алматы политехникалық институтының студенттері|Консерватория ұстаздары|Мектеп оқушылары|Әскери оркестр музыканттары|
@@ -1334,7 +1364,7 @@ my|2|Какую французскую песню Димаш спел в шоу 
 my|2|Какое место занял Ержан Максим на детском «Евровидении» 2019 года?|2-е|1-е|5-е|10-е|Песня — «Арманыңнан қалма».
 my|2|Какую песню Данэлия Тулешова спела на детском «Евровидении» 2018 года?|«Өзіңе сен»|«Арманыңнан қалма»|«Forever»|«Жер-Ана»|Это было первое участие Казахстана в детском «Евровидении».
 my|2|Как изначально называлась группа «А'Студио»?|«Алма-Ата Студио»|«Астана Студио»|«Арал Студио»|«Алтай Студио»|Группа создана в 1982 году.
-my|2|Кто был первым солистом группы «А'Студио»?|Батырхан Шукенов|Димаш Кудайберген|Кети Топурия|Скриптонит|В 2000 году Батырхан ушёл в сольную карьеру.
+my|2|Кто пел хит «Джулия» группы «А'Студио»?|Батырхан Шукенов|Димаш Кудайберген|Кети Топурия|Скриптонит|В 2000 году Батырхан ушёл в сольную карьеру.
 my|2|В какой области родился Скриптонит?|Павлодарская|Мангистауская|Туркестанская|Атырауская|
 my|3|Один из первых хитов Кети Топурии с «А'Студио»?|«Улетаю»|«Айыптама»|«Roses»|«Өзіңе сен»|Кети пришла в группу в 2004 году.
 my|3|Кто создал ансамбль «Дос-Мукасан»?|Студенты Алма-Атинского политехнического института|Преподаватели консерватории|Школьники|Музыканты военного оркестра|
@@ -1353,7 +1383,7 @@ my|2|Which French song made Dimash famous on the show «Singer»?|«S.O.S d'un t
 my|2|What place did Yerzhan Maxim take at Junior Eurovision 2019?|2nd|1st|5th|10th|His song was «Armanyńnan qalma».
 my|2|Which song did Daneliya Tuleshova sing at Junior Eurovision 2018?|«Òzińe sen»|«Armanyńnan qalma»|«Forever»|«Jer-Ana»|It was Kazakhstan's first time at Junior Eurovision.
 my|2|What was A'Studio originally called?|Alma-Ata Studio|Astana Studio|Aral Studio|Altai Studio|The band was formed in 1982.
-my|2|Who was A'Studio's first lead singer?|Batyrkhan Shukenov|Dimash Qudaibergen|Keti Topuria|Skryptonite|Batyrkhan went solo in 2000.
+my|2|Who sang A'Studio's hit «Julia»?|Batyrkhan Shukenov|Dimash Qudaibergen|Keti Topuria|Skryptonite|Batyrkhan went solo in 2000.
 my|2|In which region of Kazakhstan was Skryptonite born?|Pavlodar Region|Mangystau Region|Turkistan Region|Atyrau Region|
 my|3|One of Keti Topuria's first hits with A'Studio?|«Uletayu»|«Aiyptama»|«Roses»|«Òzińe sen»|Keti joined the band in 2004.
 my|3|Who founded the band Dos-Mukasan?|Students of the Almaty Polytechnic Institute|Conservatory teachers|Schoolchildren|Military band musicians|
@@ -1573,7 +1603,7 @@ my|1|Какой зверь спит всю зиму?|Медведь|Волк|Л�
 tf|1|Хамелеон умеет менять цвет.|Ш|Он меняет цвет в зависимости от настроения и обстановки.
 my|2|Сколько сердец у осьминога?|3|1|2|8|
 my|1|Что делают пчёлы?|Мёд|Молоко|Шёлк|Ничего, кроме воска|Пчёлы делают и воск, но главное — мёд.
-my|1|Какая птица изображена на флаге Казахстана?|Степной орёл|Лебедь|Голубь|Сова|Охота с беркутом — древняя казахская традиция.
+my|1|Какая птица изображена на флаге Казахстана?|Беркут|Лебедь|Голубь|Сова|Охота с беркутом — древняя казахская традиция.
 my|2|Самая большая дикая кошка?|Тигр|Лев|Снежный барс|Рысь|`,en:`my|1|What is the fastest land animal?|Cheetah|Lion|Horse|Saiga|A cheetah can run at about 100 km/h.
 my|1|What is the largest animal on Earth?|Blue whale|Elephant|Shark|Giraffe|A blue whale can be up to 30 metres long.
 my|1|What is the tallest animal?|Giraffe|Elephant|Camel|Lion|
@@ -1592,7 +1622,7 @@ my|1|Which animal sleeps all winter?|Bear|Wolf|Fox|Hare|
 tf|1|A chameleon can change its colour.|Ш|It changes colour with its mood and surroundings.
 my|2|How many hearts does an octopus have?|3|1|2|8|
 my|1|What do bees make?|Honey|Milk|Silk|Nothing but wax|Bees also make wax, but mostly honey.
-my|1|Which bird is on the flag of Kazakhstan?|Steppe eagle|Swan|Dove|Owl|Hunting with golden eagles is an old Kazakh tradition.
+my|1|Which bird is on the flag of Kazakhstan?|Golden eagle|Swan|Dove|Owl|Hunting with golden eagles is an old Kazakh tradition.
 my|2|Which is the biggest wild cat?|Tiger|Lion|Snow leopard|Lynx|`}},
 {id:"oiyn",ic:"🏇",T:{"kk": "Ұлттық ойындар мен салт", "ru": "Игры и традиции", "en": "Games and traditions"},D:{"kk": "Асық, көкпар, той-томалақ: қазақтың ойындары мен дәстүрлері", "ru": "Асыки, кокпар, праздники: казахские игры и обычаи", "en": "Asyks, kokpar, celebrations: Kazakh games and customs"},raw:{kk:`my|1|«Асық ату» ойыны немен ойналады?|Малдың асық сүйегімен|Таспен|Доппен|Таяқпен|Асықты ертеде балалар да, үлкендер де ойнаған.
 my|2|Асық ойынында ойыншы ататын үлкен асық қалай аталады?|Сақа|Тұмар|Ұршық|Тақия|Сақаны ауыр болу үшін кейде ішіне қорғасын құйған.
@@ -1657,6 +1687,19 @@ const PACKS=PACKS_RAW.map(p=>{const pr={};LANGS.forEach(l=>pr[l]=p.raw[l].trim()
  P.qs=pr.kk.map((r,i)=>{const q={id:P.id+'_'+i,c:r[0]==='tf'?'tf':r[0]==='yr'?'yr':'my',d:+r[1],t:{}};Object.defineProperty(q,'lab',{get(){return P.title}});
   if(q.c==='tf')q.ok=r[3]==='Ш';if(q.c==='yr'){q.y=+r[3];q.min=+r[4];q.max=+r[5];q.tol=+r[6]}
   LANGS.forEach(l=>{const x=pr[l][i];q.t[l]=q.c==='tf'?{q:x[2],f:x[4]||''}:q.c==='yr'?{q:x[2],f:x[7]||''}:{q:x[2],a:x.slice(3,7),f:x[7]||''}});return q});return P});
+/* Levels, free play, blitz and rooms draw from the built-in questions and the packs together.
+   A pack question keeps its own id and label; cat says which topic it belongs to. */
+const PACK_CAT={est:'muz',kino:'kz',qala:'kz',geo:'bil',ang:'bil',oiyn:'sal',til:i=>i<6||i>13&&i<17?'kz':'maq'};
+PACKS.forEach(p=>p.qs.forEach((q,i)=>{const c=PACK_CAT[p.id.slice(3)];q.cat=q.c!=='my'?q.c:typeof c==='function'?c(i):c}));
+const BANK=QS.concat(...PACKS.map(p=>p.qs));
+/* Questions about one and the same fact: never two of them in one game. Numbers are built-in questions, strings are pack questions. */
+const SAME=[[73,156],[127,'geo_1'],[8,161],[4,143,144],[48,71,147,163,174],[89,151,164,'qala_7','qala_8','qala_14'],[74,154],[41,42,155],[81,90,'oiyn_19'],
+ [45,148,'oiyn_13'],[91,'oiyn_14'],[77,168],[76,169,'til_15'],[12,170,'est_7'],[67,167],[68,162],[82,165],[84,160],[58,145],[136,149,'geo_8'],[57,146,'ang_5'],
+ [49,70,'ang_18'],[53,'qala_1'],[64,85,'oiyn_8','oiyn_9'],[59,'oiyn_0'],[47,'oiyn_2','oiyn_3'],[56,'oiyn_4'],[69,178,'qala_4'],[177,'kino_1'],[92,'oiyn_15'],
+ [99,'oiyn_16'],[54,93,'oiyn_17'],[62,106],[157,'ang_16'],[150,'ang_4'],[130,'ang_0'],[125,'ang_11'],[138,'ang_7'],[131,'geo_3'],[128,'geo_0'],[75,159,'geo_16'],
+ [2,11,176],[166,'qala_19'],[21,'til_18'],[46,'qala_0'],[3,'est_0']];
+SAME.forEach((ids,n)=>ids.forEach(id=>{const q=typeof id==='number'?QS[id]:BANK.find(x=>x.id==='pk_'+id);q.topic='same:'+n}));
+const bankQ=id=>typeof id==='number'?QS[id]:BANK.find(q=>q.id===id);
 
 /* ============ ИНТЕРФЕЙС МӘТІНДЕРІ ============ */
 const TV=document.documentElement.getAttribute('data-ft-device')==='tv';
@@ -1804,6 +1847,10 @@ const PKT={kk:{packsT:'Тақырыптық жинақтар',hPacks:'Тіл, э
 ru:{packsT:'Тематические наборы',hPacks:'Язык, эстрада, кино, города, география, животные, игры: готовые темы',packsS:'В каждом наборе 20 вопросов. Играй один или компанией.',best:'рекорд'},
 en:{packsT:'Themed packs',hPacks:'Language, pop music, cinema, cities, geography, animals, games: ready-made topics',packsS:'Each pack has 20 questions. Play solo or with friends.',best:'best'}};
 for(const l in PKT)Object.assign(UI[l],PKT[l]);
+const NEWT={kk:{resumeT:'Жалғастыру',resumeS:(t,i,n)=>`${t} · ${i} / ${n} сұрақ`,resumeQ:'Ойын үзіліп қалды. Жалғастырамыз ба?',leaveQ:'Ойыннан шығасың ба?',leaveB:'Шығу',draftT:'Аяқталмаған жинақ',draftKept:'Жинақ «Менің жинақтарым» бөлімінде сақталды.',draftEd:'Сақталмаған өзгерістер бар',lbBad:'Бұл лақап ат жарамайды. Басқасын таңда.',hostLost:'Жүргізуші байланыста жоқ. Күте тұрыңдар, ойын өзі жалғасады.',hostNow:'Жүргізуші шықты. Енді ойынды сен жүргізесің.',hostNew:'Жүргізуші ауысты, ойын жалғасады.'},
+ru:{resumeT:'Продолжить',resumeS:(t,i,n)=>`${t} · вопрос ${i} из ${n}`,resumeQ:'Игра прервалась. Продолжим?',leaveQ:'Выйти из игры?',leaveB:'Выйти',draftT:'Незаконченный набор',draftKept:'Черновик сохранён в разделе «Мои наборы».',draftEd:'Есть несохранённые изменения',lbBad:'Такой псевдоним не подойдёт. Выбери другой.',hostLost:'Ведущий не на связи. Подождите немного, игра продолжится сама.',hostNow:'Ведущий вышел. Теперь игру ведёшь ты.',hostNew:'Ведущий сменился, игра продолжается.'},
+en:{resumeT:'Continue',resumeS:(t,i,n)=>`${t} · question ${i} of ${n}`,resumeQ:'Your game was interrupted. Carry on?',leaveQ:'Leave the game?',leaveB:'Leave',draftT:'Unfinished quiz',draftKept:'Draft saved in “My quizzes”.',draftEd:'There are unsaved changes',lbBad:'This nickname is not allowed. Choose another one.',hostLost:'The host is offline. Hold on, the game will carry on by itself.',hostNow:'The host left. You are hosting now.',hostNew:'New host, the game goes on.'}};
+for(const l in NEWT)Object.assign(UI[l],NEWT[l]);
 /* Телевизор: один пульт на всех, поэтому вместо телефона — пульт, а в «Кнопке» у каждого игрока своя стрелка */
 const TVT={kk:{soloBigS:'Сұрақтарға пультпен жалғыз жауап бересің: деңгейлерден өт, рекорд жаса.',togBigS:'Бәріне бір экран: пультті кезекпен бересіңдер немесе өз жебеңді жарыса басасыңдар.',
  mTurn:'Пульт қолдан қолға өтеді. Экранда кімнің кезегі екені жазылады: сол адам пультті алып, «Дайынмын!» басып, жауап береді.',mBuzz:'Пультті ортаға қойыңдар. Әр ойыншының өз жебесі бар. Жауабын білген адам өз жебесін бірінші басып, жауапты таңдайды. Қате жауап — минус 300 ұпай.',
@@ -1844,9 +1891,13 @@ function cleanSave(raw,def,langs){
  if(!isStr(o.lbid)||!o.lbid||!isStr(o.lbk)||!o.lbk){delete r.lbid;delete r.lbk}
  r.sets=arr(o.sets).map(set).filter(x=>x&&x.qs.length);
  const dr=obj(o.draft),ds=set(dr.set),f=obj(dr.form);
- r.draft=ds?{set:ds,form:isStr(f.q)&&isStr(f.f)&&arr(f.a).length===4&&f.a.every(isStr)?f:null}:null;
+ const okForm=f=>isStr(f.q)&&isStr(f.f)&&arr(f.a).length===4&&f.a.every(isStr)?f:null;
+ r.draft=ds?{set:ds,form:okForm(f)}:null;
+ if(o.drafts!==undefined)r.drafts=arr(o.drafts).map(x=>({set:set(obj(x).set),form:okForm(obj(obj(x).form))})).filter(x=>x.set).slice(-20);
  return r}
 /*save-check:end*/
+// First visit: the browser's own language, Kazakh when it is none of the three.
+try{const list=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language];for(const x of list){const l=String(x||'').slice(0,2).toLowerCase();if(Object.prototype.hasOwnProperty.call(UI,l)){S.lang=l;break}}}catch(e){}
 try{S=cleanSave(JSON.parse(localStorage.getItem(SK)||'{}'),S,Object.keys(UI))}catch(e){}
 try{const requested=new URLSearchParams(location.search).get("lang");if(requested&&Object.prototype.hasOwnProperty.call(UI,requested))S.lang=requested}catch(e){}
 S.lb={on:false,name:'',no:false,...(S.lb||{})};
@@ -1859,36 +1910,41 @@ const rng=seed=>{let h=1779033703^seed.length;for(let i=0;i<seed.length;i++){h=M
 const shuffle=(a,r=Math.random)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const totalStars=()=>Object.values(S.stars).reduce((a,b)=>a+b,0);
 
+const catOf=q=>q.cat||q.c;
 function pick(k,cats,diffs,r){
  const seen=new Set(S.seen);
- let pool=QS.filter(q=>cats.includes(q.c)&&diffs.includes(q.d));
- if(pool.length<k){const more=QS.filter(q=>cats.includes(q.c)&&!pool.includes(q));pool=pool.concat(shuffle(more,r).slice(0,k-pool.length))}
- if(pool.length<k)pool=pool.concat(shuffle(QS.filter(q=>!pool.includes(q)),r).slice(0,k-pool.length));
+ let pool=BANK.filter(q=>cats.includes(catOf(q))&&diffs.includes(q.d));
+ if(pool.length<k){const more=BANK.filter(q=>cats.includes(catOf(q))&&!pool.includes(q));pool=pool.concat(shuffle(more,r).slice(0,k-pool.length))}
+ if(pool.length<k)pool=pool.concat(shuffle(BANK.filter(q=>!pool.includes(q)),r).slice(0,k-pool.length));
  const fresh=shuffle(pool.filter(q=>!seen.has(q.id)),r),old=shuffle(pool.filter(q=>seen.has(q.id)),r);
- const out=fresh.concat(old).slice(0,k);
+ const out=apart(fresh.concat(old)).slice(0,k);
  // қиындығы бойынша жеңілден қиынға
  return out.sort((a,b)=>a.d-b.d);
 }
 // The built-in bank has a few equivalent claims in different answer formats.
-// Keep them apart in group question sets, without changing ranked question IDs.
+// Keep them apart within one game, without changing ranked question IDs.
 function partyTopic(q){
+ if(q.topic)return q.topic;
  const text=q.t.kk.q.trim().toLowerCase();
  if(text==='қазақстандағы ең биік шың?'||text==='хан тәңірі — қазақстандағы ең биік шың.')return 'topic:kz-highest-peak';
  return (q.emo||'')+'|'+text.replace(/[?.!]+$/,'');
 }
+// The first question about each fact keeps its place, repeats of the same fact go to the end.
+function apart(list){const topics=new Set(),rest=[];return list.filter(q=>{const t=partyTopic(q);if(topics.has(t)){rest.push(q);return false}topics.add(t);return true}).concat(rest)}
 function partyPick(k,cats,diffs,allowYear=true){
  const seen=new Set(S.seen),topics=new Set(),out=[],deferred=[];
- const pool=QS.filter(q=>allowYear||q.c!=='yr');
- const preferred=pool.filter(q=>cats.includes(q.c)&&diffs.includes(q.d));
- const extra=pool.filter(q=>cats.includes(q.c)&&!diffs.includes(q.d));
- const fallback=pool.filter(q=>!cats.includes(q.c));
+ const cat=q=>q.cat||q.c;
+ const pool=BANK.filter(q=>allowYear||q.c!=='yr');
+ const preferred=pool.filter(q=>cats.includes(cat(q))&&diffs.includes(q.d));
+ const extra=pool.filter(q=>cats.includes(cat(q))&&!diffs.includes(q.d));
+ const fallback=pool.filter(q=>!cats.includes(cat(q)));
  for(const group of [preferred,extra,fallback]){
   const ordered=shuffle(group.filter(q=>!seen.has(q.id))).concat(shuffle(group.filter(q=>seen.has(q.id))));
   for(const q of ordered){const key=partyTopic(q);if(topics.has(key)){deferred.push(q);continue}topics.add(key);out.push(q);if(out.length===k)return out}
  }
  return out.concat(deferred).slice(0,k);
 }
-const markSeen=q=>{S.seen=S.seen.filter(x=>x!==q.id).concat(q.id).slice(-90)};
+const markSeen=q=>{S.seen=S.seen.filter(x=>x!==q.id).concat(q.id).slice(-200)};
 
 /* ============ ДЫБЫС ============ */
 let ac=null,backgroundPaused=document.hidden;
@@ -1934,7 +1990,7 @@ function resumeBackground(){
  foregroundTimer=null;foregroundLoop=false;
 }
 document.addEventListener('visibilitychange',()=>document.hidden?pauseBackground():resumeBackground());
-addEventListener('pagehide',pauseBackground);addEventListener('pageshow',resumeBackground);
+addEventListener('pagehide',()=>{parkRun();pauseBackground()});document.addEventListener('visibilitychange',()=>{if(document.hidden)parkRun()});addEventListener('pageshow',resumeBackground);
 addEventListener('blur',pauseBackground);addEventListener('focus',resumeBackground);
 // Delays in local melody playback count only foreground time.
 function activeDelay(fn,ms,alive){
@@ -1973,7 +2029,7 @@ function home(){
     <button class="tile t2 tv-primary" data-go="${phones?'tvroom':'group'}"><b>${r.title}</b><span>${r.subtitle}</span></button>
    </div>
    <div class="tv-secondary">
-    <button class="tile t4" data-go="tvlevel"><b>${totalStars()?u.tvLevel:u.tvLevelStart}</b><span>${u.lv(lv+1,u.L[lv][0])} · ${totalStars()} / 36 ★</span></button>
+    ${runCard()?`<button class="tile t4" data-go="resume">${runCard()}</button>`:`<button class="tile t4" data-go="tvlevel"><b>${totalStars()?u.tvLevel:u.tvLevelStart}</b><span>${u.lv(lv+1,u.L[lv][0])} · ${totalStars()} / 36 ★</span></button>`}
     <button class="tile t5" data-go="solo"><b>${u.allModes}</b><span>${u.allModesS}</span></button>
     <button class="tile t3" data-go="daily"><b>${u.daily}</b><span>${ds?u.dailyDone:u.hDaily}</span></button>
     <button class="tile t8" data-go="lb"><b>${u.lbT}</b><span>${u.hLb}</span></button>
@@ -1982,6 +2038,7 @@ function home(){
  }
  app.innerHTML=`${topbar(false,`<button class="ib" data-go="ach">${u.achT}</button>`)}
  <section class="hero"><div class="poster"><h1><img src="assets/zerek-logo.webp" alt="Зерек" width="800" height="466"></h1><div class="pcub"><img class="pbulb" src="assets/zerek-bulb.webp" alt="" width="320" height="295"><img class="pbars" src="assets/zerek-cub.webp" alt="${u.cub}" width="552" height="640"></div></div><div class="htxt"><p>${u.tag}</p><div class="lang big">${[['kk','Қазақша'],['ru','Русский'],['en','English']].map(([l,n])=>`<button data-lang="${l}" aria-pressed="${S.lang===l}">${n}</button>`).join('')}</div></div></section>
+ ${runCard()?`<button class="tile t6 resume" data-go="resume">${runCard()}</button>`:''}
  <div class="two">
   <button class="tile t1 bigt" data-go="solo"><span class="badge">${totalStars()} / 36 ★</span><svg viewBox="0 0 48 48" width="52" height="52" aria-hidden="true"><circle cx="24" cy="16" r="9" fill="currentColor"/><path d="M8 44c0-10 7-16 16-16s16 6 16 16z" fill="currentColor"/></svg><b>${u.soloBig}</b><span>${u.soloBigS}</span></button>
   <button class="tile t2 bigt" data-go="group"><svg viewBox="0 0 64 48" width="70" height="52" aria-hidden="true"><circle cx="18" cy="16" r="8" fill="currentColor"/><circle cx="46" cy="16" r="8" fill="currentColor"/><circle cx="32" cy="12" r="9" fill="currentColor"/><path d="M2 44c0-9 6-14 16-14 4 0 7 1 9 3-3 3-5 7-5 11zM62 44c0-9-6-14-16-14-4 0-7 1-9 3 3 3 5 7 5 11zM16 46c0-10 7-16 16-16s16 6 16 16z" fill="currentColor"/></svg><b>${groupWords().title}</b><span>${groupWords().subtitle}</span></button>
@@ -1992,7 +2049,7 @@ function home(){
   <button class="tile t7" data-go="sets"><span class="badge">${(S.sets||[]).length}</span><b>${u.my}</b><span>${u.hSets}</span></button>
   <button class="tile t8" data-go="lb"><span class="badge">🏆</span><b>${u.lbT}</b><span>${u.hLb}</span></button>
  </div>
- <button class="btn g" data-pwa-install hidden type="button"></button><p class="foot">${u.foot(QS.length)}</p>`;
+ <button class="btn g" data-pwa-install hidden type="button"></button><p class="foot">${u.foot(BANK.length)}</p>`;
 }
 function solo(){
  cur='solo';const u=U();
@@ -2029,7 +2086,28 @@ function free(){
 }
 
 /* ---- жалғыз ойын ---- */
-function startSolo(cfg){G={...cfg,i:0,score:0,streak:0,maxS:0,right:0,life:{h:1,t:1,s:1},bonus:0};const g=G;g.rankProof=[];g.rankTicket=beginRank(g.mode,g.lv,g.qs);if(g.tvQuick)return showQ();helpFirst('solo',U().soloBig,U().rSolo,()=>{if(G===g)countdown(showQ)})}
+/* A solo game in progress is stored after every step and can be continued for six hours. The timer goes on from where it stopped. */
+const RUN_TTL=21600000,RUN_MODES=['level','daily','free','custom'];
+const runTitle=r=>r.mode==='level'?U().lv(r.lv+1,U().L[r.lv][0]):r.mode==='daily'?U().daily:r.mode==='custom'?(getSet(r.setId)||{}).title||'':r.quick?U().quick||U().free:U().free;
+function keepRun(step,left){
+ if(!G||G.party||G.buzz||!G.qs||!RUN_MODES.includes(G.mode))return;G.step=step;
+ S.run={mode:G.mode,lv:G.lv,setId:G.setId,quick:!!G.tvQuick,cats:G.cats,mel:!!G.mel,day:today(),ids:G.qs.map(q=>q.id),i:G.i,step,score:G.score,streak:G.streak,maxS:G.maxS,right:G.right,life:G.life,bet:G.bet||0,T:G.T,left:left||0,proof:G.rankProof,token:G.rankToken||'',at:Date.now(),open:true};save()}
+const dropRun=()=>{if(S.run){S.run=null;save()}};
+function parkRun(closed){if(!G||!S.run)return;if(G.step==='q'&&tm)keepRun('q',tm.left);if(closed){S.run.open=false;save()}}
+function loadRun(){
+ const r=S.run,int=(x,a,b)=>Number.isInteger(x)&&x>=a&&x<=b;
+ if(!r||typeof r!=='object'||!RUN_MODES.includes(r.mode)||!(Date.now()-r.at<RUN_TTL)||!Array.isArray(r.ids)||!int(r.i,0,r.ids.length-1)||!Array.isArray(r.cats)||!r.life||!Number.isFinite(r.score))return null;
+ if(r.mode==='level'&&!LEVELS[r.lv]||r.mode==='daily'&&(r.day!==today()||S.daily.last===today()))return null;
+ const set=r.mode==='custom'?getSet(r.setId):null;if(r.mode==='custom'&&!set)return null;
+ const own=set?setQs(set):[],qs=r.ids.map(id=>own.find(q=>q.id===id)||bankQ(id));
+ return qs.every(Boolean)?{r,qs}:null}
+function resumeRun(){
+ const x=loadRun();if(!x){dropRun();return home()}const r=x.r;
+ G={mode:r.mode,lv:r.lv,setId:r.setId,tvQuick:r.quick,cats:r.cats,mel:r.mel,title:()=>runTitle(r),qs:x.qs,i:r.i,score:r.score,streak:r.streak||0,maxS:r.maxS||0,right:r.right||0,life:r.life,bonus:0,bet:r.bet||0,rankProof:Array.isArray(r.proof)?r.proof:null,rankToken:r.token||'',rankTicket:r.token?Promise.resolve({token:r.token}):null};
+ if(r.step==='done'){cur='play';next()}else showQ(r)}
+function runCard(){const x=loadRun();return x?`<b>▶ ${U().resumeT}</b><span>${esc(U().resumeS(runTitle(x.r),x.r.i+(x.r.step==='done'&&x.r.i<x.qs.length-1?2:1),x.qs.length))}</span>`:''}
+function resumeScreen(){cur='resume';app.innerHTML=`${topbar()}<div class="center hand"><h2 class="sec">${U().resumeQ}</h2><button class="tile t6 resume" style="max-width:420px" data-go="resume">${runCard()}</button><button class="btn g" data-go="home">${U().menu}</button></div>`}
+function startSolo(cfg){S.run=null;ftEvent('session_start');G={...cfg,i:0,score:0,streak:0,maxS:0,right:0,life:{h:1,t:1,s:1},bonus:0};const g=G;g.rankProof=[];g.rankTicket=beginRank(g.mode,g.lv,g.qs);if(g.rankTicket)g.rankTicket.then(t=>{if(t&&t.token){g.rankToken=t.token;if(G===g&&S.run){S.run.token=t.token;save()}}});if(g.tvQuick)return showQ();helpFirst('solo',U().soloBig,U().rSolo,()=>{if(G===g)countdown(showQ)})}
 function nextTvLevel(){const next=LEVELS.findIndex((_,i)=>!(S.stars[i]||0));return next<0?LEVELS.length-1:next}
 function startTvQuick(){const cats=ALL.filter(c=>c!=='yr');startSolo({mode:'free',tvQuick:true,title:()=>U().quick,cats,qs:pick(5,cats,[1,2])})}
 function gameExit(){return TV?`<button class="ib" id="tvpause">${U().pauseT}</button>`:`<button class="ib" data-go="quit" aria-label="${U().menu}">✕</button>`}
@@ -2043,14 +2121,15 @@ const optText=(q,o)=>o.tf?U()[o.tf]:QT(q).a[o.i];
 const optKey=(o,j)=>o.tf?U()[o.tf+'K']:U().let[j];
 const optCls=(o,j)=>o.tf?(o.tf==='T'?0:2):j;
 function qCard(q,i,n){return `<div class="qcard pop"><span class="num">${n===''?i:i+' / '+n}</span>${q.emo?`<div class="emo">${q.emo}</div>`:''}<div class="q">${esc(QT(q).q)}</div></div>`}
-function ansGrid(q,opts,attr,dis){const tf=q.c==='tf';return `<div class="${tf?'tf ':''}${TV?'tv-answers':''}"><div class="ans${tf?' two':''}">${opts.map((o,j)=>`<button class="a a${optCls(o,j)}" ${attr}="${j}" ${dis?'disabled':''}><span class="k">${optKey(o,j)}</span><span>${esc(optText(q,o))}</span></button>`).join('')}</div></div>`}
+const wordCls=list=>{const n=Math.max(...list.map(t=>Math.max(...String(t).split(/[\s-]+/).map(w=>w.length))));return n>13?' w14':n>10?' w11':''};
+function ansGrid(q,opts,attr,dis){const tf=q.c==='tf';return `<div class="${tf?'tf ':''}${TV?'tv-answers':''}"><div class="ans${tf?' two':wordCls(opts.map(o=>optText(q,o)))}">${opts.map((o,j)=>`<button class="a a${optCls(o,j)}" ${attr}="${j}" ${dis?'disabled':''}><span class="k">${optKey(o,j)}</span><span>${esc(optText(q,o))}</span></button>`).join('')}</div></div>`}
 function yrBox(q){const mid=Math.round((q.min+q.max)/2);return `<div class="yr"><div class="yrow"><button class="ib" data-yd="-10">−10</button><button class="ib" data-yd="-1">−1</button><div class="yv" id="yv">${mid}</div><button class="ib" data-yd="1">+1</button><button class="ib" data-yd="10">+10</button></div>
  <input type="range" id="yrng" min="${q.min}" max="${q.max}" step="1" value="${mid}" aria-label="${U().C.yr}"><div class="yl"><span>${q.min}</span><span>${q.max}</span></div><button class="btn" id="yok">${U().yrBtn}</button></div>`}
-function showQ(){
+function showQ(from){
  cur='play';const u=U();const q=G.qs[G.i];markSeen(q);save();
- const T=G.tvQuick?(q.c==='tf'?25:35):q.c==='tf'?12:(q.c==='yr'||q.d===3?25:20);G.T=T;G.done=false;
+ const T=G.tvQuick?(q.c==='tf'?25:35):q.c==='tf'?12:(q.c==='yr'||q.d===3?25:20);G.T=from&&from.T>=T&&from.T<=T+10?from.T:T;G.done=false;keepRun('q',from?from.left:0);
  const pl=curPlayer();const yr=q.c==='yr';const opts=yr?[]:mkOpts(q);G.opts=opts;
- app.innerHTML=`<div class="top">${gameExit()}<div class="sp"></div><span class="chip">${num(pl?pl.score:G.score)} ${u.pts}</span><span class="tbig" id="tn">${T}</span></div>
+ app.innerHTML=`<div class="top">${gameExit()}<div class="sp"></div><span class="chip">${num(pl?pl.score:G.score)} ${u.pts}</span><span class="tbig" id="tn">${Math.ceil(from&&from.left||G.T)}</span></div>
  <div class="qhead">${pl?`<span class="chip" style="background:${pl.col};border:0">${esc(pl.name)}</span>`:''}
   <span class="chip c">${q.lab?esc(q.lab):u.C[q.c]}</span>${q.lab?'':`<span class="chip">${'★'.repeat(q.d)}</span>`}
   ${G.bet?`<span class="chip fire">${u.betWin(G.bet).replace('+','±')}</span>`:''}
@@ -2060,12 +2139,15 @@ function showQ(){
  ${G.party?'':`<div class="life"><button id="lh" ${G.life.h&&q.c!=='tf'&&!yr?'':'disabled'}>${u.half}</button><button id="lt" ${G.life.t?'':'disabled'}>${u.plus}</button><button id="ls" ${G.life.s?'':'disabled'}>${u.skip}</button></div>`}
  ${TV?`<p class="tv-remote-hint">${yr?u.tvYearHint:u.tvHint}</p>`:''}`;
  const bi=$('#bar i'),tn=$('#tn'),bar=$('#bar');
- timerStart(T,l=>{bi.style.transform=`scaleX(${l/G.T})`;tn.textContent=Math.ceil(l);bar.classList.toggle('low',l<5)},()=>yr?answerYr(null):answer(-1));
+ timerStart(G.T,l=>{bi.style.transform=`scaleX(${l/G.T})`;tn.textContent=Math.ceil(l);bar.classList.toggle('low',l<5)},()=>yr?answerYr(null):answer(-1));
+ if(from&&from.left>0&&from.left<G.T){tm.left=Math.max(3,from.left);tm.t0-=(G.T-tm.left)*1000;tm.last=Math.ceil(tm.left)}
  loopStart();
 }
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
+/* A tap in the first 0.7 s belongs to the previous screen: nobody reads a question that fast, and the leaderboard rejects it. */
+const TOO_SOON=.7;
 function answer(i){
- if(!G||G.done||backgroundPaused)return;const q=G.qs[G.i];const left=tm?tm.left:0;
+ if(!G||G.done||backgroundPaused)return;const q=G.qs[G.i];const left=tm?tm.left:0;if(i>=0&&G.T-left<TOO_SOON)return;
  const ok=i>=0&&G.opts[i].ok;
  document.querySelectorAll('.a').forEach((b,j)=>{b.disabled=true;if(G.opts[j].ok)b.classList.add('ok');else if(j===i)b.classList.add('bad');else b.classList.add('dim')});
  const pts=ok?Math.round((500+500*left/G.T)/10)*10:0;
@@ -2073,7 +2155,7 @@ function answer(i){
  settle(ok,pts,i===-1,optText(q,G.opts.find(o=>o.ok)),'',left);
 }
 function answerYr(v){
- if(!G||G.done||backgroundPaused)return;const q=G.qs[G.i];const left=tm?tm.left:0;const u=U();
+ if(!G||G.done||backgroundPaused)return;const q=G.qs[G.i];const left=tm?tm.left:0;if(v!==null&&G.T-left<TOO_SOON)return;const u=U();
  document.querySelectorAll('.yr button,.yr input').forEach(b=>b.disabled=true);
  let ok=false,pts=0,line='';
  if(v!==null){const df=Math.abs(v-q.y),base=Math.max(0,1-df/q.tol);pts=Math.round(1000*base/10)*10+(df===0?200:0);ok=base>=.5;line=`${u.yourAns} ${v} · ${u.yrOff(df)}`}
@@ -2081,6 +2163,12 @@ function answerYr(v){
  if(G.rankProof)G.rankProof.push({id:q.id,a:v,left:Math.min(G.T,left),extra:G.T>25,bet:G.bet||0});
  settle(ok,pts,v===null,String(q.y),line,left,true);
 }
+/* On a short screen the verdict panel would hide the last answers: move the page up so that all of them stay visible. */
+function showAnswers(fb){
+ const a=TV?null:app.querySelector('.ans,.yr');if(!a||fb.offsetWidth<innerWidth*.6)return;
+ const over=a.getBoundingClientRect().bottom+12-(innerHeight-fb.offsetHeight);
+ if(over>0){document.body.style.paddingBottom=Math.ceil(fb.offsetHeight)+'px';scrollBy(0,over)}}
+function dropFb(){const f=document.querySelector('.fb');if(f)f.remove();if(document.body.style.paddingBottom){document.body.style.paddingBottom='';scrollTo(0,0)}}
 function settle(ok,pts,timeout,corr,line,left,yr){
  G.done=true;const u=U();timerStop();loopStop();
  const q=G.qs[G.i];const pl=curPlayer(),who=pl||G;
@@ -2090,6 +2178,7 @@ function settle(ok,pts,timeout,corr,line,left,yr){
  else{who.streak=0;if(pts===0)sfx.bad();$('.qcard').classList.add('shake')}
  who.score+=pts;
  let betLine='';if(G.bet){if(ok){who.score+=G.bet;betLine=u.betWin(G.bet)}else{who.score=Math.max(0,who.score-G.bet);betLine=u.betLose(G.bet)}G.bet=0}
+ if(!G.party){if(G.i===0)ftEvent('first_move');keepRun('done')}
  const head=timeout?u.timeUp:ok?rnd(u.good):pts>0?u.close:rnd(u.bad);
  const task=G.party&&!ok&&G.tasks?rnd(u.tasks):'';
  const fb=document.createElement('div');fb.className='fb'+(ok?'':' no')+(TV?' tv-feedback':'');
@@ -2101,7 +2190,7 @@ function settle(ok,pts,timeout,corr,line,left,yr){
  else fb.innerHTML=`<div class="in"><h3>${head}</h3>${points}
  <button class="btn w go" id="next">${u.next}</button>
  <p>${line?esc(line)+'. ':''}${ok&&!yr?'':`${u.right} <b>${esc(corr)}</b>. `}${esc(QT(q).f||'')}</p>${task?`<p class="task">${esc(u.task(pl.name))} ${esc(task)}</p>`:''}</div>`;
- document.body.appendChild(fb);setTimeout(()=>{const n=$('#next');n&&n.focus()},50);
+ document.body.appendChild(fb);showAnswers(fb);setTimeout(()=>{const n=$('#next');n&&n.focus({preventScroll:true})},50);
 }
 function betScreen(){
  cur='play';const u=U();const pl=curPlayer();const who=pl||G;const base=pl?Math.max(who.score,400):who.score;
@@ -2115,11 +2204,11 @@ function useLife(k){
  if(!G||G.done)return;const q=G.qs[G.i];sfx.tap();
  if(k==='h'){G.life.h=0;let n=0;shuffle(G.opts.map((o,j)=>j)).forEach(j=>{if(!G.opts[j].ok&&n<2){const b=document.querySelector(`[data-a="${j}"]`);b.classList.add('gone');b.disabled=true;n++}})}
  if(k==='t'&&tm){G.life.t=0;tm.T+=10;G.T+=10}
- if(k==='s'){const alt=shuffle(QS.filter(x=>(G.cats||ALL).includes(x.c)&&!G.qs.includes(x)));if(!alt.length)return;G.life.s=0;G.done=true;timerStop();loopStop();G.qs[G.i]=alt.find(x=>x.d===q.d)||alt[0];showQ();return}
+ if(k==='s'){const used=G.qs.map(partyTopic),alt=shuffle(BANK.filter(x=>(G.cats||ALL).includes(catOf(x))&&!used.includes(partyTopic(x))));if(!alt.length)return;G.life.s=0;G.done=true;timerStop();loopStop();G.qs[G.i]=alt.find(x=>x.d===q.d)||alt[0];showQ();return}
  const b=document.getElementById('l'+k);if(b)b.disabled=true;
 }
 function next(){
- {const f=document.querySelector('.fb');if(f)f.remove()}
+ dropFb();
  if(G.party)return partyNext();
  G.i++;if(!G.tvQuick&&G.i===G.qs.length-1&&G.score>=100)return betScreen();if(G.i<G.qs.length)return showQ();
  if(G.mel)return melody({bonus:true,done:len=>{G.bonus=Math.max(0,len-1)*150;G.score+=G.bonus;result()}});
@@ -2128,7 +2217,7 @@ function next(){
 function result(){
  timerStop();loopStop();
  const n=G.qs.length,r=G.right,pc=r/n;const st=pc>=.95?3:pc>=.75?2:pc>=.5?1:0;
- if(!G.saved){G.saved=1;G.st=st;G.extra=false;award('first');
+ if(!G.saved){G.saved=1;S.run=null;G.st=st;G.extra=false;award('first');
   if(G.mode==='level'){const L=G.lv;if(st>(S.stars[L]||0))S.stars[L]=st;if(G.score>(S.best['l'+L]||0)){S.best['l'+L]=G.score;G.extra=true}
    if(r===n)award('perfect');if(L>=5&&st)award('half');if(L===11&&st)award('peak');if(totalStars()>=24)award('stars')}
   if(G.mode==='custom'&&String(G.setId).startsWith('pk_')&&G.score>(S.best[G.setId]||0)){S.best[G.setId]=G.score;G.extra=true}
@@ -2151,8 +2240,8 @@ function playLevel(i){const L=LEVELS[i];startSolo({mode:'level',lv:i,title:()=>U
 function playDaily(){
  const u=U();
  if(S.daily.last===today()){cur='daily';app.innerHTML=`${topbar()}<div class="center hand"><h2 class="sec">${u.dDoneT}</h2><div class="big">${num(S.daily.score||0)}</div><p class="sub">${u.dDoneS(S.daily.streak)}</p><button class="btn" data-go="home">${u.menu}</button></div>`;return}
- const r=rng('bilgir'+today());const qs=shuffle(QS,r);const out=[];
- [1,1,2,2,2,3,3].forEach(d=>{const q=qs.find(x=>x.d===d&&!out.includes(x)&&out.filter(z=>z.c===x.c).length<2);if(q)out.push(q)});
+ const r=rng('bilgir'+today());const qs=shuffle(BANK,r);const out=[];
+ [1,1,2,2,2,3,3].forEach(d=>{const q=qs.find(x=>x.d===d&&!out.some(z=>partyTopic(z)===partyTopic(x))&&out.filter(z=>catOf(z)===catOf(x)).length<2);if(q)out.push(q)});
  startSolo({mode:'daily',title:()=>U().daily+' · '+today(),qs:out});
 }
 
@@ -2292,13 +2381,13 @@ function buzzReveal(w){
  if(w===null)sfx.bad();
  const fb=document.createElement('div');fb.className='fb'+(w===null?' no':'');
  fb.innerHTML=`<div class="in"><h3>${w===null?u.noOne:esc(B.pl[w].name)+' +1000!'}</h3><button class="btn w go" id="bzn">${u.next}</button><p>${w===null?`${u.right} <b>${esc(optText(B.q,B.opts.find(o=>o.ok)))}</b>. `:''}${esc(QT(B.q).f||'')}</p></div>`;
- document.body.appendChild(fb);setTimeout(()=>{const n=$('#bzn');if(n)n.focus()},50);
+ document.body.appendChild(fb);showAnswers(fb);setTimeout(()=>{const n=$('#bzn');if(n)n.focus({preventScroll:true})},50);
 }
-function buzzNext(){{const f=document.querySelector('.fb');if(f)f.remove()}B.i++;if(B.i>=B.qs.length){const pl=B.pl;B=null;return podium(pl)}if(B.i%5===0)return board(B.pl,U().mid,'bzc');buzzQ()}
+function buzzNext(){dropFb();B.i++;if(B.i>=B.qs.length){const pl=B.pl;B=null;return podium(pl)}if(B.i%5===0)return board(B.pl,U().mid,'bzc');buzzQ()}
 
 /* ---- блиц ---- */
-function blitzPool(cats,diffs){let pool=QS.filter(q=>q.c!=='yr'&&(!cats||cats.includes(q.c))&&(!diffs||diffs.includes(q.d)));if(pool.length<25)pool=QS.filter(q=>q.c!=='yr');
- return shuffle(pool.filter(q=>q.d<3)).concat(shuffle(pool.filter(q=>q.d===3)))}
+function blitzPool(cats,diffs){let pool=BANK.filter(q=>q.c!=='yr'&&(!cats||cats.includes(q.cat||q.c))&&(!diffs||diffs.includes(q.d)));if(pool.length<25)pool=BANK.filter(q=>q.c!=='yr');
+ return apart(shuffle(pool.filter(q=>q.d<3)).concat(shuffle(pool.filter(q=>q.d===3))))}
 // Every party player receives one distinct question from every category/difficulty
 // batch, in the same batch order. Short custom packs use one common shuffled deck.
 function partyBlitzDecks(count,cats,diffs,custom){
@@ -2306,7 +2395,7 @@ function partyBlitzDecks(count,cats,diffs,custom){
  const buckets=new Map(),topics=new Set();
  for(const q of shuffle(source)){
   const topic=partyTopic(q);if(topics.has(topic))continue;topics.add(topic);
-  const key=q.c+'|'+q.d;if(!buckets.has(key))buckets.set(key,[]);buckets.get(key).push(q);
+  const key=(q.cat||q.c)+'|'+q.d;if(!buckets.has(key))buckets.set(key,[]);buckets.get(key).push(q);
  }
  const easy=[],hard=[];
  for(const items of buckets.values()){
@@ -2322,8 +2411,8 @@ function blitz(cfg){
  <div class="bar" id="bar"><i></i></div><div id="zq"></div>`;
  const bi=$('#bar i'),tn=$('#tn'),bar=$('#bar');
  const end=()=>{if(window._Z!==Z)return;window._Z=null;timerStop();loopStop();if(Z.right>=15)award('blitz15');cfg.onEnd(Z)};
- const nq=()=>{if(window._Z!==Z)return;if(cfg.pl&&Z.i>=Z.qs.length){end();return}const q=Z.qs[Z.i++%Z.qs.length];Z.q=q;Z.opts=mkOpts(q);Z.lock=false;$('#zq').innerHTML=qCard(q,'✓ '+Z.right,'').replace('pop','')+ansGrid(q,Z.opts,'data-z')};
- Z.tap=j=>{if(Z.lock||window._Z!==Z||backgroundPaused)return;Z.lock=true;const ok=Z.opts[j].ok;Z.rankProof.push({id:Z.q.id,a:Z.q.c==='tf'?Z.opts[j].tf==='T':Z.opts[j].i});const bs=[...document.querySelectorAll('[data-z]')];
+ const nq=()=>{if(window._Z!==Z)return;if(cfg.pl&&Z.i>=Z.qs.length){end();return}const q=Z.qs[Z.i++%Z.qs.length];Z.q=q;Z.opts=mkOpts(q);Z.lock=false;Z.at=performance.now();$('#zq').innerHTML=qCard(q,'✓ '+Z.right,'').replace('pop','')+ansGrid(q,Z.opts,'data-z')};
+ Z.tap=j=>{if(Z.lock||window._Z!==Z||backgroundPaused||performance.now()-Z.at<TOO_SOON*1000)return;Z.lock=true;const ok=Z.opts[j].ok;Z.rankProof.push({id:Z.q.id,a:Z.q.c==='tf'?Z.opts[j].tf==='T':Z.opts[j].i});const bs=[...document.querySelectorAll('[data-z]')];
   bs.forEach((b,k)=>{b.disabled=true;if(Z.opts[k].ok)b.classList.add('ok');else if(k===j)b.classList.add('bad');else b.classList.add('dim')});
   if(ok){Z.right++;Z.score+=100+25*Math.min(Z.streak,8);Z.streak++;tone(880+Math.min(Z.streak,8)*60,0,.12,'triangle',.15)}else{Z.streak=0;sfx.bad()}
   $('#zs').textContent=num(Z.score)+' '+U().pts;activeDelay(nq,ok?250:650,()=>window._Z===Z)};
@@ -2351,13 +2440,16 @@ const setQs=set=>set.pack?set.qs.slice():set.qs.map((x,i)=>{const q={id:'s'+set.
  if(x.type==='tf'){q.ok=!!x.ok;q.t.kk={q:x.q,f:x.f||''}}else q.t.kk={q:x.q,a:x.a.slice(),f:x.f||''};return q});
 let E=null;
 function sets(){
- cur='sets';const u=U();const L=S.sets||[];
+ cur='sets';const u=U();const L=S.sets||[],D=(S.drafts||[]).filter(d=>!L.some(x=>x.id===d.set.id));
+ const del=id=>E&&E.del===id?`<button class="ib" style="background:var(--cor)" data-delok="${esc(id)}">${u.delSure}</button>`:`<button class="ib" data-dl="${esc(id)}">${u.delB}</button>`;
  app.innerHTML=`${topbar()}<h2 class="sec">${u.myT}</h2><p class="sub">${u.localNote}</p>
  <div class="row" style="margin-bottom:16px"><button class="btn" id="snew">${u.newSet}</button><button class="btn g" id="simp">${u.importB}</button></div>
  <div id="impbox"></div>
- ${L.length?L.map(st=>`<div class="panel"><h3>${esc(st.title)}</h3><p class="sub" style="margin:-6px 0 12px">${u.qCount(st.qs.length)}</p>
-  <div class="row"><button class="btn" data-ps="${st.id}">${u.playSolo}</button><button class="ib" data-ed="${st.id}">${u.editB}</button><button class="ib" data-sh="${st.id}">${u.shareB}</button>
-  ${E&&E.del===st.id?`<button class="ib" style="background:var(--cor)" data-delok="${st.id}">${u.delSure}</button>`:`<button class="ib" data-dl="${st.id}">${u.delB}</button>`}</div><div id="sh${st.id}"></div></div>`).join(''):`<div class="panel"><p style="margin:0">${u.myEmpty}</p></div>`}`;
+ ${D.map(d=>`<div class="panel"><h3>${esc(d.set.title.trim()||u.noTitle)}</h3><p class="sub" style="margin:-6px 0 12px">${u.draftT} · ${u.qCount(d.set.qs.length)}</p>
+  <div class="row"><button class="btn" data-ed="${esc(d.set.id)}">${u.resumeT}</button>${del(d.set.id)}</div></div>`).join('')}
+ ${L.length?L.map(st=>`<div class="panel"><h3>${esc(st.title)}</h3><p class="sub" style="margin:-6px 0 12px">${u.qCount(st.qs.length)}${draftOf(st.id)?' · '+u.draftEd:''}</p>
+  <div class="row"><button class="btn" data-ps="${st.id}">${u.playSolo}</button><button class="btn g" data-pp="${st.id}">${u.playParty}</button><button class="ib" data-ed="${st.id}">${u.editB}</button><button class="ib" data-sh="${st.id}">${u.shareB}</button>
+  ${del(st.id)}</div><div id="sh${st.id}"></div></div>`).join(''):D.length?'':`<div class="panel"><p style="margin:0">${u.myEmpty}</p></div>`}`;
 }
 const getSet=id=>(S.sets||[]).find(x=>x.id===id)||PACKS.find(x=>x.id===id);
 function editor(){
@@ -2383,9 +2475,17 @@ function saveQ(){readForm();const f=E.form,u=U();const q=f.q.trim();
  let item;if(f.type==='tf'){if(!q)return $('#eerr').textContent=u.errQ;item={type:'tf',q,ok:!!f.ok,f:f.f.trim()}}
  else{const a=f.a.map(x=>x.trim());if(!q||!a[0]||!a.slice(1).some(Boolean))return $('#eerr').textContent=u.errQ;item={type:'my',q,a:[a[0]].concat(a.slice(1).filter(Boolean)),f:f.f.trim()}}
  if(f.i>=0)E.set.qs[f.i]=item;else E.set.qs.push(item);E.form=blankForm();S.draft=E;save();editor();const eq=$('#eq');if(eq)eq.focus()}
-function closeEditor(keep){readForm();if(keep){const st=E.set;st.title=st.title.trim();if(!st.title||!st.qs.length){$('#eerr').textContent=U().errSet;$('#qform').scrollIntoView({block:'center'});return}
-  S.sets=S.sets||[];const i=S.sets.findIndex(x=>x.id===st.id);if(i>=0)S.sets[i]=st;else S.sets.push(st)}
- E=null;S.draft=null;save();sets()}
+/* A set that was not finished is kept apart from the finished ones and can be continued from the list. */
+const draftOf=id=>(S.drafts||[]).find(x=>x.set.id===id);
+const dropDraft=id=>{S.drafts=(S.drafts||[]).filter(x=>x.set.id!==id)};
+function openEditor(set){const d=draftOf(set.id);dropDraft(set.id);E=d?{set:d.set,form:d.form||blankForm()}:{set:JSON.parse(JSON.stringify(set)),form:blankForm()};S.draft=E;save();editor()}
+function parkDraft(){const f=E.form,saved=(S.sets||[]).find(x=>x.id===E.set.id),typed=!!(f.q.trim()||f.f.trim()||f.a.some(x=>x.trim()));
+ const changed=saved?JSON.stringify({t:saved.title,q:saved.qs})!==JSON.stringify({t:E.set.title,q:E.set.qs}):!!(E.set.title.trim()||E.set.qs.length);
+ dropDraft(E.set.id);if(!typed&&!changed)return false;S.drafts.push({set:E.set,form:f});return true}
+function closeEditor(keep){readForm();let parked=false;if(keep){const st=E.set;st.title=st.title.trim();if(!st.title||!st.qs.length){$('#eerr').textContent=U().errSet;$('#qform').scrollIntoView({block:'center'});return}
+  S.sets=S.sets||[];const i=S.sets.findIndex(x=>x.id===st.id);if(i>=0)S.sets[i]=st;else S.sets.push(st);dropDraft(st.id)}
+ else parked=parkDraft();
+ E=null;S.draft=null;save();sets();if(parked)toast(U().draftKept)}
 function shareCode(id){const st=getSet(id);const code='ZEREK1:'+btoa(unescape(encodeURIComponent(JSON.stringify({t:st.title,q:st.qs}))));
  const box=$('#sh'+id);const u=U();
  const manual=()=>{box.innerHTML=`<p class="sub">${u.copyFail}</p><textarea class="code" readonly>${esc(code)}</textarea>`};
@@ -2397,7 +2497,8 @@ function importCode(){const u=U();const raw=($('#impta').value||'').trim();
   if(!qs.length)throw 0;S.sets=S.sets||[];S.sets.push({id:Date.now().toString(36),title:str(j.t,40)||u.noTitle,qs});save();toast(u.imported);sets()}
  catch(e){$('#imperr').textContent=u.importErr}}
 function playSet(id){const st=getSet(id);if(!st)return;startSolo({mode:'custom',setId:id,title:()=>st.title,cats:['__'],qs:shuffle(setQs(st))});G.life.s=0}
-function partySet(id){if(!PACKS.some(p=>p.id===id))return;groupPreferredSource=id;group()}
+const srcOf=id=>PACKS.some(p=>p.id===id)?id:'own_'+id,setOfSrc=src=>getSet(String(src||'').replace(/^own_/,''));
+function partySet(id){if(!getSet(id))return;groupPreferredSource=srcOf(id);group()}
 
 function packs(){
  cur='packs';const u=U();
@@ -2412,7 +2513,7 @@ function achs(){
 }
 
 /* ============ КӨШБАСШЫЛАР ============ */
-let DB=null,UID=null,LBro=false,lbLastK='',lbQ=Promise.resolve(),lbRows=null,lbTok=null,lbTab='b',lbEdit=false;
+let DB=null,UID=null,LBro=false,lbBad=false,lbLastK='',lbQ=Promise.resolve(),lbRows=null,lbTok=null,lbTab='b',lbEdit=false;
 const lbAfter=()=>{if(S.lb.on){lbPush();retryRankQueue()}if(cur==='lb')lbScreen();else{const el=$('#lbc');if(el)el.outerHTML=lbCard()}};
 async function lbSite(){if(!/^https?:$/.test(location.protocol))return;
  try{const ac=new AbortController();const tt=setTimeout(()=>ac.abort(),6000);const r=await fetch('api/lb',{signal:ac.signal,headers:{accept:'application/json'}});clearTimeout(tt);if(!r.ok)return;const j=await r.json();if(!j||!Array.isArray(j.rows))return}catch(e){return}
@@ -2474,14 +2575,15 @@ function finishRank(ticket,proof,melody){
 }
 function lbData(){return{n:String(S.lb.name||'').slice(0,20),b:S.blitz||0,d:S.daily.last?(S.daily.score||0):0,dd:S.daily.last||'',s:totalStars(),t:lbLv()}}
 function lbPush(){if(!DB||!S.lb.on||LBro)return Promise.resolve(false);const d=DB.start?{n:String(S.lb.name||'').slice(0,20)}:lbData();const k=JSON.stringify(d);if(k===lbLastK)return Promise.resolve(true);
- lbQ=lbQ.then(()=>DB.set({...d,at:Date.now()}).then(()=>{lbLastK=k;lbRows=null;return true}).catch(e=>{if(e&&e.code==='invalid_argument')LBro=true;return false}));return lbQ}
-function lbForm(u){return `<div class="pl"><input id="lbn" maxlength="20" value="${esc(S.lb.name||S.names[0]||'')}" placeholder="${esc(u.lbName)}" aria-label="${esc(u.lbName)}"></div>`}
+ lbQ=lbQ.then(()=>DB.set({...d,at:Date.now()}).then(()=>{lbLastK=k;lbRows=null;return true}).catch(e=>{if(e&&e.code==='invalid_argument')LBro=true;lbBad=!!e&&e.code==='http400';return false}));return lbQ}
+function lbForm(u){return `<div class="pl"><input id="lbn" maxlength="20" value="${esc(S.lb.name||'')}" placeholder="${esc(u.lbName)}" aria-label="${esc(u.lbName)}"></div>`}
 function lbCard(){const u=U();if(!DB||LBro)return '<div id="lbc"></div>';
  if(S.lb.on)return `<div id="lbc"><p class="sub">✓ ${esc(u.lbIn(S.lb.name))} · <button class="lnk" data-go="lb">${u.lbOpen}</button></p></div>`;
  if(S.lb.no||TV)return `<div id="lbc"><p class="sub"><button class="lnk" data-go="lb">${u.lbOpen}</button></p></div>`;
  return `<div id="lbc" class="lbc"><h3>🏆 ${u.lbAsk}</h3><p>${u.lbAskS}</p>${lbForm(u)}<div class="row"><button class="btn" data-lbsave="1">${u.lbSave}</button><button class="btn g" data-lbno="1">${u.lbNo}</button></div></div>`}
 async function lbSave(){const u=U();const el=$('#lbn');const n=(el?el.value:'').trim().replace(/\s+/g,' ').slice(0,20);if(!n){el&&el.focus();return}
- const was=S.lb.on;S.lb={on:true,name:n,no:false};save();lbLastK='';const ok=await lbPush();
+ const was=S.lb.on,prev={...S.lb};S.lb={on:true,name:n,no:false};save();lbLastK='';lbBad=false;const ok=await lbPush();
+ if(!ok&&lbBad){S.lb={...prev};save();toast(u.lbBad);const f=$('#lbn');if(f)f.focus();return}
  if(!ok){if(!was){S.lb.on=false;save()}toast(LBro?u.lbRO:u.lbErr)}else toast(u.lbOk);lbEdit=false;
  if(cur==='lb')return lbScreen();const c=$('#lbc');if(c)c.outerHTML=lbCard()}
 async function lbLeave(){const u=U();if(!DB)return;try{await (lbQ=lbQ.then(()=>DB.del()));S.lb.on=false;S.lb.no=true;save();saveRanks([]);lbLastK='';lbRows=null;toast(u.lbBye)}catch(e){toast(u.lbErr)}lbScreen()}
@@ -2508,7 +2610,9 @@ function lbScreen(){cur='lb';const u=U();
 
 /* ============ FUNTECH ПОРТАЛЫ ============ */
 const FT=window.FuntechSDK||null;
-function ftResult(o){try{FT&&FT.submitResult(o)}catch(e){}}
+const quiet=p=>{if(p&&p.catch)p.catch(()=>{})}; // a slow portal answers with a rejected promise; the game goes on without it
+function ftResult(o){try{if(FT)quiet(FT.submitResult(o))}catch(e){}}
+function ftEvent(name){try{if(FT&&FT.event)quiet(FT.event(name))}catch(e){}}
 if(FT){try{FT.on('lang',l=>{if(UI[l]&&l!==S.lang)setLang(l)});
  FT.init().then(ctx=>{if(ctx&&UI[ctx.lang]&&!localStorage.getItem(SK+':ftlang')){localStorage.setItem(SK+':ftlang','1');setLang(ctx.lang)};if(ctx&&ctx.mode==='room'&&ctx.room)roomInit(ctx)}).catch(()=>{}).finally(()=>{try{FT.ready()}catch(e){}})}catch(e){}}
 
@@ -2537,9 +2641,13 @@ const GROUP_TEXT={
 const groupWords=()=>GROUP_TEXT[S.lang]||GROUP_TEXT.kk;
 function roomPortal(){const host=location.hostname;return /^(stage-zerek\.funtech\.kz|zerek-staging\.pages\.dev)$/.test(host)?'https://funtech-staging.7601978.workers.dev':'https://funtech.kz'}
 function openPortalRoom(url){if(window.parent===window)location.assign(url);else window.open(url,'_blank','noopener,noreferrer')}
+/* The room is opened by the portal, so the chosen topic waits here for the game that starts in that room. */
+const WISH='zerek-room-topic';
+function wishTopic(src){try{if(src)localStorage.setItem(WISH,JSON.stringify({src,at:Date.now()}));else localStorage.removeItem(WISH)}catch(e){}}
+function takeWish(){let w=null;try{w=JSON.parse(localStorage.getItem(WISH)||'null');localStorage.removeItem(WISH)}catch(e){}return w&&typeof w.src==='string'&&Date.now()-w.at<1800000?w.src:''}
 function group(){
  cur='group';const g=groupWords(),review=canReviewRoom();
- app.innerHTML=`${topbar()}<section class="center group-choice"><h2 class="sec">${g.title}</h2><p class="sub">${g.subtitle}</p><div class="panel group-card"><button class="btn" data-go="${review?'reviewcreate':'portalcreate'}">${TV&&!review?g.tv:g.create}</button>${!review&&!TV?`<p class="sub">${g.portal}</p>`:''}${!TV?`<button class="btn g" data-go="reviewjoin">${g.join}</button>`:''}</div></section>`;
+ app.innerHTML=`${topbar()}<section class="center group-choice"><h2 class="sec">${g.title}</h2><p class="sub">${setOfSrc(groupPreferredSource)?esc(U().setLbl+' '+setOfSrc(groupPreferredSource).title):g.subtitle}</p><div class="panel group-card"><button class="btn" data-go="${review?'reviewcreate':'portalcreate'}">${TV&&!review?g.tv:g.create}</button>${!review&&!TV?`<p class="sub">${g.portal}</p>`:''}${!TV?`<button class="btn g" data-go="reviewjoin">${g.join}</button>`:''}</div></section>`;
 }
 function reviewCreateForm(error=''){
  cur='reviewCreate';const g=groupWords();
@@ -2623,16 +2731,20 @@ function reviewQR(){
  const el=$('#review-qr');if(!el||!reviewSession||!window.qrcode)return;
  try{const qr=window.qrcode(0,'M');qr.addData(reviewSession.joinUrl());qr.make();el.innerHTML=qr.createSvgTag(4,4)}catch(e){}
 }
-const rq=id=>typeof id==='number'?QS[id]:((PACKS.find(p=>String(id).startsWith(p.id+'_'))||{qs:[]}).qs.find(q=>q.id===id));
+/* Own questions travel inside the room state: guests do not have the host's set. */
+const ownQ=id=>{const st=R&&R.st,o=R&&R.own&&R.own[id]||st&&st.own&&st.own[id];return o?{id,c:o.c==='tf'?'tf':'my',d:1,ok:!!o.ok,lab:st.ot||'',t:{kk:{q:o.q,a:o.a||[],f:o.f||''}}}:undefined};
+const rq=id=>typeof id==='string'&&id.indexOf('own_')===0?ownQ(id):bankQ(id);
+const OWN_LIMIT=9000;
+const ownPart=ids=>{const all=JSON.stringify(R.own).length<OWN_LIMIT,o={};ids.forEach((id,i)=>{if(R.own[id]&&(all||i===R.st.i))o[id]=R.own[id]});return o};
 const rTvRoom=()=>!!R&&(R.tvRoom||!!(R.st&&R.st.tv));
 const rCanStart=()=>R.pl.length>=(R.review&&!R.screen?2:1);
 const rCol=id=>{const i=R.pl.findIndex(p=>p.id===id);return PCOL[Math.max(0,i)%PCOL.length]};
-const rSrcs=()=>['mix'].concat(ALL,PACKS.map(p=>p.id));
-const rSrcName=s=>s==='mix'?RU().mix:(U().C[s]||((PACKS.find(p=>p.id===s)||{}).title)||s);
+const rSrcs=()=>['mix'].concat(ALL,PACKS.map(p=>p.id),R&&R.host?(S.sets||[]).filter(x=>/^[\w-]{1,40}$/.test(x.id)).map(x=>'own_'+x.id):[]);
+const rSrcName=s=>s==='mix'?RU().mix:(U().C[s]||((PACKS.find(p=>p.id===s)||{}).title)||(s.indexOf('own_')===0?(setOfSrc(s)||{}).title||R&&R.st&&R.st.ot||U().my:s));
 const rRank=()=>{const s=R.st;return R.pl.map(p=>({...p,col:rCol(p.id),score:(s.sc||{})[p.id]||0})).sort((a,b)=>b.score-a.score)};
 function roomInit(ctx){
  R={me:ctx.room.you,host:!!ctx.room.isHost,screen:!!ctx.room.isScreen,pl:ctx.room.players||[],st:null,my:null,key:'',tm:0,review:!!ctx.review,tvRoom:!!(ctx.review||ctx.room.isScreen||ctx.room.canControl&&!ctx.room.isHost),code:ctx.code||ctx.room.code||'',settings:false};
- document.documentElement.classList.add('room');if(R.screen)document.documentElement.classList.add('rscreen');
+ document.documentElement.classList.add('room');keepAwake();if(R.screen)document.documentElement.classList.add('rscreen');
  timerStop();loopStop();G=null;B=null;
  if(Rbuf){rOnState(Rbuf);Rbuf=null}
  rDraw(true);
@@ -2640,21 +2752,36 @@ function roomInit(ctx){
 }
 /* күй: әр жариялау k санағышын өсіреді, ескі не өз жаңғырығымыз еленбейді */
 function rOnState(m){const s=m&&m.state;if(!s||s.z!=='zerek')return;if(!R){Rbuf=m;return}if(R.st&&s.k<=R.st.k)return;
+ const before=R.st&&R.st.lead;
  s._dl=R.host?s.dl:Date.now()+(s.dl-s.now);R.st=s;
+ if(before&&s.lead&&before!==s.lead){if(!R.host)toast(U().hostNew);resendAnswer()}
  if(!R.review&&!R.screen&&s.ph==='q'&&R.my&&s.a[R.me]){R.my.pending=false;rDraw(true)}else rDraw();if(R.host)rSched()}
-function rPub(){const s=R.st;s.k=(s.k||0)+1;s.now=Date.now();s._dl=s.dl;const o={...s};delete o._dl;try{if(reviewSession)reviewSession.setState(o).catch(()=>{});else FT.room.setState(o)}catch(e){}rDraw()}
+/* The previous host's clock does not match ours: move its times to our clock. An overdue question stays open for a few
+   more seconds, so answers that the lost host never received still count. */
+function rTakeOver(){const s=R.st,shift=(s._dl||s.dl||0)-(s.dl||0),n=Date.now();toast(U().hostNow);rLeadFix();
+ if(s.dl){s.dl+=shift;if(s.t0)s.t0+=shift;Object.keys(s.a||{}).forEach(id=>{s.a[id].t+=shift})}
+ if(s.ph==='q'&&!rAll()&&s.dl<n+6000)s.dl=n+6000;
+ rPub();resendAnswer();rSched()}
+function resendAnswer(){const s=R.st,m=R.my;if(!s||s.ph!=='q'||!m||m.i!==s.i||s.a[R.me])return;rSend({a:'ans',i:s.i,t0:s.t0,v:m.v})}
+function rPub(){const s=R.st;s.k=(s.k||0)+1;s.now=Date.now();s._dl=s.dl;const o={...s};delete o._dl;try{if(reviewSession)reviewSession.setState(o).catch(()=>{});else quiet(FT.room.setState(o))}catch(e){}rDraw()}
 /* ---- ұйымдастырушы ---- */
-function rNew(){const o=R.st||{},tv=rTvRoom(),src=o.src||(R.review&&rSrcs().includes(groupPreferredSource)?groupPreferredSource:'mix');groupPreferredSource='';R.settings=false;R.st={z:'zerek',ph:'set',src,d:o.d||[1,2],n:o.n||5,sc:{},k:o.k||0};if(tv&&!R.review)R.st.tv=true;rLeadFix();rPub()}
+function rNew(){const o=R.st||{},tv=rTvRoom(),wish=o.src?'':groupPreferredSource||takeWish(),src=o.src||(rSrcs().includes(wish)?wish:'mix');groupPreferredSource='';R.settings=false;R.st={z:'zerek',ph:'set',src,d:o.d||[1,2],n:o.n||5,sc:{},k:o.k||0};if(tv&&!R.review)R.st.tv=true;rTitle();rLeadFix();rPub()}
+function rTitle(){const s=R.st,own=s.src.indexOf('own_')===0&&setOfSrc(s.src);if(own)s.ot=own.title.slice(0,40);else delete s.ot}
 /* The room host controls setup. Phones in TV rooms answer questions. */
 function rLeadFix(){const s=R.st;if(!s)return false;const l=R.me;if(l===s.lead)return false;s.lead=l;return true}
 const rIsLead=()=>R.st&&(R.screen||R.host&&R.st.lead===R.me);
-function rStart(){const s=R.st;let qs;
- if(s.src.startsWith('pk_'))qs=shuffle((PACKS.find(p=>p.id===s.src)||PACKS[0]).qs).slice(0,s.n);
- else qs=shuffle(partyPick(s.n,s.src==='mix'?ALL:[s.src],s.d));
- qs.forEach(markSeen);save();
+function rStart(){const s=R.st;let qs;R.own=null;delete s.own;
+ const own=s.src.startsWith('own_')&&setOfSrc(s.src);
+ if(own){R.own={};qs=shuffle(setQs(own)).slice(0,s.n).map((q,i)=>{const id='own_'+i,t=q.t.kk;R.own[id]={c:q.c,q:t.q,f:t.f};if(q.c==='tf')R.own[id].ok=q.ok;else R.own[id].a=t.a;return {id}})}
+ else if(s.src.startsWith('pk_'))qs=shuffle((PACKS.find(p=>p.id===s.src)||PACKS[0]).qs).slice(0,s.n);
+ else qs=shuffle(partyPick(s.n,s.src==='mix'||!ALL.includes(s.src)?ALL:[s.src],s.d));
+ if(!own){qs.forEach(markSeen);save()}
  s.qs=qs.map(q=>q.id);s.n=s.qs.length;s.i=-1;s.sc={};s.sk={};s.a={};s.g={};R.pl.forEach(p=>s.sc[p.id]=0);
+ if(own)s.own=ownPart(s.qs);
  s.ph='go';s.dl=Date.now()+3500;rPub();rSched()}
-function rQ(){const s=R.st;s.i++;if(s.i>=s.qs.length){s.ph='end';s.dl=0;return rPub()}
+function rQ(){const s=R.st;s.i++;if(s.i<s.qs.length&&!rq(s.qs[s.i]))s.i=s.qs.length; // a new host may not have the rest of the previous host's set
+ if(s.i>=s.qs.length){s.ph='end';s.dl=0;return rPub()}
+ if(R.own)s.own=ownPart(s.qs);
  const q=rq(s.qs[s.i]);s.ph='q';s.T=q.c==='tf'?25:q.c==='yr'?40:35;s.o=q.c==='yr'?null:mkOpts(q);s.a={};s.g={};s.t0=Date.now();s.dl=s.t0+s.T*1000;rPub();rSched()}
 const rAll=()=>{const s=R.st;return R.pl.length>0&&R.pl.every(p=>s.a[p.id])};
 function rSched(){clearTimeout(R.tm);if(!R.host||!R.st)return;const s=R.st;let ms;
@@ -2675,16 +2802,16 @@ function rAct(from,d){const s=R.st;if(!s||!d||(from!==R.me&&!R.pl.some(p=>p.id==
  if((d.a==='again'||s.ph==='set')&&from!==R.me&&(rTvRoom()||from!==s.lead))return;
  if(d.a==='again'&&s.ph==='end')return rNew();
  if(s.ph!=='set')return;
- if(d.a==='src'&&rSrcs().includes(d.v))s.src=d.v;
+ if(d.a==='src'&&rSrcs().includes(d.v)){s.src=d.v;rTitle()}
  else if(d.a==='n'&&[5,10,15,20].includes(d.v))s.n=d.v;
  else if(d.a==='d'&&[1,2,3].includes(d.v))tog(s.d,d.v);
  else if(d.a==='go'){if(rCanStart())return rStart();return}
  else return;
  rPub()}
-function rSend(d){if(R.host)return rAct(R.me,d);if(reviewSession)return reviewSession.action(d);try{FT.room.action(d)}catch(e){}}
+function rSend(d){if(R.host)return rAct(R.me,d);if(reviewSession)return reviewSession.action(d);try{quiet(FT.room.action(d))}catch(e){}}
 function rAns(v){
  const s=R.st;if(!s||s.ph!=='q'||R.my||s.a[R.me]||Date.now()>s._dl)return;
- const room=R,nativePhone=!R.review&&!R.host,answer={v,pending:!R.host&&(!!reviewSession||nativePhone)},intent=R.review&&!R.host?{a:'ans',i:s.i,v}:{a:'ans',i:s.i,t0:s.t0,v};
+ const room=R,nativePhone=!R.review&&!R.host,answer={v,i:s.i,lead:s.lead,pending:!R.host&&(!!reviewSession||nativePhone)},intent=R.review&&!R.host?{a:'ans',i:s.i,v}:{a:'ans',i:s.i,t0:s.t0,v};
  R.my=answer;sfx.tap();try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}
  const sent=rSend(intent);rDraw(true);
  if(nativePhone){const retry=()=>{if(R!==room||R.my!==answer||!R.st||R.st.ph!=='q'||R.st.t0!==intent.t0||R.st.a[R.me]||Date.now()>R.st._dl)return;rSend(intent);setTimeout(retry,1500)};setTimeout(retry,1500)}
@@ -2709,7 +2836,8 @@ function rClick(t){if(!R)return false;
 function rDraw(force){if(!R)return;cur='room';const s=R.st;
  const key=s?s.ph+':'+(s.i===undefined?'':s.i)+(s.ph==='set'?':'+s.k+':'+R.pl.length:s.ph==='q'?':'+s.t0:''):'w';
  if(!force&&key===R.key&&s&&s.ph==='q')return rLight();
- const changed=key!==R.key;if(changed&&s&&s.ph==='q')R.my=null;R.key=key;
+ const changed=key!==R.key;
+ if(changed&&s&&s.ph!=='rev'&&!(s.ph==='q'&&R.my&&R.my.i===s.i&&R.my.lead!==s.lead))R.my=null;R.key=key;
  app.innerHTML=`<div class="rm${R.screen?' rtv':' rph'}">${R.review?`<p class="review-connection" id="review-connection" role="status" ${reviewConnection==='connected'?'hidden':''}>${reviewWords().reconnect}</p>`:''}${R.screen?rTv():rPhone()}</div>`;if(R.review&&R.host&&s&&s.ph==='set')reviewQR();rTick();
  if(changed&&s)rFx(s)}
 function rLight(){const p=$('#rpl');if(p)p.innerHTML=rStripIn();const c=$('#rcount');if(c&&R.st.a)c.textContent=Object.keys(R.st.a).length+'/'+R.pl.length}
@@ -2722,19 +2850,28 @@ function rFx(s){
 function rTick(){const s=R&&R.st;if(!s||(s.ph!=='q'&&s.ph!=='go'))return;const left=Math.max(0,(s._dl-Date.now())/1000);
  if(s.ph==='go'){const c=$('#rcnt');if(c){const n=String(Math.max(1,Math.ceil(left-.5)));if(c.textContent!==n)c.textContent=n}return}
  const tn=$('#tn'),bi=$('#bar i'),bar=$('#bar');if(tn)tn.textContent=Math.ceil(left);if(bi)bi.style.transform=`scaleX(${left/s.T})`;if(bar)bar.classList.toggle('low',left<5)}
-setInterval(rTick,200);
+/* The host's device keeps the game going. If its next step is overdue, say so instead of standing still. */
+function rLost(){const s=R&&R.st,late=!!s&&!R.host&&(s.ph==='q'||s.ph==='go'||s.ph==='rev')&&Date.now()-s._dl>4000;let el=$('#rlost');
+ if(!late){if(el)el.remove();return}
+ if(!el){el=document.createElement('p');el.id='rlost';el.className='review-connection';el.setAttribute('role','status');const box=$('.rm');if(!box)return;box.insertBefore(el,box.firstChild)}
+ if(el.textContent!==U().hostLost)el.textContent=U().hostLost}
+setInterval(()=>{rTick();rLost()},200);
+/* Phones in a room keep their screens on: a dark screen stops the host's timers. */
+let wake=null;
+function keepAwake(){if(!R||wake||document.hidden||!navigator.wakeLock)return;try{navigator.wakeLock.request('screen').then(w=>{if(!R){w.release();return}wake=w;w.addEventListener('release',()=>{wake=null})}).catch(()=>{})}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)keepAwake()});
 function rStripIn(){const s=R.st||{},rev=s.ph==='rev'||s.ph==='end';const list=rev?rRank():R.pl.map(p=>({...p,col:rCol(p.id),score:(s.sc||{})[p.id]||0}));
  return list.map(p=>{const on=s.ph==='q'?!!(s.a&&s.a[p.id]):s.ph==='set'||rev;const g=s.ph==='rev'&&s.g&&s.g[p.id];
   return `<span class="rp${on?' on':''}" style="--c:${p.col}"><i></i>${s.lead===p.id&&s.ph==='set'?'👑 ':''}${esc(p.name)}${s.ph!=='set'?`<b>${num(p.score)}</b>`:''}${g&&g.p?`<em>+${num(g.p)}</em>`:''}</span>`}).join('')||`<span class="sub">${!R.review&&rTvRoom()?reviewWords().nativeEmpty:RU().noPl}</span>`}
 const rStrip=()=>`<div class="rpl" id="rpl" aria-live="polite">${rStripIn()}</div>`;
-function rSetup(includeStart=true){const s=R.st,u=U(),r=RU(),pk=s.src.startsWith('pk_');
+function rSetup(includeStart=true){const s=R.st,u=U(),r=RU(),pk=/^(pk|own)_/.test(s.src);
  return `<div class="panel"><h3>${r.topic}</h3><div class="seg" id="rsrc">${rSrcs().map(x=>{const p=PACKS.find(y=>y.id===x);return `<button data-rs="${x}" aria-pressed="${s.src===x}">${p?p.ic+' ':''}${esc(rSrcName(x))}</button>`}).join('')}</div></div>
  <div class="rcols">${pk?'':`<div class="panel"><h3>${u.diff}</h3><div class="seg" id="rd">${u.dn.map((n,i)=>`<button data-rd="${i+1}" aria-pressed="${s.d.includes(i+1)}">${n}</button>`).join('')}</div></div>`}
  <div class="panel"><h3>${r.n}</h3><div class="seg" id="rn">${[5,10,15,20].map(n=>`<button data-rn="${n}" aria-pressed="${s.n===n}">${n}</button>`).join('')}</div></div></div>
  ${R.screen||!includeStart?'':rGo()}`}
 const rGo=()=>`<button class="btn" id="rgo" ${rCanStart()?'':'disabled'}>${RU().go}</button>`;
 function rOpts(q,s,rev,me){const mine=me?(s.a[R.me]||R.my):null;
- return `<div class="${q.c==='tf'?'tf':''}"><div class="ans${q.c==='tf'?' two':''}">${s.o.map((o,j)=>{
+ return `<div class="${q.c==='tf'?'tf':''}"><div class="ans${q.c==='tf'?' two':wordCls(s.o.map(o=>optText(q,o)))}">${s.o.map((o,j)=>{
   let c='';if(rev)c=o.ok?' ok':(mine&&mine.v===j?' bad':' dim');else if(mine)c=mine.v===j?' sel':' dim';
   const who=rev&&R.screen?R.pl.filter(p=>s.a[p.id]&&s.a[p.id].v===j):[];
   return `<button class="a a${optCls(o,j)}${c}" ${me?`data-ra="${j}"`:'tabindex="-1"'} ${!me||rev||mine?'disabled':''}><span class="k">${optKey(o,j)}</span><span>${esc(optText(q,o))}</span>${who.length?`<span class="rdots">${who.map(p=>`<i style="--c:${rCol(p.id)}" title="${esc(p.name)}"></i>`).join('')}</span>`:''}</button>`}).join('')}</div></div>`}
@@ -2795,7 +2932,7 @@ function rPhone(){const s=R.st,u=U(),r=RU(),mi=R.pl.findIndex(p=>p.id===R.me),me
  ${q.c==='yr'?rYr(q,s,rev,true):rOpts(q,s,rev,true)}${rev?rRev(q,s):mine?`<p class="sub rmsg">${R.my&&R.my.pending?reviewWords().sending:'✓ '+r.sent}</p>`:''}`}
 function roomMembers(rm){if(!rm||!R||rm.code&&R.code&&rm.code!==R.code)return;const was=R.host;R.pl=rm.players||[];R.host=!!rm.isHost;R.screen=!!rm.isScreen;
  if(!R.review&&rm.code)R.code=rm.code;if(R.screen)R.tvRoom=true;
- if(R.host&&!was){if(R.st){rLeadFix();rPub();rSched()}else rNew()}else if(R.host&&rLeadFix())return rPub();
+ if(R.host&&!was){if(R.st)rTakeOver();else rNew()}else if(R.host&&rLeadFix())return rPub();
  if(!R.review&&R.host&&R.st){rPub();rSched();return}
  if(R.st&&R.st.ph!=='set'&&R.st.ph!=='end')rLight();else rDraw()}
 if(FT){try{FT.on('room',roomMembers);
@@ -2807,13 +2944,13 @@ function setLang(l){
  if(!UI[l])return;if(P&&P.set&&cur==='party')readNames();S.lang=l;save();document.documentElement.lang=l==='kk'?'kk':l;
  if(cur==='reviewCreate'){const n=$('#review-create-name');if(n)reviewName=n.value;return reviewCreateForm()}
  if(cur==='reviewJoin'){const c=$('#review-code'),n=$('#review-name');if(c)reviewRequestedCode=c.value;if(n)reviewName=n.value;return reviewJoinForm(reviewRequestedCode)}
- if(cur==='edit'){readForm();return editor()} (({home,group,map,party,free,ach:achs,daily:playDaily,melody:()=>melody(),result,podium:()=>podium(),bres:home,sets,solo,lb:lbScreen,packs,room:()=>rDraw(true)})[cur]||(()=>{}))();
+ if(cur==='edit'){readForm();return editor()} (({home,group,map,party,free,resume:resumeScreen,ach:achs,daily:playDaily,melody:()=>melody(),result,podium:()=>podium(),bres:home,sets,solo,lb:lbScreen,packs,room:()=>rDraw(true)})[cur]||(()=>{}))();
 }
-function go(v){{const f=document.querySelector('.fb');if(f)f.remove()}timerStop();loopStop();window._M=null;window._Z=null;window._C=null;buzzAnswerPause();
+function go(v){parkRun(v==='quit');dropFb();timerStop();loopStop();window._M=null;window._Z=null;window._C=null;buzzAnswerPause();
  if(canReviewRoom()){reviewGeneration++;if(v==='home'&&cur.indexOf('review')===0)clearReviewUrl()}
  if(v==='quit'){B=null;G=null;return home()}
  if(v==='party'&&P&&P.set)P.set.custom=null;if(v==='group')groupPreferredSource='';
- (({home,group,map,party,free,ach:achs,daily:playDaily,melody:()=>melody(),freego:()=>freeStart(),tvquick:startTvQuick,tvlevel:()=>playLevel(nextTvLevel()),tvroom:()=>canReviewRoom()&&reviewStart(),reviewjoin:()=>reviewJoinForm(),reviewcreate:()=>canReviewRoom()&&reviewCreateForm(),portalcreate:()=>openPortalRoom(roomPortal()+(TV?'/tv':'/game/zerek')),blitz:soloBlitz,sets,solo,packs,lb:()=>{lbEdit=false;lbRows=null;lbScreen()}})[v]||(()=>{}))();scrollTo(0,0)}
+ (({home,group,map,party,free,resume:resumeRun,ach:achs,daily:playDaily,melody:()=>melody(),freego:()=>freeStart(),tvquick:startTvQuick,tvlevel:()=>playLevel(nextTvLevel()),tvroom:()=>canReviewRoom()&&reviewStart(),reviewjoin:()=>reviewJoinForm(),reviewcreate:()=>canReviewRoom()&&reviewCreateForm(),portalcreate:()=>{wishTopic(groupPreferredSource);openPortalRoom(roomPortal()+(TV?'/tv':'/game/zerek'))},blitz:soloBlitz,sets,solo,packs,lb:()=>{lbEdit=false;lbRows=null;lbScreen()}})[v]||(()=>{}))();scrollTo(0,0)}
 function freeStart(){const f=P.free;startSolo({mode:'free',title:()=>U().free,cats:f.c,qs:pick(f.k,f.c,f.d)})}
 const tog=(arr,v)=>{const i=arr.indexOf(v);if(i>=0){if(arr.length>1)arr.splice(i,1)}else arr.push(v)};
 const localGamePaused=()=> (cur==='play'||(cur==='melody'&&window._M))&&(backgroundPaused||!!$('.tvp'));
@@ -2836,6 +2973,26 @@ function blockPausedInput(e){
 // Capture is required for the melody button's own onclick and the native year slider.
 for(const type of ['click','keydown','pointerdown','mousedown','touchstart','input'])
  document.addEventListener(type,blockPausedInput,{capture:true,passive:false});
+/* The browser's Back steps back inside the game and leaves it only from the main screen. TV remotes have their own handler below. */
+let guarded=!!(history.state&&history.state.zerek); // after a reload our own entry is still the current one
+function guardBack(){if(TV||guarded||cur==='home')return;try{history.pushState({zerek:1},'');guarded=true}catch(e){}}
+function askLeave(){
+ if($('#leave-game'))return;const u=U(),d=document.createElement('div');timerPause();loopStop();buzzAnswerPause();
+ d.className='tvp';d.id='leave-game';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
+ d.innerHTML=`<h2 class="sec">${u.leaveQ}</h2><button class="btn" id="leave-stay">${u.cancel}</button><button class="btn g" id="leave-now">${u.leaveB}</button>`;document.body.appendChild(d);
+ $('#leave-stay').onclick=()=>{d.remove();timerResume();buzzAnswerResume();if(tm&&!tm.paused)loopStart()};$('#leave-now').onclick=()=>{d.remove();go('quit')};$('#leave-stay').focus();
+}
+function stepBack(){
+ const exit=$('#review-room-exit'),leave=$('#leave-game');
+ if(exit){exit.remove();return rDraw(true)}
+ if(leave)return $('#leave-stay').click();
+ if(R&&cur==='room')return askReviewExit();
+ if(cur==='edit')return closeEditor(false);
+ if(cur==='play'&&(B||G&&G.party))return askLeave();
+ if(cur==='play')return go('quit');
+ const b=$('.top [data-go="home"],.top [data-go="solo"]');if(b)b.click();else go('home')}
+document.addEventListener('click',()=>setTimeout(guardBack,0));
+addEventListener('popstate',e=>{if(TV)return;if(e.state&&e.state.zerek){guarded=true;return}guarded=false;if(cur==='home'){history.back();return}stepBack();guardBack()});
 document.addEventListener('submit',e=>{if(e.target.id==='review-join-form'){e.preventDefault();reviewJoin()}if(e.target.id==='review-create-form'){e.preventDefault();reviewCreate()}});
 document.addEventListener('click',e=>{
  const t=e.target.closest('button');if(!t)return;AC();
@@ -2860,16 +3017,16 @@ document.addEventListener('click',e=>{
  if(t.id==='tobet')return betScreen();
  if(t.id==='bready')return blitzTurn();
  if(t.id==='bznext')return blitzHand();
- if(t.id==='snew'){E={set:{id:Date.now().toString(36),title:'',qs:[]},form:blankForm()};S.draft=E;save();return editor()}
+ if(t.id==='snew')return openEditor({id:Date.now().toString(36),title:'',qs:[]});
  if(t.id==='simp'){$('#impbox').innerHTML=`<div class="panel"><h3>${U().importT}</h3><textarea class="code" id="impta" aria-label="${U().importT}"></textarea><p class="sub err" id="imperr" role="alert"></p><button class="btn" id="impgo">${U().importGo}</button></div>`;return $('#impta').focus()}
  if(t.id==='impgo')return importCode();
  if(t.id==='helpok')return window._H&&window._H();
  if(t.dataset.ps)return playSet(t.dataset.ps);
  if(t.dataset.pp)return partySet(t.dataset.pp);
- if(t.dataset.ed){const st=getSet(t.dataset.ed);E={set:JSON.parse(JSON.stringify(st)),form:blankForm()};return editor()}
+ if(t.dataset.ed){const st=getSet(t.dataset.ed)||(draftOf(t.dataset.ed)||{}).set;return st?openEditor(st):sets()}
  if(t.dataset.sh)return shareCode(t.dataset.sh);
  if(t.dataset.dl){E={del:t.dataset.dl};sets();E=null;return}
- if(t.dataset.delok){S.sets=(S.sets||[]).filter(x=>x.id!==t.dataset.delok);save();return sets()}
+ if(t.dataset.delok){S.sets=(S.sets||[]).filter(x=>x.id!==t.dataset.delok);dropDraft(t.dataset.delok);save();return sets()}
  if(t.dataset.qt){readForm();E.form.type=t.dataset.qt;return editor()}
  if(t.dataset.tok!==undefined){readForm();E.form.ok=t.dataset.tok==='1';return editor()}
  if(t.dataset.eq!==undefined){readForm();const x=E.set.qs[+t.dataset.eq];E.form={i:+t.dataset.eq,type:x.type,q:x.q,a:x.type==='tf'?['','','','']:x.a.concat(['','','','']).slice(0,4),ok:!!x.ok,f:x.f||''};editor();return $('#qform').scrollIntoView({block:'start'})}
@@ -2997,7 +3154,7 @@ if(TV){
  let wt=0;addEventListener('wheel',e=>{e.preventDefault();const n=performance.now();if(!e.deltaY||n-wt<160||waitBuzz())return;wt=n;send(at(),e.deltaY>0?'ArrowDown':'ArrowUp')},{passive:false});
 }
 document.documentElement.lang=S.lang;
-if(S.draft&&S.draft.set){E=S.draft;E.form=E.form||blankForm();editor()}else home();
+if(S.draft&&S.draft.set){E=S.draft;E.form=E.form||blankForm();editor()}else if(S.run&&S.run.open&&loadRun())resumeScreen();else home();
 resumeReviewFromUrl();
 }
 </script>

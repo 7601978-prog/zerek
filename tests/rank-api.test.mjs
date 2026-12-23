@@ -4,7 +4,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { readFileSync } from 'node:fs';
 import { onRequestGet,onRequestPost,onRequestPut,onRequestDelete } from '../functions/api/lb.js';
 import { dailyQuestions } from '../functions/api/rank-proof.js';
-import { QS } from '../functions/api/rank-questions.js';
+import { QS, PACK_QS } from '../functions/api/rank-questions.js';
 
 function setup(){
  const sqlite=new DatabaseSync(':memory:');
@@ -24,7 +24,10 @@ test('new leaderboard score cannot be set by arbitrary client totals; a valid ti
  r=await onRequestPut(request('PUT',{...identity,mode:'daily',day,ids}));
  assert.equal(r.status,201);
  const {token}=await r.json();
- const proof=ids.map(id=>{const q=QS[id];return {id,a:q.c==='yr'?q.y:q.c==='tf'?q.ok:0,left:q.c==='tf'?12:q.c==='yr'||q.d===3?25:20,extra:false,bet:0};});
+ const proof=ids.map(id=>{const q=QS.concat(PACK_QS).find(x=>x.id===id);return {id,a:q.c==='yr'?q.y:q.c==='tf'?q.ok:0,left:(q.c==='tf'?12:q.c==='yr'||q.d===3?25:20)-2,extra:false,bet:0};});
+ r=await onRequestPost(request('POST',{...identity,run:token,proof}));
+ assert.equal(r.status,400,'seven answers cannot be ready the moment the game starts');
+ sqlite.prepare('UPDATE lb_runs SET started=started-60000').run();
  r=await onRequestPost(request('POST',{...identity,run:token,proof}));
  assert.equal(r.status,200); const score=(await r.json()).score;
  assert.ok(score>0);
@@ -40,4 +43,12 @@ test('body and request rate limits are enforced',async()=>{
  assert.equal((await onRequestPost(request('POST',{...identity,n:'x'.repeat(40000)}))).status,413);
  for(let n=0;n<20;n++)assert.equal((await onRequestPost(request('POST',identity))).status,200);
  assert.equal((await onRequestPost(request('POST',identity))).status,429);
+});
+test('a crude nickname is refused, and one saved earlier is not shown',async()=>{
+ const {sqlite,env,identity,request}=setup();
+ const r=await onRequestPost(request('POST',{...identity,n:'f u c k'}));
+ assert.equal(r.status,400);assert.equal((await r.json()).error,'bad_name');
+ assert.equal((await onRequestPost(request('POST',identity))).status,200);
+ sqlite.prepare("UPDATE lb SET n='fuuuck'").run();
+ assert.equal((await (await onRequestGet({env})).json()).rows[0].n,'•••');
 });

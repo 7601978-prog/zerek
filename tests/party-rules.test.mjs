@@ -8,7 +8,7 @@ const placeCode = html.match(/const placeOf=[\s\S]*?(?=function board\()/)[0];
 const question = (id,c,d,q,emo) => ({id,c,d,t:{kk:{q}},...(emo?{emo}:{})});
 const peak1 = question(1,'kz',2,'Қазақстандағы ең биік шың?');
 const peak2 = question(2,'tf',2,'Хан Тәңірі — Қазақстандағы ең биік шың.');
-const setup = QS => new Function('QS','S',`const shuffle = a=>a.slice();${topicCode}${blitzCode}${placeCode};return {partyPick,partyBlitzDecks,partyTopic,placeOf,podiumHeight};`)(QS,{seen:[]});
+const setup = QS => new Function('BANK','S',`const shuffle = a=>a.slice();${topicCode}${blitzCode}${placeCode};return {partyPick,partyBlitzDecks,partyTopic,placeOf,podiumHeight};`)(QS,{seen:[]});
 test('group question picker avoids alternate versions of a known repeated topic and year in buzzer',()=>{
  const other=question(3,'kz',2,'Басқа сұрақ?'),year=question(4,'yr',2,'Қай жылы?');
  const rules=setup([peak1,peak2,other,year]);
@@ -35,4 +35,18 @@ test('tied players receive the same competition rank and podium height',()=>{
  assert.deepEqual(s.map(p=>rules.placeOf(s,p)),[1,2,2,4]);
  assert.equal(rules.podiumHeight(rules.placeOf(s,s[1])),rules.podiumHeight(rules.placeOf(s,s[2])));
  assert.equal(rules.placeOf(s,null),0);
+});
+test('no level, free game or blitz start asks about one fact twice',()=>{
+ const from=html.indexOf('const RAW='),to=html.indexOf('/* ============ ИНТЕРФЕЙС');
+ const levels=html.match(/const LEVELS=(\[[\s\S]+?\]);/)[1];
+ const pickCode=html.match(/const catOf=q=>[\s\S]*?(?=\/\/ The built-in bank)/)[0];
+ const game=new Function(`const S={lang:'kk',seen:[]};const ALL=['muz','maq','emo','kz','sal','jum','bil','tf','yr'];
+  const shuffle=(a,r=Math.random)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  ${html.slice(from,to)}${pickCode}${topicCode}${blitzCode}
+  const LEVELS=${levels};const markSeen=q=>{S.seen=S.seen.filter(x=>x!==q.id).concat(q.id).slice(-200)};
+  return {LEVELS,ALL,BANK,pick,partyPick,partyTopic,blitzPool,markSeen,S};`)();
+ const unique=(qs,name)=>assert.equal(new Set(qs.map(game.partyTopic)).size,qs.length,name);
+ assert.equal(game.BANK.length,321);
+ game.LEVELS.forEach((L,i)=>{for(let n=0;n<100;n++){const qs=game.pick(L.k,L.c,L.d);assert.equal(qs.length,L.k);unique(qs,'level '+(i+1));qs.forEach(game.markSeen)}});
+ for(let n=0;n<100;n++){unique(game.pick(20,game.ALL,[1,2]),'free');unique(game.partyPick(20,game.ALL,[1,2,3]),'room');unique(game.blitzPool().slice(0,120),'blitz')}
 });

@@ -1,5 +1,6 @@
 // Public leaderboard. Published scores are derived from a completed answer proof.
 import { validPlan, verifyProof } from './rank-proof.js';
+import { cleanName, crudeName } from './nickname.js';
 const J = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
 const ok = (s, re) => typeof s === 'string' && re.test(s);
 const ID = /^[0-9a-f]{16}$/, KEY = /^[0-9a-f]{32}$/, RUN = /^[0-9a-f-]{36}$/;
@@ -41,7 +42,6 @@ async function input({request,env}) {
   if (await limited(request,env,x.id)) return {error:J({error:'rate_limited'},429)};
   return {x};
 }
-const name = x=>String(x||'').replace(/[\u0000-\u001f\u007f<>]/g,'').replace(/\s+/g,' ').trim().slice(0,20);
 async function owns(db,x) {
   return !!(await db.prepare('SELECT id FROM lb WHERE id=?1 AND k=?2').bind(x.id,x.k).first());
 }
@@ -49,7 +49,8 @@ const todayNear = day => ok(day,DAY) && Math.abs(Date.parse(day+'T00:00:00Z')-Da
 
 export async function onRequestGet({ env }) {
   const { results } = await env.LB_DB.prepare('SELECT id,n,b,d,dd,s,t FROM lb ORDER BY at DESC LIMIT 1000').all();
-  return J({ rows: results || [] });
+  // Names saved before the check stay in the table, but a crude one is not shown.
+  return J({ rows: (results || []).map(row => crudeName(row.n) ? { ...row, n: '•••' } : row) });
 }
 
 // Start a ranked run. A ticket belongs to one leaderboard player and one question plan.
@@ -69,8 +70,8 @@ export async function onRequestPut(context) {
 
 export async function onRequestPost(context) {
   const {env}=context, {x,error}=await input(context); if(error)return error;
-  const db=env.LB_DB,n=name(x.n);
-  if(!n)return J({error:'bad_name'},400);
+  const db=env.LB_DB,n=cleanName(x.n);
+  if(!n||crudeName(n))return J({error:'bad_name'},400);
   // Existing unverified historical records remain readable. Registration and
   // old clients can edit a nickname, but cannot write numeric ranking values.
   await db.prepare('INSERT INTO lb (id,k,n,at) VALUES (?1,?2,?3,?4) ON CONFLICT(id) DO UPDATE SET n=excluded.n,at=excluded.at WHERE lb.k=excluded.k').bind(x.id,x.k,n,Date.now()).run();

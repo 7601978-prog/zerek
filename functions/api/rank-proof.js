@@ -1,29 +1,38 @@
-import { QS, LEVELS } from './rank-questions.js';
+import { QS, PACK_QS, LEVELS } from './rank-questions.js';
 
-export function dailyQuestions(day) {
+const BANK = QS.concat(PACK_QS);
+const byId = new Map(BANK.map(q=>[q.id,q]));
+const catOf = q => q.cat || q.c;
+// Nobody reads a question and answers it faster than this.
+const FASTEST_ANSWER = 700, FEEDBACK = 300;
+
+// The page cached by an installed copy may still use the older plan built from the built-in questions only.
+export const dailyQuestions = day => dailyPlan(day, BANK, (x,z)=>x===z||!!x.topic&&x.topic===z.topic, catOf);
+export const olderDailyQuestions = day => dailyPlan(day, QS, (x,z)=>x===z, q=>q.c);
+function dailyPlan(day, bank, same, cat) {
   const seed = 'bilgir'+day;
   let h = 1779033703 ^ seed.length;
   for (let i=0;i<seed.length;i++) { h=Math.imul(h^seed.charCodeAt(i),3432918353); h=h<<13|h>>>19; }
   const rng = () => { h=Math.imul(h^h>>>16,2246822507); h=Math.imul(h^h>>>13,3266489909); return ((h^=h>>>16)>>>0)/4294967296; };
-  const shuffled = [...QS];
+  const shuffled = [...bank];
   for (let i=shuffled.length-1;i>0;i--) { const j=Math.floor(rng()*(i+1)); [shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]]; }
   const out=[];
   for (const d of [1,1,2,2,2,3,3]) {
-    const q=shuffled.find(x=>x.d===d&&!out.includes(x)&&out.filter(z=>z.c===x.c).length<2);
+    const q=shuffled.find(x=>x.d===d&&!out.some(z=>same(x,z))&&out.filter(z=>cat(z)===cat(x)).length<2);
     if(q) out.push(q);
   }
   return out.map(q=>q.id);
 }
-const question = id => Number.isInteger(id) ? QS[id] : undefined;
+const question = id => byId.get(id);
 export function validPlan(mode, level, day, ids) {
-  if (!Array.isArray(ids) || !ids.length || ids.length > QS.length || new Set(ids).size !== ids.length || !ids.every(question)) return false;
-  if (mode === 'daily') return JSON.stringify(ids) === JSON.stringify(dailyQuestions(day));
+  if (!Array.isArray(ids) || !ids.length || ids.length > BANK.length || new Set(ids).size !== ids.length || !ids.every(question)) return false;
+  if (mode === 'daily') return [dailyQuestions,olderDailyQuestions].some(plan=>JSON.stringify(ids)===JSON.stringify(plan(day)));
   if (mode === 'blitz') return ids.length >= 25 && ids.every(id=>question(id).c !== 'yr');
   const cfg = Number.isInteger(level) && LEVELS[level];
   if (mode !== 'level' || !cfg || ids.length !== cfg.k) return false;
-  const primary=QS.filter(q=>cfg.c.includes(q.c)&&cfg.d.includes(q.d));
-  const secondary=QS.filter(q=>cfg.c.includes(q.c));
-  const group = primary.length>=cfg.k ? primary : secondary.length>=cfg.k ? secondary : QS;
+  const primary=BANK.filter(q=>cfg.c.includes(catOf(q))&&cfg.d.includes(q.d));
+  const secondary=BANK.filter(q=>cfg.c.includes(catOf(q)));
+  const group = primary.length>=cfg.k ? primary : secondary.length>=cfg.k ? secondary : BANK;
   return ids.every(id=>group.includes(question(id))) && ids.every((id,index)=>index===0||question(ids[index-1]).d<=question(id).d);
 }
 function correct(q, answer) {
@@ -40,10 +49,10 @@ export function verifyProof(run, proof, elapsedMs, melody) {
     for (let i=0;i<proof.length;i++) {
       const a=proof[i], q=question(ids[i%ids.length]);
       if (!a || !q || a.id!==q.id || (q.c==='tf' ? typeof a.a!=='boolean' : !Number.isInteger(a.a)||a.a<0||a.a>3)) return null;
-      if (correct(q,a.a)) { score+=100+25*Math.min(streak,8); streak++; right++; minimumMs+=250; }
-      else { streak=0; minimumMs+=650; }
+      if (correct(q,a.a)) { score+=100+25*Math.min(streak,8); streak++; right++; minimumMs+=FASTEST_ANSWER+250; }
+      else { streak=0; minimumMs+=FASTEST_ANSWER+650; }
     }
-    if (minimumMs > 60650) return null;
+    if (minimumMs > 60000+650) return null;
     return {score,stars:0};
   }
   if (proof.length!==ids.length) return null;
@@ -54,14 +63,15 @@ export function verifyProof(run, proof, elapsedMs, melody) {
     if (!q) return null;
     if (a.id!==ids[i]) {
       const cats=run.mode==='daily'?null:LEVELS[run.level].c;
-      if (skipped || ids.includes(a.id) || (cats&&!cats.includes(q.c))) return null;
+      if (skipped || ids.includes(a.id) || (cats&&!cats.includes(catOf(q)))) return null;
       skipped=true;
     }
     const base=q.c==='tf'?12:(q.c==='yr'||q.d===3?25:20);
     if (a.extra) { if(extraTime) return null; extraTime=true; }
     const T=base+(a.extra?10:0);
     if(!Number.isFinite(a.left)||a.left<0||a.left>T||(!a.extra&&a.extra!==false))return null;
-    minimumMs += (T-a.left)*1000;
+    if(a.a!==null&&(T-a.left)*1000<FASTEST_ANSWER-1)return null;
+    minimumMs += (T-a.left)*1000+(i?FEEDBACK:0);
     let ok=false,pts=0;
     if(q.c==='yr'){
       if(a.a!==null){if(!Number.isInteger(a.a)||a.a<q.min||a.a>q.max)return null;const df=Math.abs(a.a-q.y),ratio=Math.max(0,1-df/q.tol);pts=Math.round(1000*ratio/10)*10+(df===0?200:0);ok=ratio>=.5;}

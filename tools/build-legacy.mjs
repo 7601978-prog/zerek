@@ -34,7 +34,13 @@ html = html.replace(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi, (all, attrs, body
   if (/\bsrc\s*=|\btype\s*=/.test(attrs) || !body.trim()) return all;
   return "<script" + attrs + ">" + compile(body) + "</script>";
 });
-html = html.replace(/<meta charset="utf-8">/, '<meta charset="utf-8">\n<script src="assets/legacy-polyfills.js"></script>');
+// Only old TV browsers get the polyfills: phones and computers must not download them.
+const polyfillLoader = 'if(!window.Promise||!window.fetch||!window.URLSearchParams||!window.Map||!window.Set||!window.Symbol||!Object.assign||!Object.entries||!Object.fromEntries||' +
+  '!Array.from||!Array.prototype.includes||!Array.prototype.flat||!Array.prototype.flatMap||!String.prototype.padStart||!window.Element||!Element.prototype.closest||!Element.prototype.append||' +
+  '!Element.prototype.replaceChildren||!window.KeyboardEvent||!("key" in KeyboardEvent.prototype)||!window.CSS||!CSS.supports||!CSS.supports("display","grid"))' +
+  'document.write(\'<script src="assets/legacy-polyfills.js"><\\/script>\');';
+parse(polyfillLoader, { ecmaVersion: 5 });
+html = html.replace(/<meta charset="utf-8">/, meta => meta + "\n<script>" + polyfillLoader + "</script>");
 html = html.replace("</head>", '<link rel="stylesheet" href="assets/legacy-tv.css">\n</head>');
 writeFileSync(htmlPath, html);
 writeFileSync("public/pwa.js", compile(readFileSync("public/pwa.js", "utf8")));

@@ -151,11 +151,15 @@ async function join(db,body,now){
   }
   return J({...await snapshot(db,{code:body.code,id,is_host:0}),token},201);
 }
-const stateKeys=['z','ph','k','src','d','n','sc','sk','a','g','lead','now','dl','qs','i','t0','T','o','_reviewCursor'];
+const stateKeys=['z','ph','k','src','d','n','sc','sk','a','g','lead','now','dl','qs','i','t0','T','o','own','ot','_reviewCursor'];
 const questionId=id=>integer(id,0,1000000)||matches(id,SRC);
 const playerMap=(value,check)=>isObject(value)&&Object.entries(value).length<=MAX_PLAYERS&&Object.entries(value).every(([key,item])=>matches(key,PLAYER_ID)&&check(item));
 const goodAnswer=o=>onlyKeys(o,['v','t'])&&integer(o.v,-10000,10000)&&integer(o.t,0,Number.MAX_SAFE_INTEGER);
 const goodResult=o=>onlyKeys(o,['p','ok'])&&integer(o.p,0,1000000000)&&typeof o.ok==='boolean';
+// The host's own questions: plain text of limited length, shown to guests as text.
+const text=(value,max)=>typeof value==='string'&&value.length<=max;
+const goodOwn=own=>isObject(own)&&Object.entries(own).length<=20&&Object.entries(own).every(([id,q])=>/^own_\d{1,2}$/.test(id)&&onlyKeys(q,['c','q','a','ok','f'])&&
+  text(q.q,200)&&text(q.f,200)&&(q.c==='tf'?typeof q.ok==='boolean':q.c==='my'&&Array.isArray(q.a)&&q.a.length>=2&&q.a.length<=4&&q.a.every(a=>text(a,80))));
 function validState(s){
   if(!onlyKeys(s,stateKeys)||s.z!=='zerek'||!PHASES.has(s.ph)||!integer(s.k,1,1000000)||
     !matches(s.src,SRC)||!Array.isArray(s.d)||!s.d.length||s.d.length>3||!s.d.every(v=>integer(v,1,3))||
@@ -165,6 +169,7 @@ function validState(s){
   if(s.sk!==undefined&&!playerMap(s.sk,n=>integer(n,0,100)))return false;
   if(s.a!==undefined&&!playerMap(s.a,goodAnswer))return false;
   if(s.g!==undefined&&!playerMap(s.g,goodResult))return false;
+  if(s.ot!==undefined&&!text(s.ot,40)||s.own!==undefined&&!goodOwn(s.own))return false;
   if(s.ph==='set')return true;
   if(!Array.isArray(s.qs)||s.qs.length!==s.n||!s.qs.every(questionId)||
     !integer(s.i,-1,s.qs.length)||!integer(s.dl,0,Number.MAX_SAFE_INTEGER))return false;

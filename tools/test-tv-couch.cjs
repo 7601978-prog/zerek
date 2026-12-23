@@ -35,11 +35,11 @@ async function geometry(page,label){
    const previous=(await focus(page)).answer;await raw(page,461);await waitFocus(page,'#tvgo');
    const remaining=await page.locator('#tn').textContent();await page.waitForTimeout(1100);assert.equal(await page.locator('#tn').textContent(),remaining);
    await geometry(page,label+'-pause');await raw(page,10009);await waitFocus(page,'[data-a="'+previous+'"]');
-   await page.waitForTimeout(500);await raw(page,13);await raw(page,13,'keyup');await waitFocus(page,'#next');
+   await page.waitForTimeout(800);await raw(page,13);await raw(page,13,'keyup');await waitFocus(page,'#next');
    assert((await page.locator('.tv-answer-result strong').textContent()).trim());await geometry(page,label+'-feedback');
    await page.evaluate(()=>document.activeElement.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',repeat:true,bubbles:true,cancelable:true})));assert.equal(await page.locator('.tv-feedback').count(),1);
    await page.waitForTimeout(750);await page.keyboard.press('Enter');
-   for(let q=2;q<=5;q++){await waitFocus(page,'[data-a="0"]');assert.equal(await page.locator('.qcard .num').textContent(),q+' / 5');await page.waitForTimeout(450);await page.keyboard.press('Enter');await waitFocus(page,'#next');assert.equal(await page.locator('.tv-feedback').count(),1);await geometry(page,label+'-feedback-'+q);await page.waitForTimeout(450);await page.keyboard.press('Enter')}
+   for(let q=2;q<=5;q++){await waitFocus(page,'[data-a="0"]');assert.equal(await page.locator('.qcard .num').textContent(),q+' / 5');await page.waitForTimeout(750);await page.keyboard.press('Enter');await waitFocus(page,'#next');assert.equal(await page.locator('.tv-feedback').count(),1);await geometry(page,label+'-feedback-'+q);await page.waitForTimeout(450);await page.keyboard.press('Enter')}
    await waitFocus(page,'[data-go="tvquick"]');assert.equal(await page.locator('.stats').count(),1);await geometry(page,label+'-result');
    await page.keyboard.press('Escape');await waitFocus(page,'[data-go="tvquick"]');await page.keyboard.press('ArrowRight');assert(['group','tvroom'].includes((await focus(page)).go));assert.equal(await page.locator('[data-go="party"]').count(),0,'Shared-device group mode is not offered');if((await focus(page)).go==='group'){await page.waitForTimeout(450);await page.keyboard.press('Enter');await waitFocus(page,'[data-go="portalcreate"]');await geometry(page,label+'-group')}
 

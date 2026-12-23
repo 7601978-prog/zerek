@@ -62,7 +62,7 @@ const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.webp
         assert.equal(await page.locator('.tvp').count(),0,'legacy Back must resume regardless of stale focus');
         await pause(page);
       }
-      await click(page,'#tvgo');await page.keyboard.press('1');
+      await click(page,'#tvgo');await tick(page,800);await page.keyboard.press('1');
       assert.equal(await page.locator('.fb').count(),1);
       await pause(page);await click(page,'#next');
       assert.equal(await page.locator('.fb').count(),1);
@@ -100,7 +100,7 @@ const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.webp
       assert.equal(await page.locator('#yrng').inputValue(),before);
       assert.equal(await page.locator('#yv').textContent(),before);
       await noFeedback(page);
-      await click(page,'#tvgo');await click(page,'[data-yd="1"]');
+      await click(page,'#tvgo');await tick(page,800);await click(page,'[data-yd="1"]');
       assert.equal(Number(await page.locator('#yrng').inputValue()),Number(before)+1);
       await click(page,'#yok');assert.equal(await page.locator('.fb').count(),1);
       assert.deepEqual(errors,[]);await context.close();
@@ -108,7 +108,7 @@ const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.webp
     // A Blitz transition already scheduled before pausing must also wait.
     {
       const {page,context,errors}=await open();
-      await click(page,'[data-go="solo"]');await click(page,'[data-go="blitz"]');await tick(page,2500);
+      await click(page,'[data-go="solo"]');await click(page,'[data-go="blitz"]');await tick(page,3300);
       await click(page,'[data-z]');
       await page.evaluate(()=>window.beforeBlitz=document.querySelector('[data-z]'));
       await pause(page);const score=await page.locator('#zs').textContent();
@@ -130,7 +130,7 @@ const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.webp
       await free(page,'muz');await background(page,true);
       await click(page,'#lt');await click(page,'#ls');await click(page,'[data-a]');
       await noFeedback(page);assert.equal(await page.locator('#lt').isEnabled(),true);
-      await background(page,false);await click(page,'[data-a]');
+      await background(page,false);await tick(page,800);await click(page,'[data-a]');
       await background(page,true);await click(page,'#next');
       assert.equal(await page.locator('.fb').count(),1);
       await background(page,false);await click(page,'#next');
@@ -159,7 +159,7 @@ const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.webp
       const {page,context,errors}=await open(true,{stars:{0:1,1:1}});
       await click(page,'[data-go="solo"]');await click(page,'[data-go="map"]');await click(page,'[data-lv="2"]');await tick(page,2500);
       for(let i=0;i<7;i++){
-        await click(page,'[data-a]');await click(page,'#next');
+        await tick(page,800);await click(page,'[data-a]');await click(page,'#next');
         if(await page.locator('[data-bet="0"]').count())await click(page,'[data-bet="0"]');
       }
       await click(page,'#mgo');await pause(page);await tick(page,3000);

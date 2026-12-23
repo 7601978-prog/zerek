@@ -45,7 +45,41 @@ function observe(tv){tv.on('websocket',s=>{if(!new URL(s.url()).pathname.startsW
 async function leave(p){if(!code||p.isClosed())return false;return p.evaluate(code=>{const s=(window.__zerekSmokeSockets||[]).findLast(w=>w.readyState===WebSocket.OPEN&&new URL(w.url).pathname===`/api/v1/rooms/${code}/ws`);if(!s)return false;return new Promise(resolve=>{const t=setTimeout(()=>resolve(false),5000);s.addEventListener('close',e=>{clearTimeout(t);resolve(e.code===1000||e.reason==='left')},{once:true});s.send(JSON.stringify({t:'leave'}))})},code).catch(()=>false)}
 const question=(f,i)=>f.locator('.qcard .num').filter({hasText:new RegExp(`^${i+1} / 5$`)}).waitFor();
 try{
- const tv=await open(1280,720,'ru',true);observe(tv);await tv.goto(portal+'/tv',{waitUntil:'domcontentloaded'});const tile=tv.locator('.tv-tile').filter({hasText:/Зерек|Zerek/i}).first();await tile.waitFor();await tile.focus();await tv.keyboard.press('Enter');
+ const tv=await open(1280,720,'ru',true);observe(tv);
+ // The main Zerek tile is the actual TV remote game, never an implicit room host.
+ // Fail closed if the portal regresses: count and intercept the room POST before it can create a fixture.
+ const roomCreateUrl=url=>url.origin===portal&&(url.pathname==='/api/v1/rooms'||url.pathname==='/api/v1/rooms/');
+ let implicitRoomCreates=0;
+ const rejectImplicitRoom=async route=>{
+  if(route.request().method()==='POST'){
+   implicitRoomCreates++;
+   return route.fulfill({status:409,contentType:'application/json',body:'{}'});
+  }
+  return route.continue();
+ };
+ await tv.route(roomCreateUrl,rejectImplicitRoom);
+ try{
+  await tv.goto(portal+'/tv',{waitUntil:'domcontentloaded'});
+  const remote=tv.locator('[data-tv-game-launch="zerek"]');
+  await remote.waitFor();assert.equal(await remote.count(),1);
+  await remote.focus();await tv.keyboard.press('Enter');
+  await tv.waitForURL(u=>u.pathname==='/tv/play/zerek');
+  await tv.locator('.gameframe[data-status=ready]').waitFor({state:'visible'});
+  const solo=frame(tv);
+  const start=solo.locator('[data-go="tvquick"]');await start.waitFor();
+  await start.focus();await tv.keyboard.press('Enter');
+  const answer=solo.locator('[data-a="0"]');await answer.waitFor();
+  await question(solo,0);await tv.waitForTimeout(500);await answer.focus();await tv.keyboard.press('Enter');
+  await solo.locator('#next').waitFor();
+  assert.equal(implicitRoomCreates,0,'TV remote tile must not create a generic room');
+  await shot(tv,'remote-solo');
+  // Return to the catalogue while the forbidden implicit POST is still intercepted.
+  await tv.goto(portal+'/tv',{waitUntil:'domcontentloaded'});
+  assert.equal(implicitRoomCreates,0,'TV solo navigation unexpectedly created a room');
+  console.log('PASS Zerek TV remote tile: direct solo route, first answer, no room creation');
+ }finally{await tv.unroute(roomCreateUrl,rejectImplicitRoom)}
+ // Shared play is now a separate, deliberate selection; keep the full controller regression.
+ const tile=tv.locator('[data-tv-shared-room-launch="zerek"]');await tile.waitFor();assert.equal(await tile.count(),1);await tile.focus();await tv.keyboard.press('Enter');
  await tv.waitForURL(u=>/\/tv\/room\/\d{6}$/.test(u.pathname));code=new URL(tv.url()).pathname.split('/').at(-1);const qr=tv.locator('.tv-join img[alt="QR"]');await qr.waitFor();assert.match(await qr.getAttribute('src'),/^data:image\/png;base64,/);assert.equal((await tv.locator('.code-big').textContent()).trim(),code);assert.match(await tv.locator('.tv-url').textContent(),new RegExp(`/room/${code}`));console.log('Room created:',code,'QR and manual code visible');await shot(tv,'lobby');
  const phones=await Promise.all([open(390,844,'kk'),open(360,740,'ru'),open(320,640,'en')]);
  for(let j=0;j<3;j++){const p=phones[j];await p.goto(portal+'/room/'+code,{waitUntil:'domcontentloaded'});await p.locator('#nm').fill(names[j]);await p.locator('.row .btn.primary').tap();await p.locator('.room .players').waitFor()}

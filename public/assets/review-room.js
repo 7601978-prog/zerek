@@ -361,8 +361,10 @@
   };
   Session.prototype.leave = function () { return this.host ? this.close() : this._end('leave'); };
 
-  function create() {
-    return request({op: 'create'}).then(function (packet) { return new Session(packet, packet.token, 0); });
+  function create(name) {
+    var body = {op: 'create'};
+    if (name !== undefined) body.name = String(name).trim();
+    return request(body).then(function (packet) { return new Session(packet, packet.token, 0); });
   }
 
   function join(code, name) {

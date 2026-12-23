@@ -27,7 +27,8 @@ const mime = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css
       await page.goto(origin + (tv ? '/?device=tv' : '/'));
       if (tv) assert.equal(await page.locator('html').getAttribute('data-ft-device'), 'tv');
       const click = selector => page.locator(selector).evaluate(button => button.click());
-      await click('[data-go="party"]');
+      await page.evaluate(()=>go('party')); // Legacy local mechanics remain regression-tested.
+
       await click('#pm [data-m="buzz"]');
       await click('#pgo');
       assert.equal(await page.locator('.cnt').textContent(), '3');

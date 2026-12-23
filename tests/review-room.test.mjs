@@ -130,3 +130,58 @@ test('a new match can accept a fresh answer to question index zero',async()=>{
   assert.equal(reconnected.state.ph,'q');
   assert.equal(reconnected.state.qs[0],2);
 });
+
+test('phone host participates, controls state and keeps guest answers private',async()=>{
+  const {call}=setup();
+  for(const name of ['',null,123,'<>  '])assert.equal((await call({op:'create',name})).status,400);
+  const room=await call({op:'create',name:' <Айша>  '});
+  assert.equal(room.status,201);
+  assert.equal(room.host,true);
+  assert.equal(room.screen,false);
+  assert.notEqual(room.me,'screen');
+  assert.deepEqual(room.players,[{id:room.me,name:'Айша'}]);
+  const guest=await join(call,room,'Дана');
+  assert.equal(guest.screen,false);
+  assert.equal(guest.host,false);
+  assert.deepEqual(guest.players,[{id:room.me,name:'Айша'},{id:guest.me,name:'Дана'}]);
+  const reopened=await poll(call,room,room);
+  assert.equal(reopened.host,true);
+  assert.equal(reopened.screen,false);
+  assert.deepEqual(reopened.players,guest.players);
+  assert.equal((await auth(call,room,guest,'close')).status,403);
+  const l=lobby(room.me),go=gameState(l,[room,guest]),q=question(go);
+  for(const state of [l,go,q])assert.equal((await write(call,room,state)).status,200);
+  // The host plays locally and publishes its answer together with the room state.
+  const hostAnswer={v:1,t:q.t0};
+  const qWithHost={...q,k:q.k+1,a:{[room.me]:hostAnswer}};
+  assert.equal((await write(call,room,qWithHost)).status,200);
+  const publicState=await poll(call,room,guest);
+  assert.deepEqual(publicState.state.a[room.me],{});
+  assert.deepEqual(publicState.state.o,[{i:1},{i:0}]);
+  assert.equal((await action(call,room,guest,{a:'ans',i:0,v:0})).status,200);
+  const host=await poll(call,room,room);
+  assert.equal(host.actions.length,1);
+  assert.equal(host.actions[0].from,guest.me);
+  assert.deepEqual(host.state.a[room.me],hostAnswer);
+  const closed=await auth(call,room,room,'close');
+  assert.equal(closed.status,200);
+  assert.equal(closed.host,true);
+  assert.equal(closed.screen,false);
+  assert.equal((await poll(call,room,guest)).status,410);
+});
+
+test('phone host counts toward the eight simultaneous players',async()=>{
+  const {call}=setup();const room=await call({op:'create',name:'Host'});
+  const joins=await Promise.all(Array.from({length:10},(_,index)=>join(call,room,`P${index}`)));
+  assert.equal(joins.filter(p=>p.status===201).length,7);
+  assert.equal(joins.filter(p=>p.status===409&&p.error==='room_full').length,3);
+  const snapshot=await poll(call,room,room);
+  assert.equal(snapshot.players.length,8);
+  assert.equal(snapshot.players[0].id,room.me);
+  const guest=joins.find(p=>p.status===201);
+  const left=await auth(call,room,guest,'leave');
+  assert.equal(left.players.length,7);
+  assert.equal(left.players[0].id,room.me);
+  assert.equal((await join(call,room,'Replacement')).status,201);
+  assert.equal((await poll(call,room,room)).players.length,8);
+});

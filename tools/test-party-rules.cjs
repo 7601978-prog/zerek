@@ -20,7 +20,8 @@ const mime = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css
       await page.addInitScript(()=>localStorage.setItem('bilgir:v1',JSON.stringify({mute:true,lang:'ru',help:{pbuzz:1,pblitz:1},names:['Айша','Данияр','Мира']})));
       await page.clock.install();await page.goto(origin);
       const click=selector=>page.locator(selector).evaluate(button=>button.click());
-      await click('[data-go="party"]');await click(`#pm [data-m="${mode}"]`);
+      await page.evaluate(()=>go('party')); // Legacy local mechanics remain regression-tested.
+await click(`#pm [data-m="${mode}"]`);
       if(mode==='buzz'){
         const categories=await page.locator('#pc [data-c]:not([data-c="tf"])[aria-pressed="true"]').evaluateAll(items=>items.map(el=>el.dataset.c));
         for(const category of categories)await click(`#pc [data-c="${category}"]`);

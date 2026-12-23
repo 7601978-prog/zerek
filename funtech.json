@@ -1,22 +1,22 @@
 {
   "id": "zerek",
-  "version": "1.3.11",
+  "version": "1.3.12",
   "entry": "index.html",
   "i18n": {
     "kk": {
       "title": "Зерек — қазақша викторина",
-      "description": "Жалғыз да, достармен де ойнауға болатын көңілді викторина: 12 деңгей, күнделікті сынақ, Блиц 60, әуен жады, «Жылын тап» және бәс тігу. Компанияға кезекпен ойнау және «Батырма» режимі. Өз сұрақ жинағыңды жасауға болады. Теледидарда: сұрақ үлкен экранда, ал әркім жауапты өз телефонынан береді (QR-кодпен кіресіңдер).",
-      "rules": "Сұрақты оқы да, уақыт біткенше дұрыс жауапты бас: жылдам жауап көбірек ұпай әкеледі, қатарынан дұрыс жауап сериясы бонус береді. Жалғыз деңгейлерден өт, ал компанияда телефонды кезекпен бер немесе өз батырмаңды бірінші бас."
+      "description": "Жалғыз да, достармен де ойнауға болатын викторина: 12 деңгей, күнделікті сынақ, Блиц 60, әуен жады, «Жылын тап» және өз сұрақ жинағың. 2–8 ойыншы ортақ бөлмеге QR-кодпен немесе кодпен қосылып, әрқайсысы өз телефонынан жауап береді. Теледидар ортақ экран бола алады.",
+      "rules": "Сұрақты оқып, уақыт біткенше дұрыс жауапты таңда. Жылдамдық пен дұрыс жауаптар сериясы қосымша ұпай әкеледі. Бірге ойнағанда бөлме құр немесе кодпен қосыл. Әркім өз телефонынан жауап береді."
     },
     "ru": {
       "title": "Зерек — казахская викторина",
-      "description": "Весёлая викторина для одного и для компании: 12 уровней, задание дня, Блиц 60, музыкальная память, «Угадай год» и ставки. Для компании: игра по очереди и режим «Кнопка». Можно создать свой набор вопросов. На телевизоре: вопрос на большом экране, а каждый отвечает со своего телефона (вход по QR-коду).",
-      "rules": "Читай вопрос и жми правильный ответ, пока идёт таймер: быстрый ответ даёт больше очков, серия верных ответов даёт бонус. Одному проходи уровни, а в компании передавайте телефон по кругу или жмите свою кнопку первым."
+      "description": "Викторина для одного и для компании: 12 уровней, задание дня, Блиц 60, музыкальная память, «Угадай год» и собственные наборы вопросов. 2–8 игроков подключаются к общей комнате по QR-коду или коду, каждый отвечает со своего телефона. Телевизор может быть общим экраном.",
+      "rules": "Читай вопрос и выбирай правильный ответ до окончания таймера. Быстрота и серия правильных ответов приносят дополнительные очки. Для совместной игры создай комнату или войди по коду. Каждый отвечает со своего телефона."
     },
     "en": {
       "title": "Zerek — Kazakh quiz",
-      "description": "A cheerful quiz for one player or a group: 12 levels, a daily challenge, Blitz 60, melody memory, Guess the year and bets. For groups: take turns or race in Button mode. You can also make your own question set. On a TV: the question is on the big screen and everyone answers on their own phone (join by QR code).",
-      "rules": "Read the question and tap the right answer before time runs out: faster answers score more and a streak of right answers gives a bonus. Play the levels alone, or with friends pass the phone around or be first to hit your button."
+      "description": "A quiz for solo players and groups: 12 levels, daily challenges, Blitz 60, melody memory, Guess the year and custom question packs. 2–8 players join a shared room with a QR code or room code, and each answers on their own phone. A TV can act as the shared screen.",
+      "rules": "Read the question and choose an answer before time runs out. Faster and consecutive correct answers earn bonus points. Create a room or join with a code to play together. Every player answers on their own phone."
     }
   },
   "ageRating": 6,

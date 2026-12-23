@@ -87,7 +87,7 @@ async function snapshot(db,actor,cursor=0,actionsEnabled=false){
   const now=Date.now();
   if(!room||room.expires_at<=now)fail(410,'room_expired');
   if(room.closed)fail(410,'room_closed');
-  const {results:players}=await db.prepare(`SELECT id,name FROM review_room_members WHERE room_code=?1 AND is_host=0 ORDER BY joined_at,rowid`).bind(actor.code).all();
+  const {results:players}=await db.prepare(`SELECT id,name FROM review_room_members WHERE room_code=?1 AND id<>'screen' ORDER BY joined_at,rowid`).bind(actor.code).all();
   let state=parseState(room);
   if(state){
     // Translate elapsed server time into the TV clock's timeline, so the
@@ -110,9 +110,13 @@ async function snapshot(db,actor,cursor=0,actionsEnabled=false){
     actions=result.results.map(row=>({seq:row.seq,from:row.player_id,data:JSON.parse(row.action_json)}));
     if(actions.length)cursor=actions.at(-1).seq;
   }
-  return {ok:true,code:actor.code,me:actor.id,host:!!actor.is_host,screen:!!actor.is_host,players,state,cursor,actions};
+  return {ok:true,code:actor.code,me:actor.id,host:!!actor.is_host,screen:actor.id==='screen',players,state,cursor,actions};
 }
-async function create(db,now){
+async function create(db,body,now){
+  // Preserve existing TV rooms while allowing a named host to play on a phone.
+  const screen=body.name===undefined,name=screen?'TV':cleanName(body.name);
+  if(!name)fail(400,'bad_name');
+  const id=screen?'screen':crypto.randomUUID();
   await publicRate(db,now);
   const token=secret(),tokenHash=await hash(token);
   for(let i=0;i<16;i++){
@@ -121,10 +125,10 @@ async function create(db,now){
     const result=await db.batch([
       db.prepare('INSERT OR IGNORE INTO review_rooms(code,created_at,expires_at,creation_nonce) VALUES (?1,?2,?3,?4)').bind(code,now,now+TTL,tokenHash),
       db.prepare(`INSERT INTO review_room_members(room_code,id,name,token_hash,is_host,joined_at)
-        SELECT r.code,'screen','TV',?2,1,?3 FROM review_rooms r WHERE r.code=?1 AND r.creation_nonce=?2`).bind(code,tokenHash,now),
+        SELECT r.code,?4,?5,?2,1,?3 FROM review_rooms r WHERE r.code=?1 AND r.creation_nonce=?2`).bind(code,tokenHash,now,id,name),
     ]);
     if(changes(result[0])!==1)continue;
-    return J({...await snapshot(db,{code,id:'screen',is_host:1}),token},201);
+    return J({...await snapshot(db,{code,id,is_host:1}),token},201);
   }
   fail(503,'room_unavailable');
 }
@@ -136,7 +140,7 @@ async function join(db,body,now){
   const token=secret(),tokenHash=await hash(token),id=crypto.randomUUID();
   const inserted=await db.prepare(`INSERT INTO review_room_members(room_code,id,name,token_hash,is_host,joined_at)
     SELECT r.code,?2,?3,?4,0,?5 FROM review_rooms r WHERE r.code=?1 AND r.closed=0 AND r.expires_at>?5
-    AND (r.phase IS NULL OR r.phase='set') AND (SELECT COUNT(*) FROM review_room_members m WHERE m.room_code=r.code AND m.is_host=0) < ?6`).bind(body.code,id,name,tokenHash,now,MAX_PLAYERS).run();
+    AND (r.phase IS NULL OR r.phase='set') AND (SELECT COUNT(*) FROM review_room_members m WHERE m.room_code=r.code AND m.id<>'screen') < ?6`).bind(body.code,id,name,tokenHash,now,MAX_PLAYERS).run();
   if(changes(inserted)!==1){
     const room=await db.prepare('SELECT closed,expires_at,phase FROM review_rooms WHERE code=?1').bind(body.code).first();
     if(!room)fail(404,'room_not_found');
@@ -261,7 +265,7 @@ export async function onRequest({request,env}){
     const db=env.LB_DB;
     if(!db)fail(503,'room_unavailable');
     const body=await readBody(request),now=Date.now();
-    if(body.op==='create')return await create(db,now);
+    if(body.op==='create')return await create(db,body,now);
     if(body.op==='join')return await join(db,body,now);
     if(!matches(body.code,CODE))fail(400,'bad_code');
     const cursor=body.cursor===undefined?0:body.cursor;
@@ -272,7 +276,7 @@ export async function onRequest({request,env}){
     if(body.op==='action')return await sendAction(db,actor,body,cursor,now);
     if(body.op==='close'&&actor.is_host){
       await db.prepare('UPDATE review_rooms SET closed=1 WHERE code=?1').bind(actor.code).run();
-      return J({ok:true,code:actor.code,me:actor.id,host:true,screen:true,players:[],state:null,cursor,actions:[]});
+      return J({ok:true,code:actor.code,me:actor.id,host:true,screen:actor.id==='screen',players:[],state:null,cursor,actions:[]});
     }
     if(body.op==='leave'&&!actor.is_host){
       await db.prepare('DELETE FROM review_room_members WHERE room_code=?1 AND id=?2').bind(actor.code,actor.id).run();

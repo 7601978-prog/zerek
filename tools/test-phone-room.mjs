@@ -48,7 +48,7 @@ try{
  const phones=await Promise.all([open(390,844,'kk'),open(360,740,'ru'),open(320,640,'en')]);
  for(let i=0;i<phones.length;i++){
   const phone=phones[i],lang=['kk','ru','en'][i];
-  if(i===2){await phone.goto(origin+'/?lang='+lang);await phone.locator('[data-go="reviewjoin"]').click();await phone.locator('#review-code').fill(code)}
+  if(i===2){await phone.goto(origin+'/?lang='+lang);await phone.locator('[data-go="group"]').click();await phone.locator('[data-go="reviewjoin"]').click();await phone.locator('#review-code').fill(code)}
   else await phone.goto(origin+'/?room='+code+'&lang='+lang);
   await phone.locator('#review-name').fill(['Айша','Дана','Alex'][i]);await phone.locator('#review-join').click();await phase(phone,'.rph .hand');assert(!phone.url().includes('token'));
  }

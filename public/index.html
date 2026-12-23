@@ -1965,18 +1965,18 @@ function home(){
  cur='home';timerStop();loopStop();G=null;const u=U();
  const ds=S.daily.last===today();
  if(TV){
-  const lv=nextTvLevel(),phones=canReviewRoom(),r=reviewWords();
+  const lv=nextTvLevel(),phones=canReviewRoom(),r=groupWords();
   app.innerHTML=`${topbar(false,`<button class="ib" data-go="ach">${u.achT}</button>`)}
    <div class="tv-welcome"><div class="tv-brand"><img src="assets/zerek-logo.webp" alt="Зерек" width="800" height="466"></div><div class="tv-welcome-copy"><h1>${u.tvTitle}</h1><p class="tv-remote-hint">${u.tvMenuHint}</p></div></div>
    <div class="tv-main">
     <button class="tile t1 tv-primary" data-go="tvquick"><b>${u.quick}</b><span>${u.quickS}</span></button>
-    <button class="tile t2 tv-primary" data-go="${phones?'tvroom':'party'}"><b>${phones?r.title:u.togBig}</b><span>${phones?r.subtitle:u.tvPartyS}</span></button>
+    <button class="tile t2 tv-primary" data-go="${phones?'tvroom':'group'}"><b>${r.title}</b><span>${r.subtitle}</span></button>
    </div>
    <div class="tv-secondary">
     <button class="tile t4" data-go="tvlevel"><b>${totalStars()?u.tvLevel:u.tvLevelStart}</b><span>${u.lv(lv+1,u.L[lv][0])} · ${totalStars()} / 36 ★</span></button>
     <button class="tile t5" data-go="solo"><b>${u.allModes}</b><span>${u.allModesS}</span></button>
     <button class="tile t3" data-go="daily"><b>${u.daily}</b><span>${ds?u.dailyDone:u.hDaily}</span></button>
-    <button class="tile t8" data-go="${phones?'party':'lb'}"><b>${phones?r.localParty:u.lbT}</b><span>${phones?u.tvPartyS:u.hLb}</span></button>
+    <button class="tile t8" data-go="lb"><b>${u.lbT}</b><span>${u.hLb}</span></button>
    </div><button class="btn g" data-pwa-install hidden type="button"></button>`;
   return;
  }
@@ -1984,7 +1984,7 @@ function home(){
  <section class="hero"><div class="poster"><h1><img src="assets/zerek-logo.webp" alt="Зерек" width="800" height="466"></h1><div class="pcub"><img class="pbulb" src="assets/zerek-bulb.webp" alt="" width="320" height="295"><img class="pbars" src="assets/zerek-cub.webp" alt="${u.cub}" width="552" height="640"></div></div><div class="htxt"><p>${u.tag}</p><div class="lang big">${[['kk','Қазақша'],['ru','Русский'],['en','English']].map(([l,n])=>`<button data-lang="${l}" aria-pressed="${S.lang===l}">${n}</button>`).join('')}</div></div></section>
  <div class="two">
   <button class="tile t1 bigt" data-go="solo"><span class="badge">${totalStars()} / 36 ★</span><svg viewBox="0 0 48 48" width="52" height="52" aria-hidden="true"><circle cx="24" cy="16" r="9" fill="currentColor"/><path d="M8 44c0-10 7-16 16-16s16 6 16 16z" fill="currentColor"/></svg><b>${u.soloBig}</b><span>${u.soloBigS}</span></button>
-  <button class="tile t2 bigt" data-go="party"><svg viewBox="0 0 64 48" width="70" height="52" aria-hidden="true"><circle cx="18" cy="16" r="8" fill="currentColor"/><circle cx="46" cy="16" r="8" fill="currentColor"/><circle cx="32" cy="12" r="9" fill="currentColor"/><path d="M2 44c0-9 6-14 16-14 4 0 7 1 9 3-3 3-5 7-5 11zM62 44c0-9-6-14-16-14-4 0-7 1-9 3 3 3 5 7 5 11zM16 46c0-10 7-16 16-16s16 6 16 16z" fill="currentColor"/></svg><b>${u.togBig}</b><span>${u.togBigS}</span></button>
+  <button class="tile t2 bigt" data-go="group"><svg viewBox="0 0 64 48" width="70" height="52" aria-hidden="true"><circle cx="18" cy="16" r="8" fill="currentColor"/><circle cx="46" cy="16" r="8" fill="currentColor"/><circle cx="32" cy="12" r="9" fill="currentColor"/><path d="M2 44c0-9 6-14 16-14 4 0 7 1 9 3-3 3-5 7-5 11zM62 44c0-9-6-14-16-14-4 0-7 1-9 3 3 3 5 7 5 11zM16 46c0-10 7-16 16-16s16 6 16 16z" fill="currentColor"/></svg><b>${groupWords().title}</b><span>${groupWords().subtitle}</span></button>
  </div>
  <div class="menu small">
   <button class="tile t3" data-go="daily"><span class="badge">${S.daily.streak?u.streakDays(S.daily.streak):u.fresh}</span><b>${u.daily}</b><span>${ds?u.dailyDone:u.hDaily}</span></button>
@@ -1992,7 +1992,7 @@ function home(){
   <button class="tile t7" data-go="sets"><span class="badge">${(S.sets||[]).length}</span><b>${u.my}</b><span>${u.hSets}</span></button>
   <button class="tile t8" data-go="lb"><span class="badge">🏆</span><b>${u.lbT}</b><span>${u.hLb}</span></button>
  </div>
- ${canReviewRoom()?`<button class="btn w" data-go="reviewjoin">${reviewWords().joinTitle}</button>`:''}<button class="btn g" data-pwa-install hidden type="button"></button><p class="foot">${u.foot(QS.length)}</p>`;
+ <button class="btn g" data-pwa-install hidden type="button"></button><p class="foot">${u.foot(QS.length)}</p>`;
 }
 function solo(){
  cur='solo';const u=U();
@@ -2356,7 +2356,7 @@ function sets(){
  <div class="row" style="margin-bottom:16px"><button class="btn" id="snew">${u.newSet}</button><button class="btn g" id="simp">${u.importB}</button></div>
  <div id="impbox"></div>
  ${L.length?L.map(st=>`<div class="panel"><h3>${esc(st.title)}</h3><p class="sub" style="margin:-6px 0 12px">${u.qCount(st.qs.length)}</p>
-  <div class="row"><button class="btn" data-ps="${st.id}">${u.playSolo}</button><button class="btn g" data-pp="${st.id}">${u.playParty}</button><button class="ib" data-ed="${st.id}">${u.editB}</button><button class="ib" data-sh="${st.id}">${u.shareB}</button>
+  <div class="row"><button class="btn" data-ps="${st.id}">${u.playSolo}</button><button class="ib" data-ed="${st.id}">${u.editB}</button><button class="ib" data-sh="${st.id}">${u.shareB}</button>
   ${E&&E.del===st.id?`<button class="ib" style="background:var(--cor)" data-delok="${st.id}">${u.delSure}</button>`:`<button class="ib" data-dl="${st.id}">${u.delB}</button>`}</div><div id="sh${st.id}"></div></div>`).join(''):`<div class="panel"><p style="margin:0">${u.myEmpty}</p></div>`}`;
 }
 const getSet=id=>(S.sets||[]).find(x=>x.id===id)||PACKS.find(x=>x.id===id);
@@ -2397,7 +2397,7 @@ function importCode(){const u=U();const raw=($('#impta').value||'').trim();
   if(!qs.length)throw 0;S.sets=S.sets||[];S.sets.push({id:Date.now().toString(36),title:str(j.t,40)||u.noTitle,qs});save();toast(u.imported);sets()}
  catch(e){$('#imperr').textContent=u.importErr}}
 function playSet(id){const st=getSet(id);if(!st)return;startSolo({mode:'custom',setId:id,title:()=>st.title,cats:['__'],qs:shuffle(setQs(st))});G.life.s=0}
-function partySet(id){const st=getSet(id);if(!st)return;if(!(P&&P.set))P={set:{names:S.names.slice(),mode:'turn',rounds:3,c:ALL.slice(),d:[1,2],tasks:true,bq:10}};P.set.custom=st;party()}
+function partySet(id){if(!PACKS.some(p=>p.id===id))return;groupPreferredSource=id;group()}
 
 function packs(){
  cur='packs';const u=U();
@@ -2522,20 +2522,37 @@ ru:{lead:'Ведущий',youLead:'Ты ведущий: выбери тему и
 en:{lead:'Host',youLead:'You are the host: pick a topic and start the game.',waitLead:n=>`${n}, the host, is picking a topic…`,close:'Closest:',title:'Play with phones',setHint:'Phones join with the QR code. The host 👑 picks a topic on their phone or with the remote and presses Start.',topic:'Topic',mix:'Mixed',n:'Questions',go:'Start!',wait:'Connecting…',noPl:'No players yet: scan the QR code with a phone.',phones:'Answer on your phones!',answered:'Answered',sent:'Answer locked in! Waiting for the others…',right:'Correct!',wrong:'Wrong',late:'Too late',corr:'Right answer:',place:(a,b)=>`Your place: ${a} of ${b}`,got:'Got it right:',nobody:'Nobody got it 🙈',again:'Play again',final:'Game over!',yrHint:'Pick the year on your phone',ready:'Get ready!',look:'The question is on the screen',players:'Players'}};
 const RU=()=>RT[S.lang]||RT.kk;
 let R=null,Rbuf=null;
-let reviewSession=null,reviewGeneration=0,reviewRequestedCode='',reviewName='',reviewConnection='connected';
+let reviewSession=null,reviewGeneration=0,reviewRequestedCode='',reviewName='',reviewConnection='connected',groupPreferredSource='';
 const REVIEW_TEXT={
  kk:{title:'Телефондармен ойын',subtitle:'QR-код арқылы қосылыңдар · әркім өз жауабын береді',localParty:'Бір пультпен',joinTitle:'Теледидарға қосылу',code:'Бөлме коды',name:'Есімің',connect:'Қосылу',connecting:'Қосылып жатырмыз…',scan:'Телефон камерасымен QR-кодты сканерлеңіз',manual:'Немесе телефонда Зеректі ашып, кодты енгізіңіз.',players:'Ойыншылар',settings:'Ойын баптаулары',hideSettings:'Баптауларды жасыру',wait:'Теледидардағы бастау батырмасын күтіңіз',nativeHint:'«Бастау» түймесін басыңыз. Әр ойыншы өз телефонынан жауап береді.',nativeEmpty:'Қосылған ойыншылар жоқ.',sending:'Жауап жіберіліп жатыр…',reconnect:'Байланыс қалпына келтіріліп жатыр…',closed:'Бөлме жабылды немесе мерзімі өтті.',failed:'Қосылу мүмкін болмады. Кодты және интернетті тексеріңіз.',leave:'Шығу',close:'Бөлмені жабу'},
  ru:{title:'Игра с телефонов',subtitle:'Вход по QR-коду · каждый отвечает со своего экрана',localParty:'С одним пультом',joinTitle:'Подключиться к телевизору',code:'Код комнаты',name:'Твоё имя',connect:'Подключиться',connecting:'Подключаемся…',scan:'Отсканируйте QR-код камерой телефона',manual:'Или откройте Зерек на телефоне и введите код.',players:'Игроки',settings:'Настройки игры',hideSettings:'Скрыть настройки',wait:'Подождите, пока ведущий на ТВ начнёт игру',nativeHint:'Нажмите «Начать». Каждый подключённый игрок отвечает со своего телефона.',nativeEmpty:'Нет подключённых игроков.',sending:'Отправляем ответ…',reconnect:'Восстанавливаем соединение…',closed:'Комната закрыта или срок её действия истёк.',failed:'Не удалось подключиться. Проверьте код и интернет.',leave:'Выйти',close:'Закрыть комнату'},
  en:{title:'Play with phones',subtitle:'Scan a QR code · each player answers on their own screen',localParty:'One remote',joinTitle:'Connect to the TV',code:'Room code',name:'Your name',connect:'Join',connecting:'Connecting…',scan:'Scan the QR code with your phone camera',manual:'Or open Zerek on your phone and enter the code.',players:'Players',settings:'Game settings',hideSettings:'Hide settings',wait:'Wait for the TV host to start the game',nativeHint:'Press Start. Every connected player answers on their own phone.',nativeEmpty:'No connected players.',sending:'Sending your answer…',reconnect:'Reconnecting…',closed:'The room is closed or expired.',failed:'Could not connect. Check the code and your connection.',leave:'Leave',close:'Close room'}
 };
 const reviewWords=()=>REVIEW_TEXT[S.lang]||REVIEW_TEXT.kk;
+const GROUP_TEXT={
+ kk:{title:'Бірге ойнау',subtitle:'Әр ойыншы өз телефонынан жауап береді.',create:'Бөлме құру',join:'Бөлмеге қосылу',invite:'Достарыңды шақыр',code:'Бөлме коды',name:'Лақап атың',waitPlayers:'Кемінде тағы бір ойыншы қосылсын.',waitHost:'Жүргізуші ойынды бастайды.',copy:'Сілтемені көшіру',copied:'Сілтеме көшірілді',portal:'FUNTECH-те атыңды енгізіп, бөлме құр.',tv:'Теледидарда Zerek-ті ашу'},
+ ru:{title:'Играть вместе',subtitle:'Каждый игрок отвечает со своего телефона.',create:'Создать комнату',join:'Войти в комнату',invite:'Пригласи друзей',code:'Код комнаты',name:'Твой ник',waitPlayers:'Подождите ещё хотя бы одного игрока.',waitHost:'Ведущий скоро начнёт игру.',copy:'Скопировать ссылку',copied:'Ссылка скопирована',portal:'На FUNTECH введи свой ник и создай комнату.',tv:'Открыть Zerek на телевизоре'},
+ en:{title:'Play together',subtitle:'Every player answers on their own phone.',create:'Create room',join:'Join room',invite:'Invite friends',code:'Room code',name:'Your nickname',waitPlayers:'Wait for at least one more player.',waitHost:'The host will start the game.',copy:'Copy invite link',copied:'Link copied',portal:'Enter a nickname and create a room on FUNTECH.',tv:'Open Zerek on TV'}
+};
+const groupWords=()=>GROUP_TEXT[S.lang]||GROUP_TEXT.kk;
+function roomPortal(){const host=location.hostname;return /^(stage-zerek\.funtech\.kz|zerek-staging\.pages\.dev)$/.test(host)?'https://funtech-staging.7601978.workers.dev':'https://funtech.kz'}
+function openPortalRoom(url){if(window.parent===window)location.assign(url);else window.open(url,'_blank','noopener,noreferrer')}
+function group(){
+ cur='group';const g=groupWords(),review=canReviewRoom();
+ app.innerHTML=`${topbar()}<section class="center group-choice"><h2 class="sec">${g.title}</h2><p class="sub">${g.subtitle}</p><div class="panel group-card"><button class="btn" data-go="${review?'reviewcreate':'portalcreate'}">${TV&&!review?g.tv:g.create}</button>${!review&&!TV?`<p class="sub">${g.portal}</p>`:''}${!TV?`<button class="btn g" data-go="reviewjoin">${g.join}</button>`:''}</div></section>`;
+}
+function reviewCreateForm(error=''){
+ cur='reviewCreate';const g=groupWords();
+ app.innerHTML=`${topbar()}<section class="center review-join-form"><h2 class="sec">${g.create}</h2><p class="sub">${g.subtitle}</p><form id="review-create-form" class="panel"><label for="review-create-name">${g.name}</label><input id="review-create-name" autocomplete="nickname" maxlength="16" value="${esc(reviewName)}" required><p role="alert" class="review-error">${esc(error)}</p><button type="submit" class="btn" id="review-create">${g.create}</button></form></section>`;
+}
+function reviewCreate(){const el=$('#review-create-name');if(!el)return;reviewName=el.value.trim();if(!reviewName)return reviewCreateForm(reviewWords().failed);reviewStart(reviewName)}
 function canReviewRoom(){return !FT&&!!window.ZerekReviewRooms&&window.ZerekReviewRooms.enabled}
 function clearReviewUrl(){try{history.replaceState(null,'',location.pathname+(TV?'?device=tv':''))}catch(e){}}
 function reviewJoinForm(code=reviewRequestedCode,error=''){
- reviewRequestedCode=String(code||'');cur='reviewJoin';const r=reviewWords();
- app.innerHTML=`${topbar()}<div class="center review-join-form"><h2 class="sec">${r.joinTitle}</h2><form id="review-join-form" class="panel">
+ reviewRequestedCode=String(code||'');cur='reviewJoin';const r=reviewWords(),g=groupWords(),review=canReviewRoom();
+ app.innerHTML=`${topbar()}<div class="center review-join-form"><h2 class="sec">${g.join}</h2><form id="review-join-form" class="panel">
  <label for="review-code">${r.code}</label><input id="review-code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" value="${esc(reviewRequestedCode)}" required>
- <label for="review-name">${r.name}</label><input id="review-name" autocomplete="nickname" maxlength="16" value="${esc(reviewName)}" required>
+ ${review?`<label for="review-name">${g.name}</label><input id="review-name" autocomplete="nickname" maxlength="16" value="${esc(reviewName)}" required>`:''}
  <p role="alert" class="review-error">${esc(error)}</p><button type="submit" class="btn" id="review-join">${r.connect}</button></form></div>`;
 }
 function reviewConnecting(){
@@ -2543,18 +2560,20 @@ function reviewConnecting(){
 }
 function reviewFailed(isHost,message){
  cur='reviewFailed';const r=reviewWords();
- app.innerHTML=`${topbar()}<div class="center hand"><h2 class="sec">${esc(message||r.failed)}</h2><button class="btn" data-go="${isHost?'tvroom':'reviewjoin'}">${U().again}</button></div>`;
+ app.innerHTML=`${topbar()}<div class="center hand"><h2 class="sec">${esc(message||r.failed)}</h2><button class="btn" data-go="${isHost?(TV?'tvroom':'reviewcreate'):'reviewjoin'}">${U().again}</button></div>`;
 }
-function reviewStart(){
+function reviewStart(name){
  const generation=++reviewGeneration;reviewConnecting();
- window.ZerekReviewRooms.create().then(session=>{
+ window.ZerekReviewRooms.create(name).then(session=>{
   if(generation!==reviewGeneration){session.close().catch(()=>{});return}
   attachReviewRoom(session);
- }).catch(()=>{if(generation===reviewGeneration)reviewFailed(true)});
+ }).catch(()=>{if(generation===reviewGeneration){if(name)reviewCreateForm(reviewWords().failed);else reviewFailed(true)}});
 }
 function reviewJoin(){
- const code=$('#review-code'),name=$('#review-name');if(!code||!name)return;
- reviewRequestedCode=code.value.trim();reviewName=name.value.trim();
+ const code=$('#review-code'),name=$('#review-name');if(!code)return;
+ reviewRequestedCode=code.value.trim();if(!/^\d{6}$/.test(reviewRequestedCode))return reviewJoinForm(reviewRequestedCode,reviewWords().failed);
+ if(!canReviewRoom()){openPortalRoom(roomPortal()+'/room/'+encodeURIComponent(reviewRequestedCode));return}
+ if(!name)return;reviewName=name.value.trim();
  if(!/^\d{6}$/.test(reviewRequestedCode)||!reviewName)return reviewJoinForm(reviewRequestedCode,reviewWords().failed);
  const generation=++reviewGeneration;reviewConnecting();
  window.ZerekReviewRooms.join(reviewRequestedCode,reviewName).then(session=>{
@@ -2567,9 +2586,9 @@ function reviewRoomEnded(session,message){
  session.stop();reviewSession=null;reviewConnection='connected';if(R)clearTimeout(R.tm);R=null;Rbuf=null;loopStop();
  const dialog=$('#review-room-exit');if(dialog)dialog.remove();
  document.documentElement.classList.remove('room');document.documentElement.classList.remove('rscreen');clearReviewUrl();
- if(message)reviewFailed(session.screen,message);else home();
+ if(message)reviewFailed(session.host,message);else home();
 }
-function leaveReviewRoom(){const session=reviewSession;if(!session)return;reviewRoomEnded(session);(session.screen?session.close():session.leave()).catch(()=>{})}
+function leaveReviewRoom(){const session=reviewSession;if(!session)return;reviewRoomEnded(session);(session.host?session.close():session.leave()).catch(()=>{})}
 function leavePhoneRoom(){
  if(reviewSession)return leaveReviewRoom();
  if(!R||!FT)return;const room=R;clearTimeout(room.tm);loopStop();R=null;Rbuf=null;
@@ -2578,7 +2597,7 @@ function leavePhoneRoom(){
 }
 function askReviewExit(){
  if(!R||$('#review-room-exit'))return;const r=reviewWords(),d=document.createElement('div');d.className='tvp';d.id='review-room-exit';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
- d.innerHTML=`<h2 class="sec">${R.screen?r.close:r.leave}?</h2><button class="btn" id="review-stay">${U().cancel}</button><button class="btn g" id="review-exit-now">${R.screen?r.close:r.leave}</button>`;document.body.appendChild(d);$('#review-stay').focus();
+ d.innerHTML=`<h2 class="sec">${R.screen||R.review&&R.host?r.close:r.leave}?</h2><button class="btn" id="review-stay">${U().cancel}</button><button class="btn g" id="review-exit-now">${R.screen?r.close:r.leave}</button>`;document.body.appendChild(d);$('#review-stay').focus();
 }
 function attachReviewRoom(session){
  reviewSession=session;reviewConnection='connected';
@@ -2605,8 +2624,8 @@ function reviewQR(){
  try{const qr=window.qrcode(0,'M');qr.addData(reviewSession.joinUrl());qr.make();el.innerHTML=qr.createSvgTag(4,4)}catch(e){}
 }
 const rq=id=>typeof id==='number'?QS[id]:((PACKS.find(p=>String(id).startsWith(p.id+'_'))||{qs:[]}).qs.find(q=>q.id===id));
-const rT=q=>q.c==='tf'?12:(q.c==='yr'||q.d===3?25:20);
 const rTvRoom=()=>!!R&&(R.tvRoom||!!(R.st&&R.st.tv));
+const rCanStart=()=>R.pl.length>=(R.review&&!R.screen?2:1);
 const rCol=id=>{const i=R.pl.findIndex(p=>p.id===id);return PCOL[Math.max(0,i)%PCOL.length]};
 const rSrcs=()=>['mix'].concat(ALL,PACKS.map(p=>p.id));
 const rSrcName=s=>s==='mix'?RU().mix:(U().C[s]||((PACKS.find(p=>p.id===s)||{}).title)||s);
@@ -2622,10 +2641,10 @@ function roomInit(ctx){
 /* күй: әр жариялау k санағышын өсіреді, ескі не өз жаңғырығымыз еленбейді */
 function rOnState(m){const s=m&&m.state;if(!s||s.z!=='zerek')return;if(!R){Rbuf=m;return}if(R.st&&s.k<=R.st.k)return;
  s._dl=R.host?s.dl:Date.now()+(s.dl-s.now);R.st=s;
- if(!R.review&&rTvRoom()&&!R.screen&&s.ph==='q'&&R.my&&s.a[R.me]){R.my.pending=false;rDraw(true)}else rDraw();if(R.host)rSched()}
+ if(!R.review&&!R.screen&&s.ph==='q'&&R.my&&s.a[R.me]){R.my.pending=false;rDraw(true)}else rDraw();if(R.host)rSched()}
 function rPub(){const s=R.st;s.k=(s.k||0)+1;s.now=Date.now();s._dl=s.dl;const o={...s};delete o._dl;try{if(reviewSession)reviewSession.setState(o).catch(()=>{});else FT.room.setState(o)}catch(e){}rDraw()}
 /* ---- ұйымдастырушы ---- */
-function rNew(){const o=R.st||{},tv=rTvRoom();if(tv)R.settings=false;R.st={z:'zerek',ph:'set',src:o.src||'mix',d:o.d||[1,2],n:o.n||(tv?5:10),sc:{},k:o.k||0};if(tv&&!R.review)R.st.tv=true;rLeadFix();rPub()}
+function rNew(){const o=R.st||{},tv=rTvRoom(),src=o.src||(R.review&&rSrcs().includes(groupPreferredSource)?groupPreferredSource:'mix');groupPreferredSource='';R.settings=false;R.st={z:'zerek',ph:'set',src,d:o.d||[1,2],n:o.n||5,sc:{},k:o.k||0};if(tv&&!R.review)R.st.tv=true;rLeadFix();rPub()}
 /* The room host controls setup. Phones in TV rooms answer questions. */
 function rLeadFix(){const s=R.st;if(!s)return false;const l=R.me;if(l===s.lead)return false;s.lead=l;return true}
 const rIsLead=()=>R.st&&(R.screen||R.host&&R.st.lead===R.me);
@@ -2636,7 +2655,7 @@ function rStart(){const s=R.st;let qs;
  s.qs=qs.map(q=>q.id);s.n=s.qs.length;s.i=-1;s.sc={};s.sk={};s.a={};s.g={};R.pl.forEach(p=>s.sc[p.id]=0);
  s.ph='go';s.dl=Date.now()+3500;rPub();rSched()}
 function rQ(){const s=R.st;s.i++;if(s.i>=s.qs.length){s.ph='end';s.dl=0;return rPub()}
- const q=rq(s.qs[s.i]);s.ph='q';s.T=rTvRoom()?(q.c==='tf'?25:q.c==='yr'?40:35):rT(q);s.o=q.c==='yr'?null:mkOpts(q);s.a={};s.g={};s.t0=Date.now();s.dl=s.t0+s.T*1000;rPub();rSched()}
+ const q=rq(s.qs[s.i]);s.ph='q';s.T=q.c==='tf'?25:q.c==='yr'?40:35;s.o=q.c==='yr'?null:mkOpts(q);s.a={};s.g={};s.t0=Date.now();s.dl=s.t0+s.T*1000;rPub();rSched()}
 const rAll=()=>{const s=R.st;return R.pl.length>0&&R.pl.every(p=>s.a[p.id])};
 function rSched(){clearTimeout(R.tm);if(!R.host||!R.st)return;const s=R.st;let ms;
  if(s.ph==='go'||s.ph==='rev')ms=s.dl-Date.now();else if(s.ph==='q')ms=rAll()?700:s.dl-Date.now()+(R.review?1600:800);else return;
@@ -2650,7 +2669,7 @@ function rReveal(){const s=R.st,q=rq(s.qs[s.i]);s.g={};
   s.sc[p.id]=(s.sc[p.id]||0)+pts;s.g[p.id]={p:pts,ok}});
  s.ph='rev';s.dl=Date.now()+(QT(q).f?7500:5000);rPub();rSched()}
 function rAct(from,d){const s=R.st;if(!s||!d||(from!==R.me&&!R.pl.some(p=>p.id===from)))return;
- if(d.a==='ans'){const received=R.review&&Number.isFinite(d.receivedAt)?d.receivedAt:Date.now();if(s.ph!=='q'||d.i!==s.i||rTvRoom()&&d.t0!==s.t0||s.a[from]||received>s.dl+1500)return;const q=rq(s.qs[s.i]);let v=+d.v;if(!isFinite(v))return;
+ if(d.a==='ans'){const received=R.review&&Number.isFinite(d.receivedAt)?d.receivedAt:Date.now();if(s.ph!=='q'||d.i!==s.i||d.t0!==s.t0||s.a[from]||received>s.dl+1500)return;const q=rq(s.qs[s.i]);let v=+d.v;if(!isFinite(v))return;
   if(q.c==='yr')v=Math.round(Math.min(q.max,Math.max(q.min,v)));else if(!(v>=0&&v<s.o.length&&v===Math.floor(v)))return;
   s.a[from]={v,t:Math.min(Math.max(s.t0,received),s.dl)};rPub();if(rAll())rSched();return}
  if((d.a==='again'||s.ph==='set')&&from!==R.me&&(rTvRoom()||from!==s.lead))return;
@@ -2659,24 +2678,25 @@ function rAct(from,d){const s=R.st;if(!s||!d||(from!==R.me&&!R.pl.some(p=>p.id==
  if(d.a==='src'&&rSrcs().includes(d.v))s.src=d.v;
  else if(d.a==='n'&&[5,10,15,20].includes(d.v))s.n=d.v;
  else if(d.a==='d'&&[1,2,3].includes(d.v))tog(s.d,d.v);
- else if(d.a==='go'){if(R.pl.length)return rStart();return}
+ else if(d.a==='go'){if(rCanStart())return rStart();return}
  else return;
  rPub()}
 function rSend(d){if(R.host)return rAct(R.me,d);if(reviewSession)return reviewSession.action(d);try{FT.room.action(d)}catch(e){}}
 function rAns(v){
- const s=R.st;if(!s||s.ph!=='q'||R.my||s.a[R.me]||rTvRoom()&&Date.now()>s._dl)return;
- const room=R,nativePhone=!R.review&&rTvRoom()&&!R.host,answer={v,pending:!!reviewSession||nativePhone},intent=R.review?{a:'ans',i:s.i,v}:{a:'ans',i:s.i,t0:s.t0,v};
+ const s=R.st;if(!s||s.ph!=='q'||R.my||s.a[R.me]||Date.now()>s._dl)return;
+ const room=R,nativePhone=!R.review&&!R.host,answer={v,pending:!R.host&&(!!reviewSession||nativePhone)},intent=R.review&&!R.host?{a:'ans',i:s.i,v}:{a:'ans',i:s.i,t0:s.t0,v};
  R.my=answer;sfx.tap();try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}
  const sent=rSend(intent);rDraw(true);
  if(nativePhone){const retry=()=>{if(R!==room||R.my!==answer||!R.st||R.st.ph!=='q'||R.st.t0!==intent.t0||R.st.a[R.me]||Date.now()>R.st._dl)return;rSend(intent);setTimeout(retry,1500)};setTimeout(retry,1500)}
  if(reviewSession&&sent&&sent.then)sent.then(()=>{if(R===room&&R.my===answer){answer.pending=false;rDraw(true)}}).catch(()=>{if(R===room&&R.my===answer&&R.st.ph==='q'&&!R.st.a[R.me]){R.my=null;rDraw(true);toast(reviewWords().failed)}})
 }
 function rClick(t){if(!R)return false;
- if(t.id==='review-stay'&&rTvRoom()){$('#review-room-exit').remove();rDraw(true);return true}
- if(t.id==='review-exit-now'&&rTvRoom()){leavePhoneRoom();return true}
- if(t.id==='review-leave'&&rTvRoom()){askReviewExit();return true}
+ if(t.id==='review-stay'){$('#review-room-exit').remove();rDraw(true);return true}
+ if(t.id==='review-exit-now'){leavePhoneRoom();return true}
+ if(t.id==='review-leave'){askReviewExit();return true}
+ if(t.id==='review-copy-link'&&reviewSession){const link=reviewSession.joinUrl();if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(link).then(()=>toast(groupWords().copied)).catch(()=>window.prompt(groupWords().copy,link));else window.prompt(groupWords().copy,link);return true}
  const s=R.st;if(!s)return false;
- if(t.id==='review-settings'&&rTvRoom()&&R.screen){R.settings=!R.settings;rDraw(true);return true}
+ if(t.id==='review-settings'&&R.host){R.settings=!R.settings;rDraw(true);return true}
  if(t.dataset.rs){rSend({a:'src',v:t.dataset.rs});return true}
  if(t.dataset.rd){rSend({a:'d',v:+t.dataset.rd});return true}
  if(t.dataset.rn){rSend({a:'n',v:+t.dataset.rn});return true}
@@ -2690,7 +2710,7 @@ function rDraw(force){if(!R)return;cur='room';const s=R.st;
  const key=s?s.ph+':'+(s.i===undefined?'':s.i)+(s.ph==='set'?':'+s.k+':'+R.pl.length:s.ph==='q'?':'+s.t0:''):'w';
  if(!force&&key===R.key&&s&&s.ph==='q')return rLight();
  const changed=key!==R.key;if(changed&&s&&s.ph==='q')R.my=null;R.key=key;
- app.innerHTML=`<div class="rm${R.screen?' rtv':' rph'}">${R.review?`<p class="review-connection" id="review-connection" role="status" ${reviewConnection==='connected'?'hidden':''}>${reviewWords().reconnect}</p>`:''}${R.screen?rTv():rPhone()}</div>`;if(R.review&&R.screen&&s&&s.ph==='set')reviewQR();rTick();
+ app.innerHTML=`<div class="rm${R.screen?' rtv':' rph'}">${R.review?`<p class="review-connection" id="review-connection" role="status" ${reviewConnection==='connected'?'hidden':''}>${reviewWords().reconnect}</p>`:''}${R.screen?rTv():rPhone()}</div>`;if(R.review&&R.host&&s&&s.ph==='set')reviewQR();rTick();
  if(changed&&s)rFx(s)}
 function rLight(){const p=$('#rpl');if(p)p.innerHTML=rStripIn();const c=$('#rcount');if(c&&R.st.a)c.textContent=Object.keys(R.st.a).length+'/'+R.pl.length}
 function rFx(s){
@@ -2707,12 +2727,12 @@ function rStripIn(){const s=R.st||{},rev=s.ph==='rev'||s.ph==='end';const list=r
  return list.map(p=>{const on=s.ph==='q'?!!(s.a&&s.a[p.id]):s.ph==='set'||rev;const g=s.ph==='rev'&&s.g&&s.g[p.id];
   return `<span class="rp${on?' on':''}" style="--c:${p.col}"><i></i>${s.lead===p.id&&s.ph==='set'?'👑 ':''}${esc(p.name)}${s.ph!=='set'?`<b>${num(p.score)}</b>`:''}${g&&g.p?`<em>+${num(g.p)}</em>`:''}</span>`}).join('')||`<span class="sub">${!R.review&&rTvRoom()?reviewWords().nativeEmpty:RU().noPl}</span>`}
 const rStrip=()=>`<div class="rpl" id="rpl" aria-live="polite">${rStripIn()}</div>`;
-function rSetup(){const s=R.st,u=U(),r=RU(),pk=s.src.startsWith('pk_');
+function rSetup(includeStart=true){const s=R.st,u=U(),r=RU(),pk=s.src.startsWith('pk_');
  return `<div class="panel"><h3>${r.topic}</h3><div class="seg" id="rsrc">${rSrcs().map(x=>{const p=PACKS.find(y=>y.id===x);return `<button data-rs="${x}" aria-pressed="${s.src===x}">${p?p.ic+' ':''}${esc(rSrcName(x))}</button>`}).join('')}</div></div>
  <div class="rcols">${pk?'':`<div class="panel"><h3>${u.diff}</h3><div class="seg" id="rd">${u.dn.map((n,i)=>`<button data-rd="${i+1}" aria-pressed="${s.d.includes(i+1)}">${n}</button>`).join('')}</div></div>`}
  <div class="panel"><h3>${r.n}</h3><div class="seg" id="rn">${[5,10,15,20].map(n=>`<button data-rn="${n}" aria-pressed="${s.n===n}">${n}</button>`).join('')}</div></div></div>
- ${R.screen?'':rGo()}`}
-const rGo=()=>`<button class="btn" id="rgo" ${R.pl.length?'':'disabled'}>${RU().go}</button>`;
+ ${R.screen||!includeStart?'':rGo()}`}
+const rGo=()=>`<button class="btn" id="rgo" ${rCanStart()?'':'disabled'}>${RU().go}</button>`;
 function rOpts(q,s,rev,me){const mine=me?(s.a[R.me]||R.my):null;
  return `<div class="${q.c==='tf'?'tf':''}"><div class="ans${q.c==='tf'?' two':''}">${s.o.map((o,j)=>{
   let c='';if(rev)c=o.ok?' ok':(mine&&mine.v===j?' bad':' dim');else if(mine)c=mine.v===j?' sel':' dim';
@@ -2759,12 +2779,14 @@ function rTv(){const s=R.st,u=U(),r=RU();
  <div class="bar" id="bar"${rev?' style="visibility:hidden"':''}><i></i></div>${qCard(q,s.i+1,s.n)}
  ${q.c==='yr'?rYr(q,s,rev,false):rOpts(q,s,rev,false)}${rev?rRev(q,s):`<p class="sub rmsg">📱 ${r.phones}</p>`}${rStrip()}`}
 function rPhone(){const s=R.st,u=U(),r=RU(),mi=R.pl.findIndex(p=>p.id===R.me),me=R.pl[mi]||{name:''},col=rCol(R.me);
- const head=`<div class="top">${rTvRoom()?`<button class="ib" id="review-leave">${reviewWords().leave}</button>`:''}${langSw()}<div class="sp"></div>${me.name?`<span class="chip rme" style="background:${col}">${esc(me.name)}</span>`:''}${s&&s.sc&&s.ph!=='set'?`<span class="chip">${num(s.sc[R.me]||0)} ${u.pts}</span>`:''}</div>`;
+ const head=`<div class="top"><button class="ib" id="review-leave">${R.review&&R.host?reviewWords().close:reviewWords().leave}</button>${langSw()}<div class="sp"></div>${me.name?`<span class="chip rme" style="background:${col}">${esc(me.name)}</span>`:''}${s&&s.sc&&s.ph!=='set'?`<span class="chip">${num(s.sc[R.me]||0)} ${u.pts}</span>`:''}</div>`;
  if(!s)return head+`<div class="center hand"><p class="sub">${r.wait}</p></div>`;
- if(s.ph==='set'){const ld=R.pl.find(p=>p.id===s.lead);
-  if(rTvRoom()&&!R.host)return head+`<div class="center hand"><div class="who pop" style="color:${col}">${esc(me.name)}</div><p class="chip c">${reviewWords().code} ${esc(R.code)}</p><p class="sub">${reviewWords().wait}</p><p class="chip">${esc(rSrcName(s.src))} · ${u.qCount(s.n)}</p></div>`;
-  if(!rIsLead())return head+`<div class="center hand"><div class="who pop" style="color:${col}">${esc(me.name)}</div><p class="sub">${r.waitLead(ld?'👑 '+esc(ld.name):'')}</p><p class="chip c">${esc(rSrcName(s.src))} · ${u.qCount(s.n)}</p></div>`;
-  return head+`<h2 class="sec">${r.title}</h2><p class="chip c rlead">👑 ${r.youLead}</p>${rSetup()}`}
+ if(s.ph==='set'){const g=groupWords(),w=reviewWords();
+  if(!R.host)return head+`<div class="center hand"><div class="who pop" style="color:${col}">${esc(me.name)}</div><p class="chip c">${g.code} ${esc(R.code)}</p><p class="sub">${g.waitHost}</p><p class="chip">${esc(rSrcName(s.src))} · ${u.qCount(s.n)}</p></div>`;
+  return head+`<h2 class="sec">${g.title}</h2><p class="sub">${g.subtitle}</p><div class="mobile-room-lobby">
+   <div class="panel mobile-room-invite${R.review?' mobile-invite-qr':''}"><h3>${R.review?g.invite:g.code}</h3><strong class="review-room-code">${esc(R.code)}</strong>${R.review?`<div id="review-qr" aria-label="${g.invite}"></div><button class="btn g" id="review-copy-link">${g.copy}</button>`:''}</div>
+   <div class="panel mobile-room-players"><h3>${w.players} (${R.pl.length}/8)</h3>${rStrip()}<p class="chip c">${esc(rSrcName(s.src))} · ${u.qCount(s.n)}</p>${rGo()}${!rCanStart()?`<p class="sub">${g.waitPlayers}</p>`:''}<button class="btn g" id="review-settings" aria-expanded="${R.settings}">${R.settings?w.hideSettings:w.settings}</button></div>
+  </div>${R.settings?`<div class="review-room-options">${rSetup(false)}</div>`:''}`}
  if(s.ph==='go')return head+`<div class="center hand"><div class="who pop" style="color:${col}">${esc(me.name)}</div><div class="cnt pop" id="rcnt">3</div><p class="sub">${r.ready}</p></div>`;
  if(s.ph==='end')return head+rEnd();
  const q=rq(s.qs[s.i]),rev=s.ph==='rev',mine=s.a[R.me]||R.my;
@@ -2774,7 +2796,7 @@ function rPhone(){const s=R.st,u=U(),r=RU(),mi=R.pl.findIndex(p=>p.id===R.me),me
 function roomMembers(rm){if(!rm||!R||rm.code&&R.code&&rm.code!==R.code)return;const was=R.host;R.pl=rm.players||[];R.host=!!rm.isHost;R.screen=!!rm.isScreen;
  if(!R.review&&rm.code)R.code=rm.code;if(R.screen)R.tvRoom=true;
  if(R.host&&!was){if(R.st){rLeadFix();rPub();rSched()}else rNew()}else if(R.host&&rLeadFix())return rPub();
- if(!R.review&&R.host&&rTvRoom()&&R.st){rPub();rSched();return}
+ if(!R.review&&R.host&&R.st){rPub();rSched();return}
  if(R.st&&R.st.ph!=='set'&&R.st.ph!=='end')rLight();else rDraw()}
 if(FT){try{FT.on('room',roomMembers);
  FT.on('roomState',rOnState);
@@ -2783,14 +2805,15 @@ if(FT){try{FT.on('room',roomMembers);
 /* ============ ОҚИҒАЛАР ============ */
 function setLang(l){
  if(!UI[l])return;if(P&&P.set&&cur==='party')readNames();S.lang=l;save();document.documentElement.lang=l==='kk'?'kk':l;
+ if(cur==='reviewCreate'){const n=$('#review-create-name');if(n)reviewName=n.value;return reviewCreateForm()}
  if(cur==='reviewJoin'){const c=$('#review-code'),n=$('#review-name');if(c)reviewRequestedCode=c.value;if(n)reviewName=n.value;return reviewJoinForm(reviewRequestedCode)}
- if(cur==='edit'){readForm();return editor()} (({home,map,party,free,ach:achs,daily:playDaily,melody:()=>melody(),result,podium:()=>podium(),bres:home,sets,solo,lb:lbScreen,packs,room:()=>rDraw(true)})[cur]||(()=>{}))();
+ if(cur==='edit'){readForm();return editor()} (({home,group,map,party,free,ach:achs,daily:playDaily,melody:()=>melody(),result,podium:()=>podium(),bres:home,sets,solo,lb:lbScreen,packs,room:()=>rDraw(true)})[cur]||(()=>{}))();
 }
 function go(v){{const f=document.querySelector('.fb');if(f)f.remove()}timerStop();loopStop();window._M=null;window._Z=null;window._C=null;buzzAnswerPause();
  if(canReviewRoom()){reviewGeneration++;if(v==='home'&&cur.indexOf('review')===0)clearReviewUrl()}
  if(v==='quit'){B=null;G=null;return home()}
- if(v==='party'&&P&&P.set)P.set.custom=null;
- (({home,map,party,free,ach:achs,daily:playDaily,melody:()=>melody(),freego:()=>freeStart(),tvquick:startTvQuick,tvlevel:()=>playLevel(nextTvLevel()),tvroom:()=>canReviewRoom()&&reviewStart(),reviewjoin:()=>canReviewRoom()&&reviewJoinForm(),blitz:soloBlitz,sets,solo,packs,lb:()=>{lbEdit=false;lbRows=null;lbScreen()}})[v]||(()=>{}))();scrollTo(0,0)}
+ if(v==='party'&&P&&P.set)P.set.custom=null;if(v==='group')groupPreferredSource='';
+ (({home,group,map,party,free,ach:achs,daily:playDaily,melody:()=>melody(),freego:()=>freeStart(),tvquick:startTvQuick,tvlevel:()=>playLevel(nextTvLevel()),tvroom:()=>canReviewRoom()&&reviewStart(),reviewjoin:()=>reviewJoinForm(),reviewcreate:()=>canReviewRoom()&&reviewCreateForm(),portalcreate:()=>openPortalRoom(roomPortal()+(TV?'/tv':'/game/zerek')),blitz:soloBlitz,sets,solo,packs,lb:()=>{lbEdit=false;lbRows=null;lbScreen()}})[v]||(()=>{}))();scrollTo(0,0)}
 function freeStart(){const f=P.free;startSolo({mode:'free',title:()=>U().free,cats:f.c,qs:pick(f.k,f.c,f.d)})}
 const tog=(arr,v)=>{const i=arr.indexOf(v);if(i>=0){if(arr.length>1)arr.splice(i,1)}else arr.push(v)};
 const localGamePaused=()=> (cur==='play'||(cur==='melody'&&window._M))&&(backgroundPaused||!!$('.tvp'));
@@ -2813,7 +2836,7 @@ function blockPausedInput(e){
 // Capture is required for the melody button's own onclick and the native year slider.
 for(const type of ['click','keydown','pointerdown','mousedown','touchstart','input'])
  document.addEventListener(type,blockPausedInput,{capture:true,passive:false});
-document.addEventListener('submit',e=>{if(e.target.id==='review-join-form'){e.preventDefault();reviewJoin()}});
+document.addEventListener('submit',e=>{if(e.target.id==='review-join-form'){e.preventDefault();reviewJoin()}if(e.target.id==='review-create-form'){e.preventDefault();reviewCreate()}});
 document.addEventListener('click',e=>{
  const t=e.target.closest('button');if(!t)return;AC();
  if(t.dataset.lang)return setLang(t.dataset.lang);
@@ -2891,7 +2914,7 @@ document.addEventListener('keydown',e=>{
    «Назад» — шаг назад или пауза, колесо LG = вверх/вниз, старые коды клавиш, стрелки-кнопки игроков в «Кнопке». */
 if(TV){
  const KEYA=['id','data-lang','data-go','data-lv','data-ps','data-pp','data-c','data-d','data-k','data-m','data-r','data-rm','data-lbt','data-lbren','data-qt','data-tok','data-eq','data-dq','data-ed','data-sh','data-dl','data-a','data-z','data-b','data-pad','data-yd','data-rs','data-rd','data-rn'];
- const MAIN={home:['[data-go="tvquick"]'],solo:['[data-go="map"]'],free:['#fc [aria-pressed=true]','#fgo'],party:['#pm [aria-pressed=true]','#pgo'],ach:['.top [data-go]'],edit:['#etitle'],lb:['#lbtabs [aria-pressed=true]','.top [data-go]'],room:['#rgo:not([disabled])','#ragain','#review-settings','#rsrc [aria-pressed=true]'],reviewJoin:['#review-code'],reviewFailed:['.center .btn']};
+ const MAIN={home:['[data-go="tvquick"]'],solo:['[data-go="map"]'],free:['#fc [aria-pressed=true]','#fgo'],party:['#pm [aria-pressed=true]','#pgo'],ach:['.top [data-go]'],edit:['#etitle'],lb:['#lbtabs [aria-pressed=true]','.top [data-go]'],room:['#rgo:not([disabled])','#ragain','#review-settings','#rsrc [aria-pressed=true]'],group:['.group-card .btn'],reviewCreate:['#review-create-name'],reviewJoin:['#review-code'],reviewFailed:['.center .btn']};
  const ANY=['.fb .go','[data-a]','[data-z]','[data-b]','#yrng','#mgo','[data-pad]','[data-bet="0"]','.center .btn:not(.g)','.center .btn','.packs .btn','.row .btn','.tile','.top [data-go]'];
  let key='',scr='',pausedLoop=false,lock=0,fbSeen=null,pauseFocus=null,okHeld=false,lastOkDown=0;
  const ok=e=>e&&!e.disabled&&!e.hidden&&e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden';
@@ -2943,7 +2966,7 @@ if(TV){
    const handled=()=>{e.preventDefault();e.stopImmediatePropagation()};
    if(e.repeat){handled();return}
    if($('#review-room-exit')){handled();$('#review-room-exit').remove();rDraw(true);return}
-   if(R&&rTvRoom()&&cur==='room'){handled();return askReviewExit()}
+   if(R&&cur==='room'){handled();return askReviewExit()}
    if(pauseEl()){handled();return resume()}
    if((cur==='play'||cur==='melody'&&window._M)&&!document.querySelector('.cnt')&&!document.querySelector('#helpok')){handled();return pause()}
    const b=cur==='play'?null:document.querySelector('.top [data-go="home"],.top [data-go="solo"],#ecancel');

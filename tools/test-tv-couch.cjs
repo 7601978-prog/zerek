@@ -41,8 +41,9 @@ async function geometry(page,label){
    await page.waitForTimeout(750);await page.keyboard.press('Enter');
    for(let q=2;q<=5;q++){await waitFocus(page,'[data-a="0"]');assert.equal(await page.locator('.qcard .num').textContent(),q+' / 5');await page.waitForTimeout(450);await page.keyboard.press('Enter');await waitFocus(page,'#next');assert.equal(await page.locator('.tv-feedback').count(),1);await geometry(page,label+'-feedback-'+q);await page.waitForTimeout(450);await page.keyboard.press('Enter')}
    await waitFocus(page,'[data-go="tvquick"]');assert.equal(await page.locator('.stats').count(),1);await geometry(page,label+'-result');
-   await page.keyboard.press('Escape');await waitFocus(page,'[data-go="tvquick"]');if(await page.locator('[data-go="tvroom"]').count()){await page.keyboard.press('ArrowDown');for(let i=0;i<4&&(await focus(page)).go!=='party';i++)await page.keyboard.press('ArrowRight')}else await page.keyboard.press('ArrowRight');assert.equal((await focus(page)).go,'party');await page.waitForTimeout(450);await page.keyboard.press('Enter');await waitFocus(page,'#pm [aria-pressed=true]');assert.equal(await page.evaluate(()=>scrollY),0,'Setup starts on mode selection at the top');
-   assert.deepEqual(errors,[]);await context.close();console.log('PASS',width+'×'+height,lang,'quick play, legacy OK/Back, TV safe areas, focus restoration, party mode entry');
+   await page.keyboard.press('Escape');await waitFocus(page,'[data-go="tvquick"]');await page.keyboard.press('ArrowRight');assert(['group','tvroom'].includes((await focus(page)).go));assert.equal(await page.locator('[data-go="party"]').count(),0,'Shared-device group mode is not offered');if((await focus(page)).go==='group'){await page.waitForTimeout(450);await page.keyboard.press('Enter');await waitFocus(page,'[data-go="portalcreate"]');await geometry(page,label+'-group')}
+
+   assert.deepEqual(errors,[]);await context.close();console.log('PASS',width+'×'+height,lang,'quick play, legacy OK/Back, TV safe areas, focus restoration, separate-device group entry');
   }
  }finally{await browser.close()}
 })().catch(error=>{console.error(error);process.exitCode=1});

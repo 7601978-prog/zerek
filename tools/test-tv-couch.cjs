@@ -24,6 +24,12 @@ async function geometry(page,label){
    await page.addInitScript(lang=>localStorage.setItem('bilgir:v1',JSON.stringify({lang,mute:true,help:{solo:1},names:['Player 1','Player 2']})),lang);
    const label=width+'-'+lang;
    await page.goto(origin+'/?device=tv&lang='+lang);await waitFocus(page,'[data-go="tvquick"]');
+   // The portal-owned Home button must also accept a bare 13 including keyup.
+   await page.evaluate(()=>{const b=document.createElement('button');b.id='ft-exit';b.textContent='Home';
+    b.addEventListener('click',()=>window.homeCount=(window.homeCount||0)+1);document.body.appendChild(b);b.focus()});
+   await raw(page,13);await raw(page,13,'keyup');assert.equal(await page.evaluate(()=>window.homeCount),1);
+   await page.evaluate(()=>{document.getElementById('ft-exit').remove();document.querySelector('[data-go="tvquick"]').focus()});
+   await page.waitForTimeout(350);
    await geometry(page,label+'-home');await page.keyboard.press('Enter');
    await waitFocus(page,'[data-a="0"]');assert.equal(await page.locator('.qcard .num').textContent(),'1 / 5');
    assert(Number(await page.locator('#tn').textContent())>=25);

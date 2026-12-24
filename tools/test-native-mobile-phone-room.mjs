@@ -169,38 +169,41 @@ try {
   await waitState(() => state?.ph === 'set', 'native setup state missing');
   assert.equal(state.n, 5, 'Online group must default to 5 questions');
   assert.equal(await hf.locator('.review-room-code').textContent(), roomCode);
-  await hf.locator('#review-settings').click(); await hf.locator('[data-rs="bil"]').click();
-  await waitState(() => state?.src === 'bil' && state.n === 5, 'five-question topic missing');
+  await hf.locator('#review-settings').click(); await hf.locator('[data-rs="tf"]').click();
+  await waitState(() => state?.src === 'tf' && state.n === 5, 'five-question topic missing');
   await hf.locator('#review-settings').click(); await hf.locator('#rgo').click();
 
   for (let i = 0; i < 5; i++) {
     await waitState(() => state?.ph === 'q' && state.i === i, `Question ${i + 1} missing`);
-    const q = state, correct = q.o.findIndex(o => o.ok), wrong = q.o.findIndex(o => !o.ok);
-    assert(correct >= 0 && wrong >= 0);
+    const q = state;
+    assert.deepEqual(q.o, [{tf:'T'}, {tf:'F'}]);
+    assert(q.qs.slice(i+1).every(id=>id===null));
     await Promise.all(players.map(page => question(page, i, q.o.length)));
     assert.deepEqual(await Promise.all(players.map(page => frame(page).locator('html').getAttribute('lang'))), languages);
     if (i === 0) {
       await Promise.all(players.map((page, j) => screenshot(page, `question-${languages[j]}`)));
-      await frame(guests[0]).locator(`[data-ra="${wrong}"]`).tap();
+      await frame(guests[0]).locator(`[data-ra="1"]`).tap();
       await waitState(() => state?.ph === 'q' && state.i === i && state.a[ids[1]], 'First guest answer missing before reload');
       await guests[0].reload({ waitUntil: 'domcontentloaded' });
       await question(guests[0], i);
       assert((await frame(guests[0]).locator('.rph .rme').textContent()).includes(names[1]));
       assert.equal(await frame(guests[0]).locator('[data-ra]:not([disabled])').count(), 0);
       await waitState(() => roster?.players?.some(p => p.id === ids[1] && p.online), 'Original guest slot not restored');
-      await Promise.all([hf.locator(`[data-ra="${correct}"]`).tap(), frame(guests[1]).locator(`[data-ra="${wrong}"]`).tap()]);
-    } else await Promise.all(players.map((page, j) => frame(page).locator(`[data-ra="${j === 0 ? correct : wrong}"]`).tap()));
+      await Promise.all([hf.locator(`[data-ra="0"]`).tap(), frame(guests[1]).locator(`[data-ra="1"]`).tap()]);
+    } else await Promise.all(players.map((page, j) => frame(page).locator(`[data-ra="${j === 0 ? 0 : 1}"]`).tap()));
     await waitState(() => state?.ph === 'rev' && state.i === i, `Reveal ${i + 1} missing`);
     assert.deepEqual(Object.keys(state.a).sort(), [...ids].sort());
-    assert.equal(state.g[ids[0]].ok, true); assert(state.g[ids[0]].p > 0);
-    for (const id of ids.slice(1)) { assert.equal(state.g[id].ok, false); assert.equal(state.g[id].p, 0); }
+    for (const [j,id] of ids.entries()) {
+      const hit = state.o[j ? 1 : 0].ok;
+      assert.equal(state.g[id].ok, hit);
+      assert.equal(state.g[id].p > 0, hit);
+    }
     await Promise.all(players.map(page => frame(page).locator('.rres').waitFor()));
-    console.log(`Native mobile Q${i + 1}/5: all 3 answer, host scored, personal result`);
+    console.log(`Native mobile Q${i + 1}/5: all 3 answer, scores match reveal, personal result`);
   }
   await waitState(() => state?.ph === 'end', 'Native final scoreboard missing');
   await Promise.all(players.map(page => frame(page).locator('.podium').waitFor()));
-  assert.deepEqual(Object.keys(state.sc).sort(), [...ids].sort()); assert(state.sc[ids[0]] > 0);
-  for (const id of ids.slice(1)) assert.equal(state.sc[id], 0);
+  assert.deepEqual(Object.keys(state.sc).sort(), [...ids].sort()); assert(ids.some(id=>state.sc[id]>0));
   for (const page of players) for (const name of names) assert((await frame(page).locator('.podium').textContent()).includes(name));
   await screenshot(host, 'result');
   assert.deepEqual(errors, []);

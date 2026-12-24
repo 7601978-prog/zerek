@@ -97,7 +97,7 @@ async function snapshot(db,actor,cursor=0,actionsEnabled=false){
       delete state._reviewCursor;
       if(Array.isArray(state.qs))state.qs=state.qs.map((id,i)=>['q','rev'].includes(state.ph)&&i===state.i?id:null);
       if(state.ph==='q'){
-        if(Array.isArray(state.o))state.o=state.o.map(({i,tf})=>tf?{i,tf}:{i});
+        if(Array.isArray(state.o))state.o=state.o.map(({i,tf,labels})=>tf?{tf}:labels?{labels}:{i});
         state.a=Object.fromEntries(Object.entries(state.a||{}).map(([id,answer])=>[id,id===actor.id?answer:{}]));
         state.g={};
       }
@@ -156,6 +156,7 @@ const questionId=id=>integer(id,0,1000000)||matches(id,SRC);
 const playerMap=(value,check)=>isObject(value)&&Object.entries(value).length<=MAX_PLAYERS&&Object.entries(value).every(([key,item])=>matches(key,PLAYER_ID)&&check(item));
 const goodAnswer=o=>onlyKeys(o,['v','t'])&&integer(o.v,-10000,10000)&&integer(o.t,0,Number.MAX_SAFE_INTEGER);
 const goodResult=o=>onlyKeys(o,['p','ok'])&&integer(o.p,0,1000000000)&&typeof o.ok==='boolean';
+const goodLabels=l=>onlyKeys(l,['kk','ru','en'])&&['kk','ru','en'].every(k=>typeof l[k]==='string'&&l[k].length>0&&l[k].length<=512);
 function validState(s){
   if(!onlyKeys(s,stateKeys)||s.z!=='zerek'||!PHASES.has(s.ph)||!integer(s.k,1,1000000)||
     !matches(s.src,SRC)||!Array.isArray(s.d)||!s.d.length||s.d.length>3||!s.d.every(v=>integer(v,1,3))||
@@ -172,7 +173,7 @@ function validState(s){
   if(s.ph==='end')return s.i===s.qs.length;
   if(s.i<0||s.i>=s.qs.length||!integer(s.T,1,120)||!integer(s.t0,0,Number.MAX_SAFE_INTEGER)||s.t0>s.now+2000||
     !playerMap(s.a,goodAnswer)||s.dl<s.now-10000||s.dl-s.now>120000)return false;
-  if(!(s.o===null||Array.isArray(s.o)&&s.o.length>=2&&s.o.length<=4&&s.o.every(o=>onlyKeys(o,['i','ok','tf'])&&integer(o.i,0,3)&&typeof o.ok==='boolean'&&(o.tf===undefined||o.tf==='T'||o.tf==='F'))))return false;
+  if(!(s.o===null||Array.isArray(s.o)&&s.o.length>=2&&s.o.length<=4&&s.o.every(o=>onlyKeys(o,['i','ok','tf','labels'])&&(o.labels===undefined||goodLabels(o.labels))&&integer(o.i,0,3)&&typeof o.ok==='boolean'&&(o.tf===undefined||o.tf==='T'||o.tf==='F'))))return false;
   return s.ph!=='rev'||playerMap(s.g,goodResult);
 }
 function transitionOkay(previous,next){

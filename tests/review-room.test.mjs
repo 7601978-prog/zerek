@@ -78,9 +78,11 @@ test('monotonic state, question privacy, answer idempotency, cursor, reveal and 
   const l=lobby(a.me),go=gameState(l,[a,b]),q=question(go);
   assert.equal((await write(call,room,q)).status,409);
   assert.equal((await write(call,room,l)).status,200);assert.equal((await write(call,room,l)).status,200);
+  const labels=[{kk:'Жоқ',ru:'Нет',en:'No'},{kk:'Иә',ru:'Да',en:'Yes'}];
+  q.o.forEach((o,i)=>{o.labels=labels[i]});
   assert.equal((await write(call,room,{...l,src:'emo'})).status,409);
   assert.equal((await write(call,room,go)).status,200);assert.equal((await write(call,room,q)).status,200);
-  const before=await poll(call,room,b);assert.deepEqual(before.state.o,[{i:1},{i:0}]);assert.deepEqual(before.state.qs,[1,null,null,null,null]);
+  const before=await poll(call,room,b);assert.deepEqual(before.state.o,labels.map(labels=>({labels})));assert.deepEqual(before.state.qs,[1,null,null,null,null]);
   assert.equal((await action(call,room,a,{a:'ans',i:1,v:0})).status,409);
   assert.equal((await action(call,room,a,{a:'ans',i:0,v:3})).status,409);
   const id=requestId(),first={a:'ans',i:0,v:1};

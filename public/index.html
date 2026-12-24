@@ -2040,7 +2040,7 @@ function countdown(next){
 }
 function curPlayer(){return G.party?G.pl[G.turn%G.pl.length]:null}
 const mkOpts=q=>q.c==='tf'?[{i:0,ok:q.ok,tf:'T'},{i:1,ok:!q.ok,tf:'F'}]:shuffle(QT(q).a.map((_,i)=>({i,ok:i===0})));
-const optText=(q,o)=>o.tf?U()[o.tf]:QT(q).a[o.i];
+const optText=(q,o)=>o.tf?U()[o.tf]:o.labels?(o.labels[S.lang]||o.labels.kk):QT(q).a[o.i];
 const optKey=(o,j)=>o.tf?U()[o.tf+'K']:U().let[j];
 const optCls=(o,j)=>o.tf?(o.tf==='T'?0:2):j;
 function qCard(q,i,n){return `<div class="qcard pop"><span class="num">${n===''?i:i+' / '+n}</span>${q.emo?`<div class="emo">${q.emo}</div>`:''}<div class="q">${esc(QT(q).q)}</div></div>`}
@@ -2647,18 +2647,77 @@ function roomInit(ctx){
  const room=R;setTimeout(()=>{if(R===room&&R.host&&!R.st)rNew()},1200);
 }
 /* күй: әр жариялау k санағышын өсіреді, ескі не өз жаңғырығымыз еленбейді */
+/* Only the host needs the order, answer keys and individual votes.
+   The portal also replays the last published state to reconnecting phones. */
+function rLabels(q,o){
+ const labels={};
+ for(const lang of LANGS)labels[lang]=(q.t[lang]||q.t.kk).a[o.i];
+ return labels
+}
+function rPublic(s){
+ const out={...s};delete out._dl;
+ if(s.qs)out.qs=s.qs.map((id,i)=>i<=s.i?id:null);
+ if(s.ph==='q'){
+  const q=rq(s.qs[s.i]);
+  if(s.o)out.o=s.o.map(o=>o.tf?{tf:o.tf}:{labels:rLabels(q,o)});
+  out.a={};for(const id of Object.keys(s.a))out.a[id]={};
+ }
+ return out
+}
+const rCacheKey='zerek:host:round';
+function rRemember(s){
+ try{
+  if(!R.code)return;
+  if(['go','q','rev'].includes(s.ph)){
+   sessionStorage.setItem(rCacheKey,JSON.stringify({code:R.code,me:R.me,st:s}))
+  }else sessionStorage.removeItem(rCacheKey)
+ }catch(e){}
+}
+/* A tab reload can restore its exact round. A promoted host never scores
+   masked answers: replay only the interrupted question with a new t0. */
+function rRecover(s){
+ if(!R.host||R.review||!s.qs||s.ph==='end')return false;
+ const masked=s.ph==='q'&&(s.o&&s.o.some(o=>o.ok===undefined)||Object.keys(s.a).some(id=>s.a[id].v===undefined));
+ if(!masked&&!s.qs.includes(null))return false;
+ try{
+  const c=JSON.parse(sessionStorage.getItem(rCacheKey)),t=c.st;
+  if(R.code&&R.code===c.code&&R.me===c.me&&t.k===s.k&&t.now===s.now&&t.ph===s.ph&&t.i===s.i&&
+     Array.isArray(t.qs)&&t.qs.length===s.n&&t.qs.every(rq)&&JSON.stringify(rPublic(t))===JSON.stringify(s)){
+   Object.assign(s,t);return false
+  }
+ }catch(e){}
+ if(s.qs.includes(null)){
+  const pool=rPick(s).map(q=>q.id).filter(id=>!s.qs.includes(id));
+  s.qs=s.qs.filter(id=>id!==null).concat(pool).slice(0,s.n);s.n=s.qs.length
+ }
+ if(masked){R.st=s;rLeadFix();s.i--;rQ();return true}
+ return false
+}
 function rOnState(m){const s=m&&m.state;if(!s||s.z!=='zerek')return;if(!R){Rbuf=m;return}if(R.st&&s.k<=R.st.k)return;
+ if(rRecover(s))return;
  s._dl=R.host?s.dl:Date.now()+(s.dl-s.now);R.st=s;
  if(!R.review&&!R.screen&&s.ph==='q'&&R.my&&s.a[R.me]){R.my.pending=false;rDraw(true)}else rDraw();if(R.host)rSched()}
-function rPub(){const s=R.st;s.k=(s.k||0)+1;s.now=Date.now();s._dl=s.dl;const o={...s};delete o._dl;try{if(reviewSession)reviewSession.setState(o).catch(()=>{});else FT.room.setState(o)}catch(e){}rDraw()}
+function rPub(){
+ const s=R.st;s.k=(s.k||0)+1;s.now=Date.now();s._dl=s.dl;
+ try{
+  if(reviewSession){
+   const o={...s};delete o._dl;
+   if(s.ph==='q'&&s.o)o.o=s.o.map(opt=>opt.tf?opt:{...opt,labels:rLabels(rq(s.qs[s.i]),opt)});
+   reviewSession.setState(o).catch(()=>{})
+  }else{rRemember(s);FT.room.setState(rPublic(s))}
+ }catch(e){}
+ rDraw()
+}
 /* ---- ұйымдастырушы ---- */
 function rNew(){const o=R.st||{},tv=rTvRoom(),src=o.src||(R.review&&rSrcs().includes(groupPreferredSource)?groupPreferredSource:'mix');groupPreferredSource='';R.settings=false;R.st={z:'zerek',ph:'set',src,d:o.d||[1,2],n:o.n||5,sc:{},k:o.k||0};if(tv&&!R.review)R.st.tv=true;rLeadFix();rPub()}
 /* The room host controls setup. Phones in TV rooms answer questions. */
 function rLeadFix(){const s=R.st;if(!s)return false;const l=R.me;if(l===s.lead)return false;s.lead=l;return true}
 const rIsLead=()=>R.st&&(R.screen||R.host&&R.st.lead===R.me);
-function rStart(){const s=R.st;let qs;
+function rPick(s){let qs;
  if(s.src.startsWith('pk_'))qs=shuffle((PACKS.find(p=>p.id===s.src)||PACKS[0]).qs).slice(0,s.n);
  else qs=shuffle(partyPick(s.n,s.src==='mix'?ALL:[s.src],s.d));
+ return qs}
+function rStart(){const s=R.st,qs=rPick(s);
  qs.forEach(markSeen);save();
  s.qs=qs.map(q=>q.id);s.n=s.qs.length;s.i=-1;s.sc={};s.sk={};s.a={};s.g={};R.pl.forEach(p=>s.sc[p.id]=0);
  s.ph='go';s.dl=Date.now()+3500;rPub();rSched()}
@@ -2741,7 +2800,7 @@ function rSetup(includeStart=true){const s=R.st,u=U(),r=RU(),pk=s.src.startsWith
  <div class="panel"><h3>${r.n}</h3><div class="seg" id="rn">${[5,10,15,20].map(n=>`<button data-rn="${n}" aria-pressed="${s.n===n}">${n}</button>`).join('')}</div></div></div>
  ${R.screen||!includeStart?'':rGo()}`}
 const rGo=()=>`<button class="btn" id="rgo" ${rCanStart()?'':'disabled'}>${RU().go}</button>`;
-function rOpts(q,s,rev,me){const mine=me?(s.a[R.me]||R.my):null;
+function rOpts(q,s,rev,me){const mine=me?(R.my||s.a[R.me]):null;
  return `<div class="${q.c==='tf'?'tf':''}"><div class="ans${q.c==='tf'?' two':''}">${s.o.map((o,j)=>{
   let c='';if(rev)c=o.ok?' ok':(mine&&mine.v===j?' bad':' dim');else if(mine)c=mine.v===j?' sel':' dim';
   const who=rev&&R.screen?R.pl.filter(p=>s.a[p.id]&&s.a[p.id].v===j):[];
@@ -2750,7 +2809,7 @@ function rYr(q,s,rev,me){const r=RU();
  if(rev){const list=R.pl.filter(p=>s.a[p.id]).map(p=>({p,v:s.a[p.id].v})).sort((a,b)=>Math.abs(a.v-q.y)-Math.abs(b.v-q.y));
   return `<div class="ryr"><div class="yv pop">${q.y}</div>${R.screen||!me?`<div class="rpl">${list.map(x=>`<span class="rp on" style="--c:${rCol(x.p.id)}"><i></i>${esc(x.p.name)}<b>${x.v}</b></span>`).join('')}</div>`:''}</div>`}
  if(R.screen||!me)return `<div class="ryr"><p class="sub">${r.yrHint}</p><div class="yv">${q.min} — ${q.max}</div></div>`;
- const mine=s.a[R.me]||R.my;if(mine)return `<div class="ryr"><div class="yv">${mine.v}</div></div>`;
+ const mine=R.my||s.a[R.me];if(mine&&mine.v===undefined)return '';if(mine)return `<div class="ryr"><div class="yv">${mine.v}</div></div>`;
  return yrBox(q)}
 function rRev(q,s){const r=RU(),f=QT(q).f;
  if(R.screen){const g=s.g||{},yr=q.c==='yr',top=Math.max(0,...R.pl.map(p=>(g[p.id]||{}).p||0));
@@ -2804,7 +2863,7 @@ function rPhone(){const s=R.st,u=U(),r=RU(),mi=R.pl.findIndex(p=>p.id===R.me),me
  ${q.c==='yr'?rYr(q,s,rev,true):rOpts(q,s,rev,true)}${rev?rRev(q,s):mine?`<p class="sub rmsg">${R.my&&R.my.pending?reviewWords().sending:'✓ '+r.sent}</p>`:''}`}
 function roomMembers(rm){if(!rm||!R||rm.code&&R.code&&rm.code!==R.code)return;const was=R.host;R.pl=rm.players||[];R.host=!!rm.isHost;R.screen=!!rm.isScreen;
  if(!R.review&&rm.code)R.code=rm.code;if(R.screen)R.tvRoom=true;
- if(R.host&&!was){if(R.st){rLeadFix();rPub();rSched()}else rNew()}else if(R.host&&rLeadFix())return rPub();
+ if(R.host&&!was){if(R.st){delete R.st._dl;if(rRecover(R.st))return;rLeadFix();rPub();rSched()}else rNew()}else if(R.host&&rLeadFix())return rPub();
  if(!R.review&&R.host&&R.st){rPub();rSched();return}
  if(R.st&&R.st.ph!=='set'&&R.st.ph!=='end')rLight();else rDraw()}
 if(FT){try{FT.on('room',roomMembers);

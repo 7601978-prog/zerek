@@ -73,6 +73,12 @@ try{
  assert((await tv.locator('.podium').textContent()).includes('Дана'));assert((await tv.locator('.podium').textContent()).includes('Alex'));await shot(tv,'room-tv-result');await shot(phones[0],'room-phone-result');
  assert(hostState.sc[hostState.lead]===undefined||hostState.sc[hostState.lead]===0,'screen must not score');
  const scores=Object.values(hostState.sc).sort((a,b)=>b-a);assert(scores[0]>scores[1]&&scores[1]===0&&scores[2]===0,'correct controller wins, two wrong controllers score zero');
- await tv.keyboard.press('Escape');await phase(tv,'#review-room-exit');await tv.locator('#review-exit-now').click();await phase(tv,'[data-go="tvquick"]');await Promise.all(phones.map(p=>phase(p,'[data-go="reviewjoin"]')));
+ assert.deepEqual(await tv.locator('.result-actions button').allTextContents(),['Новая игра','Закрыть']);
+ for(let i=0;i<phones.length;i++)assert.deepEqual(await phones[i].locator('.result-actions button').allTextContents(),[['Жабу'],['Закрыть'],['Close']][i]);
+ await tv.locator('.result-actions #review-leave').click();await phase(tv,'#review-room-exit');
+ await tv.locator('#review-stay').click();await tv.locator('.result-actions #ragain').click();await phase(tv,'#rgo');
+ assert.equal((await tv.locator('.review-room-code').textContent()).trim(),code);
+ await tv.waitForFunction(()=>document.querySelectorAll('#rpl .rp').length===3);
+ await tv.locator('#review-leave').click();await phase(tv,'#review-room-exit');await tv.locator('#review-exit-now').click();await phase(tv,'[data-go="tvquick"]');await Promise.all(phones.map(p=>phase(p,'[data-go="reviewjoin"]')));
  assert.deepEqual(errors,[]);console.log('PASS TV + 3 phones, KK/RU/EN, QR/manual join, 5 synchronized questions, answer/reveal, reload, scores, close.');
 }catch(error){console.log('Last host',hostState?.ph,hostState?.i,hostState?.k,'JS errors',errors);throw error}finally{await browser.close();sqlite?.close()}

@@ -40,8 +40,17 @@ async function geometry(page,label){
    await page.evaluate(()=>document.activeElement.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',repeat:true,bubbles:true,cancelable:true})));assert.equal(await page.locator('.tv-feedback').count(),1);
    await page.waitForTimeout(750);await page.keyboard.press('Enter');
    for(let q=2;q<=5;q++){await waitFocus(page,'[data-a="0"]');assert.equal(await page.locator('.qcard .num').textContent(),q+' / 5');await page.waitForTimeout(450);await page.keyboard.press('Enter');await waitFocus(page,'#next');assert.equal(await page.locator('.tv-feedback').count(),1);await geometry(page,label+'-feedback-'+q);await page.waitForTimeout(450);await page.keyboard.press('Enter')}
-   await waitFocus(page,'[data-go="tvquick"]');assert.equal(await page.locator('.stats').count(),1);await geometry(page,label+'-result');
-   await page.keyboard.press('Escape');await waitFocus(page,'[data-go="tvquick"]');await page.keyboard.press('ArrowRight');assert(['group','tvroom'].includes((await focus(page)).go));assert.equal(await page.locator('[data-go="party"]').count(),0,'Shared-device group mode is not offered');if((await focus(page)).go==='group'){await page.waitForTimeout(450);await page.keyboard.press('Enter');await waitFocus(page,'[data-go="portalcreate"]');await geometry(page,label+'-group')}
+   const results=page.locator('.result-actions');
+   await waitFocus(page,'.result-actions [data-go="tvquick"]');assert.equal(await page.locator('.stats').count(),1);await geometry(page,label+'-result');
+   assert.deepEqual(await results.locator('button').allTextContents(),{kk:['Жаңа ойын','Жабу'],ru:['Новая игра','Закрыть'],en:['New game','Close']}[lang]);
+   await page.waitForTimeout(450);
+   if(lang==='kk'){
+    await page.keyboard.press('Enter');await waitFocus(page,'[data-a="0"]');assert.equal(await page.locator('.qcard .num').textContent(),'1 / 5');
+    await page.keyboard.press('Escape');await waitFocus(page,'#tvgo');await page.keyboard.press('ArrowDown');await waitFocus(page,'#tvquit');await page.waitForTimeout(450);await page.keyboard.press('Enter');
+   }else{
+    await page.keyboard.press('ArrowRight');await waitFocus(page,'.result-actions [data-go="closequick"]');await page.keyboard.press('Enter');
+   }
+   await waitFocus(page,'[data-go="tvquick"]');await page.keyboard.press('ArrowRight');assert(['group','tvroom'].includes((await focus(page)).go));assert.equal(await page.locator('[data-go="party"]').count(),0,'Shared-device group mode is not offered');if((await focus(page)).go==='group'){await page.waitForTimeout(450);await page.keyboard.press('Enter');await waitFocus(page,'[data-go="portalcreate"]');await geometry(page,label+'-group')}
 
    assert.deepEqual(errors,[]);await context.close();console.log('PASS',width+'×'+height,lang,'quick play, legacy OK/Back, TV safe areas, focus restoration, separate-device group entry');
   }

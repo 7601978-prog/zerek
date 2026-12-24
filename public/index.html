@@ -155,6 +155,7 @@ textarea.code{width:100%;min-height:90px;border-radius:12px;border:1px solid var
 .btn.w{background:#fff;color:#0a2a40}
 .btn.g{background:var(--card);color:#fff;border:1px solid var(--line);box-shadow:none}
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.result-actions{justify-content:center}
 .center{text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
 .big{font-size:clamp(56px,12vw,110px);font-weight:900;line-height:1;color:var(--sun)}
 .rstars{font-size:56px;letter-spacing:8px;color:var(--sun)}
@@ -2125,6 +2126,12 @@ function next(){
  if(G.mel)return melody({bonus:true,done:len=>{G.bonus=Math.max(0,len-1)*150;G.score+=G.bonus;result()}});
  result();
 }
+const RESULT_ACTIONS={
+ kk:{newGame:'Жаңа ойын',close:'Жабу'},
+ ru:{newGame:'Новая игра',close:'Закрыть'},
+ en:{newGame:'New game',close:'Close'}
+};
+const resultActions=()=>RESULT_ACTIONS[S.lang]||RESULT_ACTIONS.kk;
 function result(){
  timerStop();loopStop();
  const n=G.qs.length,r=G.right,pc=r/n;const st=pc>=.95?3:pc>=.75?2:pc>=.5?1:0;
@@ -2135,17 +2142,17 @@ function result(){
   if(G.mode==='daily'){const y=new Date();y.setDate(y.getDate()-1);if(S.daily.last!==today()){S.daily.streak=S.daily.last===today(y)?S.daily.streak+1:1;S.daily.last=today();S.daily.score=G.score}if(S.daily.streak>=3)award('day3')}
   save();if(st>=2||r===n){sfx.win();confetti(200)}finishRank(G.rankTicket,G.rankProof,G.rankMelody);lbPush();ftResult({mode:G.mode,level:G.mode==='level'?G.lv+1:undefined,score:G.score,right:r,total:n,stars:st})}
  cur='result';const u=U();
- const msg=[u.r0,u.r1,u.r2,u.r3][st];
+ const msg=[u.r0,u.r1,u.r2,u.r3][st],actions=resultActions();
  const nextLv=G.mode==='level'&&G.lv<11&&(S.stars[G.lv]||0)>0;
  app.innerHTML=`${topbar()}<div class="center"><h2 class="sec">${msg}</h2>
  ${G.mode!=='free'?`<div class="rstars">${[1,2,3].map(x=>`<span class="${x<=st?'':'off'}">★</span>`).join('')}</div>`:''}
  <div class="big pop">${num(G.score)}</div>${G.extra?`<p class="chip c">${u.newRec}</p>`:''}
  <div class="stats"><div><b>${r} / ${n}</b><span>${u.stR}</span></div><div><b>${G.maxS}</b><span>${u.stS}</span></div><div><b>${G.bonus?'+'+G.bonus:'—'}</b><span>${u.stB}</span></div></div>
  ${G.mode==='daily'?`<p class="sub">${u.dailyNote(S.daily.streak)}</p>`:''}
- <div class="row" style="justify-content:center">${nextLv?`<button class="btn" data-lv="${G.lv+1}">${u.nextLv}</button>`:''}
+ <div class="row result-actions">${nextLv?`<button class="btn" data-lv="${G.lv+1}">${u.nextLv}</button>`:''}
  ${G.mode==='level'?`<button class="btn ${nextLv?'g':''}" data-lv="${G.lv}">${u.again}</button><button class="btn g" data-go="map">${u.mapB}</button>`:''}
- ${G.mode==='free'?`<button class="btn" data-go="${G.tvQuick?'tvquick':'freego'}">${u.more}</button>`:''}${G.mode==='custom'?`<button class="btn" data-ps="${G.setId}">${u.again}</button><button class="btn g" data-go="${getSet(G.setId)&&getSet(G.setId).pack?'packs':'sets'}">${getSet(G.setId)&&getSet(G.setId).pack?u.packsT:u.myT}</button>`:''}
- <button class="btn g" data-go="home">${u.menu}</button></div>${G.mode==='level'||G.mode==='daily'?lbCard():''}</div>`;
+ ${G.mode==='free'?`<button class="btn" data-go="${G.tvQuick?'tvquick':'freego'}">${G.tvQuick?actions.newGame:u.more}</button>`:''}${G.mode==='custom'?`<button class="btn" data-ps="${G.setId}">${u.again}</button><button class="btn g" data-go="${getSet(G.setId)&&getSet(G.setId).pack?'packs':'sets'}">${getSet(G.setId)&&getSet(G.setId).pack?u.packsT:u.myT}</button>`:''}
+ <button class="btn g" data-go="${G.tvQuick?'closequick':'home'}">${G.tvQuick?actions.close:u.menu}</button></div>${G.mode==='level'||G.mode==='daily'?lbCard():''}</div>`;
 }
 function playLevel(i){const L=LEVELS[i];startSolo({mode:'level',lv:i,title:()=>U().lv(i+1,U().L[i][0]),cats:L.c,qs:pick(L.k,L.c,L.d),mel:L.mel})}
 function playDaily(){
@@ -2597,7 +2604,8 @@ function leavePhoneRoom(){
 }
 function askReviewExit(){
  if(!R||$('#review-room-exit'))return;const r=reviewWords(),d=document.createElement('div');d.className='tvp';d.id='review-room-exit';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
- d.innerHTML=`<h2 class="sec">${R.screen||R.review&&R.host?r.close:r.leave}?</h2><button class="btn" id="review-stay">${U().cancel}</button><button class="btn g" id="review-exit-now">${R.screen?r.close:r.leave}</button>`;document.body.appendChild(d);$('#review-stay').focus();
+ const action=R.screen||R.review&&R.host?r.close:r.leave;
+ d.innerHTML=`<h2 class="sec">${action}?</h2><button class="btn" id="review-stay">${U().cancel}</button><button class="btn g" id="review-exit-now">${action}</button>`;document.body.appendChild(d);$('#review-stay').focus();
 }
 function attachReviewRoom(session){
  reviewSession=session;reviewConnection='connected';
@@ -2752,13 +2760,14 @@ function rRev(q,s){const r=RU(),f=QT(q).f;
  const corr=q.c==='yr'?String(q.y):optText(q,s.o.find(o=>o.ok));
  return `<div class="rres${g.ok?'':' no'}"><h3>${g.ok?r.right:mine?r.wrong:r.late}${g.p?` <span class="pts">+${num(g.p)}</span>`:''}</h3>
  ${g.ok?'':`<p>${r.corr} <b>${esc(corr)}</b></p>`}${f?`<p>💡 ${esc(f)}</p>`:''}${pl?`<p>${r.place(pl,rk.length)}</p>`:''}</div>`}
-function rEnd(){const u=U(),r=RU(),s=rRank();if(!s.length)return `<div class="center"><h2 class="sec">${r.final}</h2><button class="btn" id="ragain">${r.again}</button></div>`;
+function rEnd(){const r=RU(),s=rRank(),actions=resultActions();
+ const controls=`<div class="row result-actions">${rIsLead()?`<button class="btn" id="ragain">${actions.newGame}</button>`:''}<button class="btn g" id="review-leave">${actions.close}</button></div>`;
+ if(!s.length)return `<div class="center"><h2 class="sec">${r.final}</h2>${controls}</div>`;
  const order=[s[1],s[0],s[2]].filter(Boolean),k=TV?innerHeight/760:R.screen?1:.8;
  const me=placeOf(s,s.find(p=>p.id===R.me));
  return `<div class="center"><h2 class="sec">${winnerTitle(s)}</h2>${!R.screen&&me?`<p class="chip c">${r.place(me,s.length)}</p>`:''}
  <div class="podium">${order.map(p=>{const rank=placeOf(s,p);return `<div style="background:${p.col};height:${(podiumHeight(rank)+60)*k}px"><span class="p">${rank}</span><span class="n">${esc(p.name)}</span><span>${num(p.score)}</span></div>`}).join('')}</div>
- <div class="board rest">${s.slice(3).map(p=>`<div class="brow"><b>${placeOf(s,p)}</b><span>${esc(p.name)}</span><b>${num(p.score)}</b></div>`).join('')}</div>
- ${rIsLead()?`<button class="btn" id="ragain">${r.again}</button>`:''}</div>`}
+ ${controls}<div class="board rest">${s.slice(3).map(p=>`<div class="brow"><b>${placeOf(s,p)}</b><span>${esc(p.name)}</span><b>${num(p.score)}</b></div>`).join('')}</div></div>`}
 function rTv(){const s=R.st,u=U(),r=RU();
  if(!s)return `<div class="center hand"><p class="sub">${r.wait}</p></div>`;
  if(rTvRoom()&&s.ph==='set'){
@@ -2773,13 +2782,13 @@ function rTv(){const s=R.st,u=U(),r=RU();
  }
  if(s.ph==='set')return `${topbar(false)}<h2 class="sec">${r.title}</h2><div class="rsetg"><div>${rSetup()}</div><div><div class="panel"><h3>${r.players} (${R.pl.length})</h3>${rStrip()}</div><p class="sub">${r.setHint}</p>${rGo()}</div></div>`;
  if(s.ph==='go')return `<div class="center hand"><p class="sub">${esc(rSrcName(s.src))} · ${u.qCount(s.n)}</p><div class="cnt pop" id="rcnt">3</div><p class="sub">${r.phones}</p></div>`;
- if(s.ph==='end')return (rTvRoom()?`<div class="top"><button class="ib" id="review-leave">${reviewWords().close}</button>${langSw()}<div class="sp"></div></div>`:'')+rEnd();
+ if(s.ph==='end')return (rTvRoom()?`<div class="top">${langSw()}<div class="sp"></div></div>`:'')+rEnd();
  const q=rq(s.qs[s.i]),rev=s.ph==='rev';
  return `<div class="qhead"><span class="chip c">${esc(q.lab||u.C[q.c])}</span>${q.lab?'':`<span class="chip">${'★'.repeat(q.d)}</span>`}<div class="sp"></div>${rev?'':`<span class="chip">${r.answered}: <b id="rcount">${Object.keys(s.a).length}/${R.pl.length}</b></span><span class="tbig" id="tn">${s.T}</span>`}</div>
  <div class="bar" id="bar"${rev?' style="visibility:hidden"':''}><i></i></div>${qCard(q,s.i+1,s.n)}
  ${q.c==='yr'?rYr(q,s,rev,false):rOpts(q,s,rev,false)}${rev?rRev(q,s):`<p class="sub rmsg">📱 ${r.phones}</p>`}${rStrip()}`}
 function rPhone(){const s=R.st,u=U(),r=RU(),mi=R.pl.findIndex(p=>p.id===R.me),me=R.pl[mi]||{name:''},col=rCol(R.me);
- const head=`<div class="top"><button class="ib" id="review-leave">${R.review&&R.host?reviewWords().close:reviewWords().leave}</button>${langSw()}<div class="sp"></div>${me.name?`<span class="chip rme" style="background:${col}">${esc(me.name)}</span>`:''}${s&&s.sc&&s.ph!=='set'?`<span class="chip">${num(s.sc[R.me]||0)} ${u.pts}</span>`:''}</div>`;
+ const head=`<div class="top">${s&&s.ph==='end'?'':`<button class="ib" id="review-leave">${R.review&&R.host?reviewWords().close:reviewWords().leave}</button>`}${langSw()}<div class="sp"></div>${me.name?`<span class="chip rme" style="background:${col}">${esc(me.name)}</span>`:''}${s&&s.sc&&s.ph!=='set'?`<span class="chip">${num(s.sc[R.me]||0)} ${u.pts}</span>`:''}</div>`;
  if(!s)return head+`<div class="center hand"><p class="sub">${r.wait}</p></div>`;
  if(s.ph==='set'){const g=groupWords(),w=reviewWords();
   if(!R.host)return head+`<div class="center hand"><div class="who pop" style="color:${col}">${esc(me.name)}</div><p class="chip c">${g.code} ${esc(R.code)}</p><p class="sub">${g.waitHost}</p><p class="chip">${esc(rSrcName(s.src))} · ${u.qCount(s.n)}</p></div>`;
@@ -2811,6 +2820,8 @@ function setLang(l){
 }
 function go(v){{const f=document.querySelector('.fb');if(f)f.remove()}timerStop();loopStop();window._M=null;window._Z=null;window._C=null;buzzAnswerPause();
  if(canReviewRoom()){reviewGeneration++;if(v==='home'&&cur.indexOf('review')===0)clearReviewUrl()}
+ if(v==='closequick'&&window.parent!==window&&FT&&typeof FT.exit==='function'){G=null;return FT.exit()}
+ if(v==='closequick')v='quit';
  if(v==='quit'){B=null;G=null;return home()}
  if(v==='party'&&P&&P.set)P.set.custom=null;if(v==='group')groupPreferredSource='';
  (({home,group,map,party,free,ach:achs,daily:playDaily,melody:()=>melody(),freego:()=>freeStart(),tvquick:startTvQuick,tvlevel:()=>playLevel(nextTvLevel()),tvroom:()=>canReviewRoom()&&reviewStart(),reviewjoin:()=>reviewJoinForm(),reviewcreate:()=>canReviewRoom()&&reviewCreateForm(),portalcreate:()=>openPortalRoom(roomPortal()+(TV?'/tv':'/game/zerek')),blitz:soloBlitz,sets,solo,packs,lb:()=>{lbEdit=false;lbRows=null;lbScreen()}})[v]||(()=>{}))();scrollTo(0,0)}

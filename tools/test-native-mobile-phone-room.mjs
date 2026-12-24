@@ -151,6 +151,7 @@ try {
   await screenshot(host, 'invite');
 
   guests = await Promise.all([open(360, 740, languages[1]), open(320, 640, languages[2])]);
+  observe(guests[0]);
   for (let i = 0; i < guests.length; i++) {
     await guests[i].goto(`${portal}/room/${roomCode}`, { waitUntil: 'domcontentloaded' });
     await guests[i].locator('#nm').fill(names[i + 1]);
@@ -206,11 +207,29 @@ try {
   assert.deepEqual(Object.keys(state.sc).sort(), [...ids].sort()); assert(ids.some(id=>state.sc[id]>0));
   for (const page of players) for (const name of names) assert((await frame(page).locator('.podium').textContent()).includes(name));
   await screenshot(host, 'result');
+  await hf.locator('#ragain').tap();
+  await waitState(() => state?.ph === 'set' && state.rematch, 'Rematch lobby state missing');
+  const choices = [['Остаться', 'Выйти'], ['Қалу', 'Шығу'], ['Stay', 'Leave']];
+  for (const [index, page] of players.entries()) {
+    const prompt = frame(page).locator('#room-rematch');
+    await prompt.waitFor();
+    assert.deepEqual(await prompt.locator('button').allTextContents(), choices[index]);
+    assert((await prompt.textContent()).includes(roomCode));
+  }
+  await Promise.all(guests.map(page => frame(page).locator('#rematch-stay').tap()));
+  await hf.locator('#rematch-leave').tap();
+  await host.waitForURL(url => url.pathname === '/');
+  await waitState(() => roster?.hostId === ids[1] && !roster.players.some(p => p.id === ids[0]), 'Host departure did not transfer the room');
+  const nextHost = frame(guests[0]);
+  await nextHost.locator('#rgo').waitFor();
+  assert.equal(await nextHost.locator('.review-room-code').textContent(), roomCode);
+  await nextHost.locator('#rgo').tap();
+  await Promise.all(guests.map(page => question(page, 0)));
+  console.log('PASS rematch choices on all phones, host transfer, original code, two players start the next game');
   assert.deepEqual(errors, []);
-  // Leave guests first so removing the host cannot transfer our fixture to another user.
-  assert((await Promise.all(guests.map(leave))).every(Boolean));
+  assert(await leave(guests[1]), 'Guest fixture departure missing');
   await waitState(() => roster?.players?.filter(p => p.role === 'player').length === 1, 'Guest fixture departure missing');
-  assert(await leave(host), 'Host fixture departure missing');
+  assert(await leave(guests[0]), 'New host fixture departure missing');
   roomCode = null;
   console.log('PASS native FUNTECH mobile room: group CTA → official room, phone host + 2 guests, QR/code, 5 synchronized questions, KK/RU/EN, reload, scores, cleanup');
 } catch (error) {

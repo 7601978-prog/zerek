@@ -2140,9 +2140,9 @@ function next(){
  result();
 }
 const RESULT_ACTIONS={
- kk:{newGame:'Жаңа ойын',close:'Жабу'},
- ru:{newGame:'Новая игра',close:'Закрыть'},
- en:{newGame:'New game',close:'Close'}
+ kk:{newGame:'Жаңа ойын',close:'Жабу',stay:'Қалу'},
+ ru:{newGame:'Новая игра',close:'Закрыть',stay:'Остаться'},
+ en:{newGame:'New game',close:'Close',stay:'Stay'}
 };
 const resultActions=()=>RESULT_ACTIONS[S.lang]||RESULT_ACTIONS.kk;
 function result(){
@@ -2678,6 +2678,15 @@ function rPublic(s){
  return out
 }
 const rCacheKey='zerek:host:round';
+const rStayKey='zerek:rematch:stay';
+function rPendingRematch(){
+ const next=R.st&&R.st.rematch;
+ if(R.screen||!next||!Array.isArray(next.players)||!next.players.includes(R.me))return '';
+ const key=[R.code,R.me,next.k].join(':');
+ if(R.stayed===key)return '';
+ try{if(sessionStorage.getItem(rStayKey)===key)return ''}catch(e){}
+ return key
+}
 function rRemember(s){
  try{
   if(!R.code)return;
@@ -2722,7 +2731,18 @@ function rPub(){
  rDraw()
 }
 /* ---- ұйымдастырушы ---- */
-function rNew(){const o=R.st||{},tv=rTvRoom(),src=o.src||(R.review&&rSrcs().includes(groupPreferredSource)?groupPreferredSource:'mix');groupPreferredSource='';R.settings=false;R.st={z:'zerek',ph:'set',src,d:o.d||[1,2],n:o.n||5,sc:{},k:o.k||0};if(tv&&!R.review)R.st.tv=true;rLeadFix();rPub()}
+function rNew(){
+ const o=R.st||{},tv=rTvRoom(),src=o.src||(R.review&&rSrcs().includes(groupPreferredSource)?groupPreferredSource:'mix');
+ groupPreferredSource='';R.settings=false;
+ R.st={z:'zerek',ph:'set',src,d:o.d||[1,2],n:o.n||5,sc:{},k:o.k||0};
+ if(o.ph==='end'){
+  // The isolated review host owns the room and cannot transfer it on exit.
+  const players=R.pl.filter(p=>!R.review||R.screen||p.id!==R.me).map(p=>p.id);
+  R.st.rematch={k:R.st.k+1,players};
+ }
+ if(tv&&!R.review)R.st.tv=true;
+ rLeadFix();rPub()
+}
 /* The room host controls setup. Phones in TV rooms answer questions. */
 function rLeadFix(){const s=R.st;if(!s)return false;const l=R.me;if(l===s.lead)return false;s.lead=l;return true}
 const rIsLead=()=>R.st&&(R.screen||R.host&&R.st.lead===R.me);
@@ -2771,6 +2791,13 @@ function rAns(v){
  if(reviewSession&&sent&&sent.then)sent.then(()=>{if(R===room&&R.my===answer){answer.pending=false;rDraw(true)}}).catch(()=>{if(R===room&&R.my===answer&&R.st.ph==='q'&&!R.st.a[R.me]){R.my=null;rDraw(true);toast(reviewWords().failed)}})
 }
 function rClick(t){if(!R)return false;
+ if(t.id==='rematch-stay'||t.id==='rematch-leave'){
+  const key=rPendingRematch();if(!key)return true;
+  if(t.id==='rematch-leave'){leavePhoneRoom();return true}
+  R.stayed=key;
+  try{sessionStorage.setItem(rStayKey,key)}catch(e){}
+  rDraw(true);return true
+ }
  if(t.id==='review-stay'){$('#review-room-exit').remove();rDraw(true);return true}
  if(t.id==='review-exit-now'){leavePhoneRoom();return true}
  if(t.id==='review-leave'){askReviewExit();return true}
@@ -2786,11 +2813,17 @@ function rClick(t){if(!R)return false;
  if(t.id==='yok'){const g=$('#yrng');if(g&&!g.disabled)rAns(+g.value);return true}
  return false}
 /* ---- сурет ---- */
-function rDraw(force){if(!R)return;cur='room';const s=R.st;
- const key=s?s.ph+':'+(s.i===undefined?'':s.i)+(s.ph==='set'?':'+s.k+':'+R.pl.length:s.ph==='q'?':'+s.t0:''):'w';
- if(!force&&key===R.key&&s&&s.ph==='q')return rLight();
+function rDraw(force){if(!R)return;cur='room';const s=R.st,pending=rPendingRematch();
+ const key=pending?'rematch:'+pending:s?s.ph+':'+(s.i===undefined?'':s.i)+(s.ph==='set'?':'+s.k+':'+R.pl.length:s.ph==='q'?':'+s.t0:''):'w';
+ if(!force&&key===R.key&&s&&(pending||s.ph==='q'))return rLight();
  const changed=key!==R.key;if(changed&&s&&s.ph==='q')R.my=null;R.key=key;
- app.innerHTML=`<div class="rm${R.screen?' rtv':' rph'}">${R.review?`<p class="review-connection" id="review-connection" role="status" ${reviewConnection==='connected'?'hidden':''}>${reviewWords().reconnect}</p>`:''}${R.screen?rTv():rPhone()}</div>`;if(R.review&&R.host&&s&&s.ph==='set')reviewQR();rTick();
+ app.innerHTML=`<div class="rm${R.screen?' rtv':' rph'}">${R.review?`<p class="review-connection" id="review-connection" role="status" ${reviewConnection==='connected'?'hidden':''}>${reviewWords().reconnect}</p>`:''}${R.screen?rTv():rPhone(pending)}</div>`;
+ if(pending){
+  const exit=$('#review-room-exit');if(exit)exit.remove();
+  if(changed)$('#rematch-stay').focus();
+  return
+ }
+ if(R.review&&R.host&&s&&s.ph==='set')reviewQR();rTick();
  if(changed&&s)rFx(s)}
 function rLight(){const p=$('#rpl');if(p)p.innerHTML=rStripIn();const c=$('#rcount');if(c&&R.st.a)c.textContent=Object.keys(R.st.a).length+'/'+R.pl.length}
 function rFx(s){
@@ -2859,7 +2892,13 @@ function rTv(){const s=R.st,u=U(),r=RU();
  return `<div class="qhead"><span class="chip c">${esc(q.lab||u.C[q.c])}</span>${q.lab?'':`<span class="chip">${'★'.repeat(q.d)}</span>`}<div class="sp"></div>${rev?'':`<span class="chip">${r.answered}: <b id="rcount">${Object.keys(s.a).length}/${R.pl.length}</b></span><span class="tbig" id="tn">${s.T}</span>`}</div>
  <div class="bar" id="bar"${rev?' style="visibility:hidden"':''}><i></i></div>${qCard(q,s.i+1,s.n)}
  ${q.c==='yr'?rYr(q,s,rev,false):rOpts(q,s,rev,false)}${rev?rRev(q,s):`<p class="sub rmsg">📱 ${r.phones}</p>`}${rStrip()}`}
-function rPhone(){const s=R.st,u=U(),r=RU(),mi=R.pl.findIndex(p=>p.id===R.me),me=R.pl[mi]||{name:''},col=rCol(R.me);
+function rPhone(pending){const s=R.st,u=U(),r=RU(),mi=R.pl.findIndex(p=>p.id===R.me),me=R.pl[mi]||{name:''},col=rCol(R.me);
+ if(pending){
+  const actions=resultActions();
+  return `<section class="center hand" id="room-rematch" aria-labelledby="room-rematch-title"><h2 class="sec" id="room-rematch-title">${actions.newGame}</h2>
+  <p class="chip c">${groupWords().code} ${esc(R.code)}</p>
+  <div class="row result-actions"><button class="btn" id="rematch-stay">${actions.stay}</button><button class="btn g" id="rematch-leave">${reviewWords().leave}</button></div></section>`
+ }
  const head=`<div class="top">${s&&s.ph==='end'?'':`<button class="ib" id="review-leave">${R.review&&R.host?reviewWords().close:reviewWords().leave}</button>`}${langSw()}<div class="sp"></div>${me.name?`<span class="chip rme" style="background:${col}">${esc(me.name)}</span>`:''}${s&&s.sc&&s.ph!=='set'?`<span class="chip">${num(s.sc[R.me]||0)} ${u.pts}</span>`:''}</div>`;
  if(!s)return head+`<div class="center hand"><p class="sub">${r.wait}</p></div>`;
  if(s.ph==='set'){const g=groupWords(),w=reviewWords();

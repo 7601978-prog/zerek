@@ -151,7 +151,7 @@ async function join(db,body,now){
   }
   return J({...await snapshot(db,{code:body.code,id,is_host:0}),token},201);
 }
-const stateKeys=['z','ph','k','src','d','n','sc','sk','a','g','lead','now','dl','qs','i','t0','T','o','_reviewCursor'];
+const stateKeys=['z','ph','k','src','d','n','sc','sk','a','g','lead','now','dl','qs','i','t0','T','o','rematch','_reviewCursor'];
 const questionId=id=>integer(id,0,1000000)||matches(id,SRC);
 const playerMap=(value,check)=>isObject(value)&&Object.entries(value).length<=MAX_PLAYERS&&Object.entries(value).every(([key,item])=>matches(key,PLAYER_ID)&&check(item));
 const goodAnswer=o=>onlyKeys(o,['v','t'])&&integer(o.v,-10000,10000)&&integer(o.t,0,Number.MAX_SAFE_INTEGER);
@@ -163,6 +163,8 @@ function validState(s){
     !integer(s.n,1,20)||!integer(s.now,0,Number.MAX_SAFE_INTEGER)||
     !(s.lead===''||matches(s.lead,PLAYER_ID))||!playerMap(s.sc,n=>integer(n,0,1000000000)))return false;
   if(s._reviewCursor!==undefined&&!integer(s._reviewCursor,0,Number.MAX_SAFE_INTEGER))return false;
+  if(s.rematch!==undefined&&(!onlyKeys(s.rematch,['k','players'])||!integer(s.rematch.k,1,s.k)||
+    !Array.isArray(s.rematch.players)||s.rematch.players.length>MAX_PLAYERS||!s.rematch.players.every(id=>matches(id,PLAYER_ID))))return false;
   if(s.sk!==undefined&&!playerMap(s.sk,n=>integer(n,0,100)))return false;
   if(s.a!==undefined&&!playerMap(s.a,goodAnswer))return false;
   if(s.g!==undefined&&!playerMap(s.g,goodResult))return false;

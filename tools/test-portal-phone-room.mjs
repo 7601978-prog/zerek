@@ -26,7 +26,7 @@ for(let attempt=0;attempt<12;attempt++){
 if(last)throw last;
 const out=process.env.FUNTECH_SCREENSHOTS;if(out)mkdirSync(out,{recursive:true});
 const browser=await chromium.launch({headless:true,...(process.env.FUNTECH_CHROME?{executablePath:process.env.FUNTECH_CHROME}:{})});
-const pages=[],errors=[],names=['Smoke A','Smoke B','Smoke C'],languages=['kk','ru','en'];let state,roster,code,passed=false;
+const pages=[],errors=[],names=['Smoke A','Smoke B','Smoke C'],languages=['kk','ru','en'];let state,roster,code,exited,passed=false;
 async function until(fn,message,ms=25000){const end=Date.now()+ms;while(Date.now()<end){const v=fn();if(v)return v;await new Promise(r=>setTimeout(r,120))}throw Error(message)}
 const frame=p=>p.frameLocator(`iframe[src^="${origin}/"]`);
 const shot=async(p,name)=>{if(out)await p.screenshot({path:join(out,'portal-phone-'+name+'.png')})};
@@ -92,5 +92,50 @@ try{
   if(i===0){await shot(tv,'question');await shot(phones[0],'phone-kk');await shot(phones[2],'phone-en');await phones[1].reload({waitUntil:'domcontentloaded'});await question(frame(phones[1]),i);await frame(phones[1]).locator('[data-ra]:not([disabled])').first().waitFor();assert.equal((await frame(phones[1]).locator('.rph .rme').textContent()).trim(),names[1]);await until(()=>roster?.players?.some(p=>p.id===players[1].id&&p.online),'Seat not restored')}
   await frame(phones[0]).locator(`[data-ra="0"]`).tap();await until(()=>state?.a?.[players[0].id],'Answer not accepted');assert.equal(await frame(phones[0]).locator('[data-ra]:not([disabled])').count(),0);await Promise.all(phones.slice(1).map(p=>frame(p).locator(`[data-ra="1"]`).tap()));const reveal=await until(()=>state?.ph==='rev'&&state.i===i&&state,`Reveal ${i+1} missing`);for(const [j,p] of players.entries()){const hit=reveal.o[j?1:0].ok;assert.equal(reveal.g[p.id].ok,hit);assert.equal(reveal.g[p.id].p>0,hit)}await tf.locator('.rrev').waitFor();await Promise.all(phones.map(p=>frame(p).locator('.rres').waitFor()));if(i===0){await shot(tv,'reveal');await shot(phones[0],'answer-right');await shot(phones[2],'answer-wrong')}console.log(`Question ${i+1}/5: three answers and reveal synchronized`);
  }
- const final=await until(()=>state?.ph==='end'&&state,'Final scores missing');await tf.locator('.podium').waitFor();await Promise.all(phones.map(p=>frame(p).locator('.podium').waitFor()));for(const n of names)assert((await tf.locator('.podium').textContent()).includes(n));assert(players.some(p=>final.sc[p.id]>0));assert(!final.sc[hostId]);await shot(tv,'result');await shot(phones[0],'phone-result');assert.deepEqual(errors,[]);passed=true;
-}catch(e){console.error('Last observed phase:',state?.ph,state?.i,'browser errors:',errors);throw e}finally{const guests=await Promise.all(pages.slice(1).map(leave));let hostLeft=false;if(code&&pages[0]){await until(()=>roster?.players?.every(p=>p.role!=='player'),'Guest departure missing',6000).catch(()=>{});hostLeft=await leave(pages[0]);console.log('Fixture cleanup:',guests.filter(Boolean).length,'phones and TV',hostLeft?'left':'disconnected')}await browser.close();if(passed){assert(guests.length===3&&guests.every(Boolean)&&hostLeft,'Fixture cleanup incomplete');console.log('PASS FUNTECH TV + 3 controller browsers, QR/code, five questions, KK/RU/EN, scores, reload, cleanup')}}
+ const final=await until(()=>state?.ph==='end'&&state,'Final scores missing');await tf.locator('.podium').waitFor();await Promise.all(phones.map(p=>frame(p).locator('.podium').waitFor()));for(const n of names)assert((await tf.locator('.podium').textContent()).includes(n));assert(players.some(p=>final.sc[p.id]>0));assert(!final.sc[hostId]);await shot(tv,'result');await shot(phones[0],'phone-result');
+ const again=tf.locator('#ragain');
+ assert.equal((await again.textContent()).trim(),'Новая игра');
+ await again.focus();await tv.keyboard.press('Enter');
+ await until(()=>state?.ph==='set'&&state.k>final.k,'Rematch lobby missing');
+ assert.equal(new URL(tv.url()).pathname,`/tv/room/${code}`);
+ assert.equal((await tf.locator('.review-room-code').textContent()).trim(),code);
+ const choices=[['Қалу','Шығу'],['Остаться','Выйти'],['Stay','Leave']];
+ for(const [index,phone] of phones.entries()){
+  const prompt=frame(phone).locator('#room-rematch');
+  await prompt.waitFor();
+  assert.deepEqual(await prompt.locator('button').allTextContents(),choices[index]);
+  assert.equal(new URL(phone.url()).pathname,`/room/${code}`);
+ }
+ await shot(phones[1],'phone-rematch-choice');
+ const [first,second,leaving]=phones;
+ await Promise.all([first,second].map(async phone=>{
+  const f=frame(phone);
+  await f.locator('#rematch-stay').tap();
+  await f.locator('#room-rematch').waitFor({state:'hidden'});
+  assert.equal(new URL(phone.url()).pathname,`/room/${code}`);
+ }));
+ await frame(leaving).locator('#rematch-leave').tap();
+ await leaving.waitForURL(url=>url.pathname!==`/room/${code}`);
+ await until(()=>roster?.players?.filter(p=>p.role==='player'&&p.online).length===2&&
+  players.slice(0,2).every(retained=>roster.players.some(p=>p.id===retained.id&&p.online))&&
+  !roster.players.some(p=>p.id===players[2].id),'Unexpected membership after the rematch choice');
+ exited=leaving;
+ assert.equal(new URL(tv.url()).pathname,`/tv/room/${code}`);
+ await tf.locator('#rgo').focus();await tv.keyboard.press('Enter');
+ await Promise.all([tf,frame(first),frame(second)].map(f=>question(f,0)));
+ await Promise.all([first,second].map(phone=>frame(phone).locator('[data-ra="0"]').tap()));
+ await until(()=>state?.i===0&&players.slice(0,2).every(p=>state.a?.[p.id]),'The two retained players could not answer the next question');
+ assert.deepEqual(errors,[]);passed=true;
+}catch(e){console.error('Last observed phase:',state?.ph,state?.i,'browser errors:',errors);throw e}finally{
+ const guests=await Promise.all(pages.slice(1).filter(page=>page!==exited).map(leave));
+ let hostLeft=false;
+ if(code&&pages[0]){
+  await until(()=>roster?.players?.every(p=>p.role!=='player'),'Guest departure missing',6000).catch(()=>{});
+  hostLeft=await leave(pages[0]);console.log('Fixture cleanup:',guests.filter(Boolean).length,'phones and TV',hostLeft?'left':'disconnected');
+ }
+ await browser.close();
+ if(passed){
+  assert(guests.length===2&&guests.every(Boolean)&&hostLeft,'Fixture cleanup incomplete');
+  console.log('PASS FUNTECH TV + 3 controller browsers, five questions, KK/RU/EN, same-room rematch, one exit, two retained players answered, cleanup');
+ }
+}

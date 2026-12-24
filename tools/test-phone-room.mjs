@@ -78,7 +78,40 @@ try{
  await tv.locator('.result-actions #review-leave').click();await phase(tv,'#review-room-exit');
  await tv.locator('#review-stay').click();await tv.locator('.result-actions #ragain').click();await phase(tv,'#rgo');
  assert.equal((await tv.locator('.review-room-code').textContent()).trim(),code);
- await tv.waitForFunction(()=>document.querySelectorAll('#rpl .rp').length===3);
- await tv.locator('#review-leave').click();await phase(tv,'#review-room-exit');await tv.locator('#review-exit-now').click();await phase(tv,'[data-go="tvquick"]');await Promise.all(phones.map(p=>phase(p,'[data-go="reviewjoin"]')));
- assert.deepEqual(errors,[]);console.log('PASS TV + 3 phones, KK/RU/EN, QR/manual join, 5 synchronized questions, answer/reveal, reload, scores, close.');
+ const choices=[['Қалу','Шығу'],['Остаться','Выйти'],['Stay','Leave']];
+ for(const [index,phone] of phones.entries()){
+  const prompt=phone.locator('#room-rematch');
+  await prompt.waitFor();
+  assert.deepEqual(await prompt.locator('button').allTextContents(),choices[index]);
+  assert.equal(new URL(phone.url()).searchParams.get('room'),code);
+ }
+ await shot(phones[1],'room-phone-rematch-choice');
+ const [staying,reloading,exiting]=phones;
+ await reloading.reload();
+ await phase(reloading,'#room-rematch');
+ await staying.locator('#rematch-stay').tap();
+ await staying.locator('#room-rematch').waitFor({state:'hidden'});
+ await exiting.locator('#rematch-leave').tap();
+ await exiting.waitForURL(url=>!url.searchParams.has('room'));
+ await tv.waitForFunction(()=>document.querySelectorAll('#rpl .rp').length===2);
+ const retained=await tv.locator('#rpl').textContent();
+ assert(retained.includes('Айша')&&retained.includes('Дана')&&!retained.includes('Alex'));
+ assert.equal((await tv.locator('.review-room-code').textContent()).trim(),code);
+ await tv.locator('#rgo').click();
+ await waitHostQuestion(0);
+ await phase(staying,'.qcard .num');
+ await phase(reloading,'#room-rematch');
+ assert.equal(await reloading.locator('[data-ra]').count(),0,'An undecided phone must keep its choice after the next game starts');
+ await reloading.locator('#rematch-stay').tap();
+ await phase(reloading,'.qcard .num');
+ await reloading.reload();
+ for(const phone of [staying,reloading]){
+  const firstQuestion=phone.locator('.qcard .num');
+  await firstQuestion.waitFor();
+  assert.equal((await firstQuestion.textContent()).trim(),'1 / 5');
+  assert.equal(await phone.locator('#room-rematch').count(),0);
+  assert.equal(new URL(phone.url()).searchParams.get('room'),code);
+ }
+ await tv.keyboard.press('Escape');await phase(tv,'#review-room-exit');await tv.locator('#review-exit-now').click();await phase(tv,'[data-go="tvquick"]');await Promise.all([staying,reloading].map(p=>phase(p,'[data-go="reviewjoin"]')));
+ assert.deepEqual(errors,[]);console.log('PASS TV + 3 phones, KK/RU/EN, QR/manual join, five questions, rematch choices and reload, two retained players in the next round, close.');
 }catch(error){console.log('Last host',hostState?.ph,hostState?.i,hostState?.k,'JS errors',errors);throw error}finally{await browser.close();sqlite?.close()}

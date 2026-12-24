@@ -8,7 +8,7 @@ on:
     inputs:
       target:
         type: choice
-        options: [production, staging, rollback]
+        options: [production, staging, rollback, check]
         default: production
       revision:
         description: Commit SHA of a previous verified release (rollback only)
@@ -22,12 +22,15 @@ concurrency:
 env:
   CLOUDFLARE_ACCOUNT_ID: 77639f2ffb62f40790d3f4f0641b96ff
 jobs:
-  release:
+  branch-check:
+    if: github.event_name == 'pull_request' || github.ref != 'refs/heads/main'
+    # The untrusted public pull request only runs on a standard GitHub-hosted VM.
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
+          persist-credentials: false
           fetch-depth: 0
           ref: ${{ inputs.target == 'rollback' && inputs.revision || github.sha }}
       - name: Verify release revision
@@ -52,11 +55,71 @@ jobs:
         run: npm run build:legacy
       - name: Release identity
         run: node tools/funtech-release.mjs public zerek
-      - name: Install browser
-        if: github.event_name != 'pull_request'
+
+  preflight:
+    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.target == 'check'
+    runs-on: studio-zerek-release
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+          ref: ${{ inputs.target == 'rollback' && inputs.revision || github.sha }}
+      - name: Verify release revision
+        env:
+          TARGET: ${{ inputs.target }}
+          REVISION: ${{ inputs.revision }}
         run: |
-          npm install --no-save --no-package-lock playwright
-          npx playwright install --with-deps chromium
+          if [ "$TARGET" = rollback ]; then
+            [[ "$REVISION" =~ ^[a-f0-9]{40}$ ]] || { echo "Use a full verified commit SHA"; exit 1; }
+            git merge-base --is-ancestor "$REVISION" origin/main
+            test -f tools/funtech-portal-smoke.mjs
+          fi
+          echo "RELEASE_COMMIT=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+      - name: Dependencies
+        run: if [ -f package-lock.json ]; then npm ci --ignore-scripts --no-audit --no-fund; fi
+      - name: Tests
+        run: node --test tests/*.test.mjs
+      - name: Build
+        run: npm run build:legacy
+      - name: Release identity
+        run: node tools/funtech-release.mjs public zerek
+      - name: Use pinned Playwright and Chromium on Studio
+        run: game-browser
+      - run: test -s public/funtech-release.json && sh -n tools/deploy-stage.sh
+
+  release:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && contains(fromJSON('["production","staging","rollback"]'), inputs.target)))
+    runs-on: studio-zerek-release
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+          ref: ${{ inputs.target == 'rollback' && inputs.revision || github.sha }}
+      - name: Verify release revision
+        env:
+          TARGET: ${{ inputs.target }}
+          REVISION: ${{ inputs.revision }}
+        run: |
+          if [ "$TARGET" = rollback ]; then
+            [[ "$REVISION" =~ ^[a-f0-9]{40}$ ]] || { echo "Use a full verified commit SHA"; exit 1; }
+            git merge-base --is-ancestor "$REVISION" origin/main
+            test -f tools/funtech-portal-smoke.mjs
+          fi
+          echo "RELEASE_COMMIT=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+      - name: Dependencies
+        run: if [ -f package-lock.json ]; then npm ci --ignore-scripts --no-audit --no-fund; fi
+      - name: Tests
+        run: node --test tests/*.test.mjs
+      - name: Build
+        run: npm run build:legacy
+      - name: Release identity
+        run: node tools/funtech-release.mjs public zerek
+      - name: Use pinned Playwright and Chromium on Studio
+        run: game-browser
       - name: Publish staging
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         env:
